@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-02T05:17:00Z
+> Last refreshed: 2026-12-02T05:25:00Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-363 — CD270 integrated source completed; focused residual UI/ACT6 verification
-CURRENT_GATE          = CD270_SOURCE_MAIN_FIXES_PASS / CA363_NARROW_RESIDUAL_CORRECTION / NO_PRODUCTION_GO
-CURRENT_OWNER         = CD — one bounded residual Pocket/Scene/Discussion copy and ACT6 ack-vote check, then return CA
-NEXT_REQUIRED_ACTION  = CD resolve confirmed duplicate Gitte Pocket clue and ACT4 Scene captions, assess Discussion copies, verify one real ACT6 voice-ack barrier scenario; send one short source/test handoff. Other CD270 fixes ready in source. DB migration080 unapplied; all source edits NOT deployed. CA then final concentrated review and Teacher production decision.
+CURRENT_SPRINT        = CA-364 — CD271 final concentrated source audit PASS; production approval pending
+CURRENT_GATE          = CA364_CD271_SOURCE_PASS / TEACHER_SINGLE_PRODUCTION_GO_PENDING
+CURRENT_OWNER         = Teacher — decide one unified migration080 and Player/Teacher Pages release authorization
+NEXT_REQUIRED_ACTION  = Teacher approve or defer one coordinated migration080 + exact Player/Teacher source Pages release at 14f6ef2. Upon approval CD performs no-active-human-game precheck, minimal release/readback/smoke and bounded rollback; reports one CD→CA result. Until then production remains prior CA355 version.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
