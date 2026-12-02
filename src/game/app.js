@@ -284,7 +284,7 @@ async function loadPlayerFrame(activeSession) {
   const act5Handoff = sprint3bState.flow?.terminal_state==="SPRINT3B_COMPLETE" && sprint5State.active && !sprint3bState.me?.act6_entered_at;
   if (act5Handoff) return { kind: "act5-handoff", sprint3bState, sprint5State };
   const act6Waiting = sprint5State.active && sprint5State.state?.phase_key==="act6_vote" && sprint3bState.me?.act6_entered_at && !sprint5State.canonical_discussion;
-  if (act6Waiting) return { kind: "act6-waiting" };
+  if (act6Waiting) return { kind: "act6-waiting", sprint5State };
   return {
     kind: "active",
     discussionView: sprint5State.active ? sprint5Discussion : discussionState,
@@ -326,7 +326,7 @@ function commitPlayerFrame(frame) {
   if (frame.kind === "act6-waiting") {
     currentDiscussion = null;
     discussionPanel.classList.add("hidden");
-    renderAct6EntryBarrier();
+    renderAct6EntryBarrier(frame.sprint5State);
     return;
   }
   sceneTitle.textContent="";
@@ -471,13 +471,15 @@ if (globalThis.__GAL_A1_TEST_HOOKS__) {
   });
 }
 
-function renderAct6EntryBarrier(){
+function renderAct6EntryBarrier(sprint5State){
   formalSceneMount.replaceChildren();
   choiceArea.classList.add("hidden");
   revealArea.classList.add("hidden");
   sprint3bPanel.classList.remove("hidden");
   sprint3bText.innerHTML=`<div class="notice"><p>${localizedHtml("act04-05.022")}</p><p>Waiting for every player to enter Portrait Hall. The 90-second discussion has not started.</p></div>`;
-  sprint3bActions.innerHTML="";
+  const needsVoiceAck=!sprint5State.castle_voice_intro_acknowledged;
+  sprint3bActions.innerHTML=needsVoiceAck?`<button type="button" data-s5-rpc="s10_ack_castle_voice_intro" data-s5-run="${escapeHtml(sprint5State.run_id||sprint5State.state.run_id)}">${localizedHtml("common.004")}</button>`:"";
+  sprint3bActions.querySelector("[data-s5-rpc]")?.addEventListener("click",event=>runSprint5Action(event.currentTarget));
   sprint3bStatus.textContent="";
 }
 
@@ -586,11 +588,9 @@ function act4ComparisonHtml() {
   return `<section class="act4-comparison" aria-label="Known route and unknown passage comparison">
     <article class="act4-evidence-card">
       <div class="act4-media"><img id="act4MapImage" class="s5-scene" alt=""></div>
-      <div class="act4-route-highlight">${localizedHtml("act04-05.001")}</div>
     </article>
     <article class="act4-evidence-card">
       <div class="act4-media"><img id="act4LibraryImage" class="s5-scene" alt=""><span class="act4-door-marker" data-anchor="library_unknown_door" hidden aria-hidden="true">★</span></div>
-      <div class="act4-door-caption">${localizedHtml("act04-05.002")}</div>
       ${lindaRecognition}
     </article>
   </section>`;
@@ -690,7 +690,7 @@ function pocketItemContent(item){
   const assetKey=item.item_key==="gitte_castle_map"?"prop_gitte_castle_map":item.item_key==="gitte_number_note"?(item.current_view==="back"?"prop_gitte_number_note_back":"prop_gitte_number_note_front"):item.item_key==="anna_servant_diary"?"prop_anna_diary_open":item.item_key==="linda_stopped_watch"?(item.current_view==="back"?"prop_linda_watch_back":"prop_linda_watch_face"):item.item_key==="linda_closure_order"?"prop_linda_closure_order":item.item_key==="linda_star_key"?"prop_linda_star_key":"";
   const media=assetKey?`<img class="v4-pocket-media" data-pocket-asset="${escapeHtml(assetKey)}" alt="">`:"";
   if(item.item_key==="gitte_castle_map")return `${media}${localizedKeys(["act01-g.023","act01-g.024"])}`;
-  if(item.item_key==="gitte_number_note")return `${media}${localizedHtml(item.current_view==="back"?"act01-g.029":"act01-g.007")}${flip}`;
+  if(item.item_key==="gitte_number_note")return `${media}${item.current_view==="back"?localizedHtml("act01-g.029"):""}${flip}`;
   if(item.item_key==="gitte_flashlight")return localizedHtml("act01-g.030");
   if(item.item_key==="anna_servant_diary")return `${media}${localizedHtml("act01-a.010")}`;
   if(item.item_key==="linda_stopped_watch")return `${media}${localizedHtml(item.current_view==="back"?"act01-l.017":"act01-l.002")}${flip}`;
