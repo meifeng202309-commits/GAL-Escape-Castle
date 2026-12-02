@@ -9,6 +9,7 @@ on:
       - src/teacher/teacher-console.js
       - tests/ca338-completed-replay-browser.mjs
       - tests/ca338-completed-replay-static-check.js
+      - tests/sprint8-static-check.js
       - tests/ca338-main-gate-v3-static-check.js
       - tests/ca338-main-gate-v3-browser.mjs
       - tests/ca338-first-join-diagnostic-browser.mjs
