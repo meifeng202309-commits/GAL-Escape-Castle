@@ -6,6 +6,7 @@ on:
     paths:
       - src/game/app.js
       - src/styles/app.css
+      - src/teacher/teacher-console.js
       - tests/ca338-completed-replay-browser.mjs
       - tests/ca338-completed-replay-static-check.js
       - tests/ca338-main-gate-v3-static-check.js
@@ -14,6 +15,7 @@ on:
       - tests/ca341-library-image-static-check.js
       - tests/ca341-library-image-browser.mjs
       - tests/v4-player-integrated-runtime-browser.mjs
+      - tests/bmin-teacher-operations-browser.mjs
       - tests/helpers/v4-two-scene-pilot-driver.js
       - tests/teacher-v5-pages-module-closure.test.mjs
       - src/content/runtime-page-text.generated.js
@@ -55,6 +57,7 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/ca338/node_modules" node tests/ca338-main-gate-v3-browser.mjs
           NODE_PATH="$RUNNER_TEMP/ca338/node_modules" node tests/ca338-first-join-diagnostic-browser.mjs
           NODE_PATH="$RUNNER_TEMP/ca338/node_modules" node tests/ca341-library-image-browser.mjs
+          NODE_PATH="$RUNNER_TEMP/ca338/node_modules" node tests/bmin-teacher-operations-browser.mjs
       - name: GA-152 integrated Runtime browser
         timeout-minutes: 8
         run: NODE_PATH="$RUNNER_TEMP/ca338/node_modules" node tests/v4-player-integrated-runtime-browser.mjs

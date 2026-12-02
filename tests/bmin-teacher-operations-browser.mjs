@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 const require=createRequire(import.meta.url);
 const {chromium}=require("playwright");
 const root=process.cwd();
-const browserExecutable=process.env.GAL_A1_BROWSER||"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+const browserExecutable=process.env.GAL_A1_BROWSER||(process.platform==="win32"?"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe":null);
 const assert=(value,message)=>{if(!value)throw new Error(message)};
 
 function mime(file){if(file.endsWith(".html"))return"text/html; charset=utf-8";if(file.endsWith(".js"))return"text/javascript; charset=utf-8";if(file.endsWith(".css"))return"text/css; charset=utf-8";return"application/octet-stream"}
@@ -17,7 +17,7 @@ const operation=(id,overrides={})=>({version:1,player_id:id,role_slot:`GAL-${id}
 function frame(operations){return{active:true,run:{run_id:"run-same",run_mode:"normal",audit_private_debug_view:false},current:{act_no:6,scene_id:"test",phase_key:"test",step_key:"test"},players:[player("A","Gitte"),player("B","Anna"),player("C","Linda")],operations_v1:operations,discussion:{messages:[]},pockets:[],group_items:[],audio:{recent:[]},phase_behavior_validity:[],teacher_interventions:[],override_history:[],export:{export_ready:false}}}
 
 async function main(){
-  const local=await startServer(),browser=await chromium.launch({headless:true,executablePath:browserExecutable}),context=await browser.newContext(),page=await context.newPage();
+  const local=await startServer(),browser=await chromium.launch({headless:true,...(browserExecutable?{executablePath:browserExecutable}:{})}),context=await browser.newContext(),page=await context.newPage();
   let currentFrame;
   await page.route("**/rest/v1/rpc/**",async route=>{const name=new URL(route.request().url()).pathname.split("/").pop();if(name==="s7_get_teacher_console")return route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(currentFrame)});if(name==="s8_get_finalization_state")return route.fulfill({status:200,contentType:"application/json",body:"{\"export_ready\":false}"});return route.fulfill({status:400,contentType:"application/json",body:`{\"message\":\"Unexpected RPC ${name}\"}`})});
   async function render(operations){currentFrame=frame(operations);await page.evaluate(()=>{document.querySelector("#operationsStatus").textContent="TEST_REFRESH_PENDING"});await page.click("#refreshOperationsButton");await page.waitForFunction(()=>document.querySelector("#operationsStatus")?.textContent==="Live operations refreshed.");return page.locator("#operationsState").textContent()}
@@ -44,7 +44,7 @@ async function main(){
     assert(!text.includes("location-WATCHER")&&!text.includes("station_b"),"Assignment leaked into physical location");
 
     text=await render([operation("A",{physical_location:"UNKNOWN",source_domain:"S6",engagement_state:"UNKNOWN",task_state:"UNKNOWN",validity:"INVARIANT_BREACH",reason_code:"CONTRADICTORY_S6_ENGAGEMENT_RELATIONSHIP"}),operation("B"),operation("C")]);
-    assert(text.includes("S6 · INVARIANT_BREACH")&&(text.match(/UNKNOWN/g)||[]).length>=2,"Contradictory S6 relationship invalidity and unknown states were not visible");
+    assert(!text.includes("S6 · INVARIANT_BREACH")&&!text.includes("library · S3B · VALID"),"Teacher player cards retained the removed physical/source/validity diagnostic line");
 
     currentFrame.players[0].locked_choice_value=null;currentFrame.operations_v1[0].private_choice="DO_NOT_RENDER_SECRET";
     text=await render(currentFrame.operations_v1);

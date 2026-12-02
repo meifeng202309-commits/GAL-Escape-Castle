@@ -243,6 +243,10 @@ async function readPlayerProjection(name, payload) {
   return value;
 }
 
+function statementTimeout(error) {
+  return /statement timeout|canceling statement/i.test(String(error?.message || ""));
+}
+
 async function settlePlayerProjectionReads(reads) {
   const settled = await Promise.allSettled(reads);
   const failed = settled.find((result) => result.status === "rejected");
@@ -296,6 +300,7 @@ function commitPlayerFrame(frame) {
   if(playerCompositionActive&&playerCompositionTarget?.id!=="messageText"){deferredCompositionFrame=frame;return}
   const observedRunId=frameRunId(frame);if(observedRunId&&lastObservedRunId&&observedRunId!==lastObservedRunId)resetRunScopedClientState();if(observedRunId)lastObservedRunId=observedRunId;
   currentSprint5State = frame.kind === "active" && frame.sprint5State?.active ? frame.sprint5State : null;
+  if(frame.kind==="active")currentSprint3bState=frame.sprint3bState;
   restoreRefreshDisabledPlayerMutations();
   gameStatus.textContent = "";
   if (frame.kind === "completed") {
@@ -397,7 +402,17 @@ function startPlayerRefresh(activeSession, epoch, generation, deferred = createR
   void (async () => {
     let result;
     try {
-      const frame = await loadPlayerFrame(activeSession);
+      let frame;
+      try {
+        frame = await loadPlayerFrame(activeSession);
+      } catch (error) {
+        if (!statementTimeout(error) || !refreshCanCommit(run)) throw error;
+        performanceTrace.record("refresh_timeout_retry", { generation, session_epoch: epoch, projection: error.projection || "unknown" });
+        gameStatus.innerHTML = `<span class="muted">Processing... a little more patience<br>正在处理，请再耐心等一下</span>`;
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        if (!refreshCanCommit(run)) throw error;
+        frame = await loadPlayerFrame(activeSession);
+      }
       if (!refreshCanCommit(run)) { performanceTrace.record("refresh_discarded", { generation, session_epoch: epoch }); result = { status: "discarded" }; }
       else {
         commitPlayerFrame(frame);
@@ -517,7 +532,7 @@ const MEETING_CHOICES = [["library","act02.004"],["great_hall","act02.005"],["ma
 const LOCATION_KEYS = {library:"act01-g.009",great_hall:"act01-g.010",main_gate:"act01-g.011",west_tower:"act01-g.012",chapel:"act01-g.013"};
 const ROUTE_CHOICES = [["known","act04-05.005"],["unknown","act04-05.006"],["inspect","act04-05.007"],["ask","act04-05.008"]];
 const LIBRARY_AJAR_ASSET_KEY="shared.library.hidden_door_ajar";
-function sprint3bSceneAssetKey(state){const scene=state?.scene;if(scene?.scene_id==="act5_inspect_first"&&scene.phase_key==="post_inspection_route")return LIBRARY_AJAR_ASSET_KEY;if(scene?.scene_id==="act3_library")return"shared.library";return null}
+function sprint3bSceneAssetKey(state){const scene=state?.scene,me=state?.me;if(scene?.scene_id==="act5_inspect_first"&&scene.phase_key==="post_inspection_route")return LIBRARY_AJAR_ASSET_KEY;if(scene?.scene_id==="act3_library"&&me?.player_location==="library")return"shared.library";return null}
 const S5_PRIVATE=[["main_gate","act08.001"],["west_tower","act08.002"],["compare","act08.003"],["follow_group","act08.004"]];
 const S6_DOORS=[["red","act09.011"],["blue","act09.012"],["black","act09.013"]];
 const DISPLAY_NAME_BY_ROLE={"GAL-A":"Gitte","GAL-B":"Anna","GAL-C":"Linda"};
@@ -534,7 +549,7 @@ function localizedHtml(key) {
 
 function runtimePageId(number){return `${PAGE_ROLE_BY_SLOT[session.role_slot]}-${String(number).padStart(3,"0")}`}
 function approvedRuntimePageHtml(number){const value=resolveApprovedRuntimePage(runtimePageId(number));return value?`<span class="localized-line" lang="nl">${escapeHtml(value.nl)}</span><span class="localized-line" lang="zh">${escapeHtml(value.zh)}</span>`:""}
-function act1RuntimePage(me){if(me.act1_stage==="opening")return 1;if(me.act1_stage!=="consequence")return null;return({"GAL-A":{study_map:2,check_sound:3,study_number_note:4,search_room:5},"GAL-B":{read_diary:2,check_door:3,check_vent:5},"GAL-C":{read_notice:2,study_watch:3,try_star_key:4,check_mirror:5}}[session.role_slot]||{})[me.act1_choice_id]||null}
+function act1RuntimePage(me){if(me.act1_stage==="opening")return 1;if(me.act1_stage!=="consequence")return null;return({"GAL-A":{study_map:2,check_sound:3,study_number_note:4,search_room:5},"GAL-B":{read_diary:2,check_door:3,check_phone:4,check_vent:5},"GAL-C":{read_notice:2,study_watch:3,try_star_key:4,check_mirror:5}}[session.role_slot]||{})[me.act1_choice_id]||null}
 
 function localizedTemplateHtml(key, replacements={}) {
   try {
@@ -548,8 +563,8 @@ function actionButtons(items, rpcName) {
   return `<div class="choice-list">${items.map(([id,key])=>`<button type="button" data-s3b-rpc="${rpcName}" data-s3b-choice="${escapeHtml(id)}">${localizedHtml(key)}</button>`).join("")}</div>`;
 }
 
-function localizedKeys(keys=[]) { return keys.map(localizedHtml).join(""); }
-function acceptedWaiting(progress=""){return `<div class="notice accepted-waiting"><p class="good">Action accepted and locked.</p><p class="muted">Waiting for the other players${progress?` · ${escapeHtml(progress)}`:""}.</p></div>`}
+function localizedKeys(keys=[]) { return keys.map(key=>localizedHtml(key==="act11.010"?"runtime.act11.wrong_key_voice":key)).join(""); }
+function acceptedWaiting(progress=""){return `<div class="notice accepted-waiting"><p class="good">${localizedHtml("runtime.action.accepted_waiting")}</p>${progress?`<p class="muted">${escapeHtml(progress)}</p>`:""}</div>`}
 
 function setStableHtml(node,html){if(stableHtmlByNode.get(node)===html&&node.childNodes.length)return false;node.innerHTML=html;stableHtmlByNode.set(node,html);return true}
 
@@ -612,7 +627,7 @@ function renderSprint3b(state,pocket) {
   const libraryDiscoveryHtml=libraryDiscovery?`<section class="notice library-discovery" data-library-discovery="${escapeHtml(state.run_id)}"><p>${localizedHtml("act03.015")}</p><article><h3>${localizedHtml("item.photo_1897")}</h3><img id="libraryDiscoveryPhoto" class="v4-pocket-media" alt=""></article><article><h3>${localizedHtml("item.torn_note")}</h3><img id="libraryDiscoveryNote" class="v4-pocket-media" alt="">${localizedHtml("act03.016")}</article></section>`:"";
   const act1Page=act1RuntimePage(me);
   const routePage=({library:7,great_hall:8,main_gate:9,west_tower:10,chapel:11})[scene.current_route_target];
-  const runtimePage=scene.phase_key==="route_update"?routePage:scene.phase_key==="post_inspection_route"?28:scene.scene_id==="act1_wake_up"?act1Page:null;
+  const runtimePage=scene.phase_key==="route_update"?routePage:scene.scene_id==="act4_known_unknown"&&!me.act4_locked_at?26:scene.scene_id==="act5_route_discussion"?27:scene.phase_key==="post_inspection_route"?28:scene.scene_id==="act1_wake_up"?act1Page:null;
   const routeConsequenceHtml=scene.phase_key==="route_consequence"&&scene.current_route_target==="main_gate"?localizedKeys(["act02.043","act02.044","act02.045"]):localizedHtml(state.scene.text_key);
   setStableHtml(sprint3bText,(showAct4Comparison?act4ComparisonHtml():sceneAsset?`<img id="s3bSceneImage" class="s5-scene" data-asset-key="${escapeHtml(sceneAsset)}" alt="">`:"")+(scene.phase_key==="route_update"
     ? `<div class="bilingual">${approvedRuntimePageHtml(runtimePage)||`${localizedTemplateHtml("act02.032",{location:routeLocationKey ? resolveLocalizedText(routeLocationKey) : ""})}${localizedHtml("act02.033")}`}</div>`
@@ -700,8 +715,8 @@ function pocketEvidencePanel(pocket,phase){
     : `<button type="button" class="evidence-item" data-inspect-item="${escapeHtml(selected.item_key)}" aria-expanded="false">${localizedHtml(selected.name_text_key)}</button>`;
   const groupHtml=(pocket.group_items||[]).map(item=>`<details class="evidence-item" data-group-item="${escapeHtml(item.item_key)}"><summary>${localizedHtml(item.label_text_key)}</summary>${groupItemContent(item)}</details>`).join("");
   const memoryHtml=(pocket.observations||[]).map(item=>localizedHtml(item.display_text_key)).join("")+(pocket.shared_photos||[]).map(item=>localizedHtml(item.label_text_key)).join("");
-  const shareable=(pocket.scene?.allow_share_photo?pocket.items||[]:[]).filter(item=>item.current_view);
-  const shareHtml=shareable.map(item=>`<div class="button-row">${["GAL-A","GAL-B","GAL-C"].filter(role=>role!==session.role_slot).map(role=>`<button data-share-role="${role}" data-share-item="${escapeHtml(item.item_key)}" data-share-view="${escapeHtml(item.current_view)}">${localizedHtml(item.name_text_key)} · ${escapeHtml(DISPLAY_NAME_BY_ROLE[role]||role)}</button>`).join("")}</div>`).join("");
+  const shareable=(pocket.scene?.allow_share_photo&&currentSprint3bState?.flow?.party_physically_reunited?pocket.items||[]:[]).filter(item=>item.current_view);
+  const shareHtml=shareable.map(item=>`<div class="button-row">${["GAL-A","GAL-B","GAL-C"].filter(role=>role!==session.role_slot).map(role=>`<button data-share-role="${role}" data-share-item="${escapeHtml(item.item_key)}" data-share-view="${escapeHtml(item.current_view)}"><span lang="nl">Delen met ${escapeHtml(DISPLAY_NAME_BY_ROLE[role]||role)}:</span><span lang="zh">分享给 ${escapeHtml(DISPLAY_NAME_BY_ROLE[role]||role)}：</span>${localizedHtml(item.name_text_key)}</button>`).join("")}</div>`).join("");
   return `<section class="notice evidence-panel" data-s5-evidence-phase="${escapeHtml(phase)}">${itemTabs}${itemHtml}${groupHtml}${memoryHtml}${shareHtml}</section>`;
 }
 async function hydratePocketAssets(){await Promise.all([...pocketMount.querySelectorAll("[data-pocket-asset]")].map(async requested=>{const key=requested.dataset.pocketAsset,result=await trialAssetResolver.resolve(key),node=pocketMount.querySelector(`[data-pocket-asset="${CSS.escape(key)}"]`);if(!node||!node.isConnected||node.dataset.pocketAsset!==key)return;if(!result?.ok){applyTrialPlaceholder(node,key);return}applyResolvedAsset(node,key,result)}))}
@@ -710,7 +725,7 @@ function renderSprint5(payload,pocket){
   currentSprint5State=payload;
   choiceArea.classList.add("hidden");revealArea.classList.add("hidden");sprint3bPanel.classList.remove("hidden");sprint3bStatus.textContent="";
   const s=payload.state;let visual="",actions="";
-  if(s.phase_key.startsWith("act6")){const intro=!payload.castle_voice_intro_acknowledged&&payload.castle_voice_intro_key?`<div class="notice" data-castle-voice-intro="${escapeHtml(payload.castle_voice_intro_key)}">${localizedHtml(payload.castle_voice_intro_key)}</div>`:"";visual=`<div class="portrait-stage"><img id="s5SceneImage" alt=""><img id="s5OverlayImage" class="portrait-overlay" alt=""></div>${intro}${localizedHtml(payload.presentation_text_key||"act06.001")}${s.phase_key==="act6_answer"?`<div class="route-evidence"><img id="s5MapImage" class="s5-scene" alt=""><div class="route-board"><b>${localizedHtml("act01-g.014")}</b><span aria-hidden="true">→</span><b>${localizedHtml("act01-g.015")}</b></div></div>`:""}`;}
+  if(s.phase_key.startsWith("act6")){const intro=!payload.castle_voice_intro_acknowledged&&payload.castle_voice_intro_key?`<div class="notice" data-castle-voice-intro="${escapeHtml(payload.castle_voice_intro_key)}">${localizedHtml(payload.castle_voice_intro_key)}</div>`:"",guidance=payload.castle_voice_intro_acknowledged&&s.phase_key==="act6_discussion"?localizedHtml("runtime.portrait.discussion_guidance"):s.phase_key==="act6_vote"?localizedHtml("runtime.portrait.vote_open"):"",answerPage=s.phase_key==="act6_answer"?({"act06.008":31,"act06.006":32,"act06.007":33,"act06.009":34,"act06.010":35})[payload.presentation_text_key]:null,narrative=answerPage?approvedRuntimePageHtml(answerPage):localizedHtml(payload.presentation_text_key||"act06.001");visual=`<div class="portrait-stage"><img id="s5SceneImage" alt=""><img id="s5OverlayImage" class="portrait-overlay" alt=""></div>${intro}${narrative}${guidance}${s.phase_key==="act6_answer"?`<div class="route-evidence"><img id="s5MapImage" class="s5-scene" alt=""><div class="route-board"><b>${localizedHtml("act01-g.014")}</b><span aria-hidden="true">→</span><b>${localizedHtml("act01-g.015")}</b></div></div>`:""}`;}
   if(s.phase_key.startsWith("act7")){const page=s.act7_wrong_attempts?Math.min(39,36+s.act7_wrong_attempts):36,narrative=s.phase_key==="act7_vote"?approvedRuntimePageHtml(page):localizedKeys(["act07.001","act07.002","act07.003","act07.004","act07.005","act07.006","act07.007"]);visual=`<div class="clock-stage"><img id="s5SceneImage" class="s5-scene" alt=""><div class="clock" data-anchor="clock_A_face"><b>A</b><span>23:54</span><i class="hand clockwise"></i></div><div class="clock" data-anchor="clock_B_face"><b>B</b><span>11:54</span><i class="hand counterclockwise"></i></div><div class="clock" data-anchor="clock_C_face"><b>C</b><span>23:49</span><i class="hand stopped"></i></div></div><div class="bilingual">${narrative}</div>`;}
   const pocketHtml="";
   if(s.phase_key.startsWith("act6")||s.phase_key.startsWith("act7"))visual+=pocketHtml;
@@ -766,7 +781,9 @@ function sprint6RuntimePage(payload){
   const s=payload.state,signature=(s.feedback_text_keys||[]).join("|");
   if(s.phase_key==="act9_discussion"&&payload.private_clue)return 42;
   if(s.act_no===9){return({"act09.017|act09.018":45,"act09.021":47,"act09.023|act09.024|act09.006":49,"act09.007":50,"act09.023|act09.024":51,"act09.026|act09.027":52})[signature]||null}
+  if(s.phase_key==="act10_result")return s.gold_key?54:55;
   if(s.phase_key==="act11_discussion")return 56;
+  if(s.phase_key==="act12_cinematic"&&s.cinematic_stage===1)return 60;
   if(s.phase_key==="act12_cinematic"&&s.cinematic_stage===2)return 61;
   if(s.phase_key==="act12_cinematic"&&s.cinematic_stage===3&&!s.gold_key)return 70;
   if(s.phase_key==="act12_cinematic"&&s.cinematic_stage===13)return 68;
@@ -784,7 +801,8 @@ function mainGateOverlayHtml(state){
 function mainGateLegendHtml(state){
   if(![11,12].includes(state.act_no))return"";
   const labels=state.gold_key?[["A","act11.002"],["B","act11.003"],["WATCHER","act11.015"]]:[["A","act11.002"],["B","act11.003"],["C","act11.004"]];
-  return `<div class="s6-station-legend">${labels.map(([role,key])=>`<div data-station-role="${role}">${localizedHtml(key)}</div>`).join("")}</div>`;
+  const leaveGuidance=state.phase_key==="act11_allocation"&&!state.gold_key?localizedHtml("runtime.act11.leave_key_guidance"):"";
+  return `${leaveGuidance}<div class="s6-station-legend">${labels.map(([role,key])=>`<div data-station-role="${role}">${localizedHtml(key)}</div>`).join("")}</div>`;
 }
 function sprint6StationIdentity(payload){const s=payload?.state;return s&&payload.allocation==="A"&&!payload.station_task&&s.phase_key==="act12_tasks"?`${s.run_id}.${s.phase_key}.${s.act9_step}.${s.round_no}`:""}
 function captureSprint6StationDraft(){const identity=sprint6StationIdentity(currentSprint6State);return identity?inputDraft(document.getElementById("s6StationValue"),identity,true):null}
@@ -820,14 +838,16 @@ function renderSprint8(payload){
     `<strong>${localizedHtml("act14.003")}</strong>`,
     `<strong class="s8-separate-screen">${localizedHtml("act14.004")}</strong>`,
     `<p>${localizedHtml("act14.005")}</p>`
-  ],delays=[900,1100,1400,1800,1800];
+  ];
 
   const advance=()=>{
     const fadeClass=stage===0?" s8-fade-stage":"";
-    sprint3bText.innerHTML=`<section class="s8-ending${fadeClass} s8-stage-${stage}" data-s8-stage="${stageNames[stage]}" aria-live="polite"><div class="s8-ending-frame">${frames[stage]}</div><button id="s8SwitchSession" type="button" class="secondary s8-switch-session">Switch session</button></section>`;
+    const next=stage>0&&stage<frames.length-1?`<button id="s8NextFrame" type="button">Volgende / 下一步</button>`:"";
+    sprint3bText.innerHTML=`<section class="s8-ending${fadeClass} s8-stage-${stage}" data-s8-stage="${stageNames[stage]}" aria-live="polite"><div class="s8-ending-frame">${frames[stage]}</div>${next}<button id="s8SwitchSession" type="button" class="secondary s8-switch-session">Switch session</button></section>`;
     document.getElementById("s8SwitchSession")?.addEventListener("click",switchPlayerSession);
+    document.getElementById("s8NextFrame")?.addEventListener("click",event=>{event.currentTarget.disabled=true;stage+=1;advance()},{once:true});
     if(stage===0&&!previousExteriorSrc)setS5Asset("s8ExteriorImage","ending.castle_exterior");
-    if(stage<frames.length-1)sprint8RevealTimer=setTimeout(()=>{stage+=1;advance()},delays[stage]);
+    if(stage===0)sprint8RevealTimer=setTimeout(()=>{stage=1;advance()},900);
   };
   advance();
 }
@@ -910,7 +930,7 @@ function renderVote(state) {
 
   if (discussion.status === "discussion") {
     const confirmedFirstRoundTie=Number(discussion.vote_round)===2&&(state.vote_history||[]).some(round=>Number(round.vote_round)===1&&round.outcome?.type==="no_consensus");
-    voteArea.innerHTML = `${confirmedFirstRoundTie?`<div class="notice bilingual tie-retry-instruction" data-tie-session="${escapeHtml(discussion.discussion_session_id)}" data-tie-round="2">${localizedHtml("discussion.first_round_no_consensus_retry")}</div>`:""}<p class="muted voting-after-discussion">${localizedHtml("discussion.voting_after_discussion")}</p>`;
+    voteArea.innerHTML = `${confirmedFirstRoundTie?`<div class="notice bilingual tie-retry-instruction" data-tie-session="${escapeHtml(discussion.discussion_session_id)}" data-tie-round="2">${localizedHtml("act04-05.runtime.no_majority")}</div>`:""}<p class="muted voting-after-discussion">${localizedHtml("discussion.voting_after_discussion")}</p>`;
     return;
   }
 
@@ -931,7 +951,8 @@ function renderVote(state) {
     return;
   }
 
-  voteArea.innerHTML = `
+  const act5Ballot=currentSprint5State?.state?.act_no===5?`<div class="notice bilingual">${localizedHtml("act04-05.runtime.group_ballot_open")}</div>`:"";
+  voteArea.innerHTML = `${act5Ballot}
     <h4>${localizedHtml("discussion.final_vote")}</h4>
     <div class="choice-list">${discussion.vote_options.map((option) =>
       `<button type="button" data-vote-id="${escapeHtml(option.id)}">${option.label.includes(".") ? localizedHtml(option.label) : escapeHtml(option.label)}</button>`

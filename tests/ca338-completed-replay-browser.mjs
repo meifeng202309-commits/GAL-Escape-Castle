@@ -17,6 +17,10 @@ try{
   await context.addInitScript(saved=>{localStorage.setItem("gal_castle_escape_session_v1",JSON.stringify(saved));globalThis.__GAL_A1_TEST_HOOKS__={}},session);
   const page=await context.newPage();await routeRpc(page,true);await page.goto(local.url,{waitUntil:"networkidle"});
   assert(await page.locator('[data-s8-stage="fade"]').count()===1,"First completion did not start the finale");
+  await page.locator('[data-s8-stage="mission"]').waitFor();
+  await page.waitForTimeout(2400);assert(await page.locator('[data-s8-stage="mission"]').count()===1,"Finale narrative advanced without Next");
+  for(const expected of["escaped","remembered","they","end"]){const next=page.locator("#s8NextFrame");assert(await next.count()===1,`Finale Next missing before ${expected}`);await next.click();assert(await page.locator(`[data-s8-stage="${expected}"]`).count()===1,`One Next click did not advance exactly to ${expected}`)}
+  assert(await page.locator("#s8NextFrame").count()===0,"Finale retained Next after end");
   const firstSwitch=page.locator("#s8SwitchSession");assert(await firstSwitch.isVisible()&&await firstSwitch.isEnabled(),"Finale hid the session switch");
   await firstSwitch.click();
   assert(await page.locator("#joinPanel").isVisible(),"Finale switch did not return to Join");
