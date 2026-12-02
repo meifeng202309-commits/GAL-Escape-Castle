@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-02T06:00:00Z
+> Last refreshed: 2026-12-02T15:45:00Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-365 — Teacher-approved coordinated CD271 production release
-CURRENT_GATE          = CA365_TEACHER_PRODUCTION_GO / CD_ONE_BATCH_M080_PAGES_DEPLOY_EXECUTION
-CURRENT_OWNER         = CD — implement migration080 and audited Player/Teacher Pages unified production release
-NEXT_REQUIRED_ACTION  = CD execute Teacher-approved exact CA365 production scope at audited 14f6ef2 source: no-active-human-game/production baseline preflight, migration080, Player/Teacher Pages, minimal real-browser smoke and rollback; preserve nine images/audio/history. Write one CD→CA production completion/blocker. No repeated Teacher permission required.
+CURRENT_SPRINT        = CA-366 — CD272 CA365 production release reconciled successfully
+CURRENT_GATE          = CA365_PRODUCTION_PAGES_AND_M080_RELEASE_SUCCESS / HUMAN_MULTI_ACT_TRIAL_PENDING
+CURRENT_OWNER         = Teacher — conduct real three-GAL plus Teacher next gameplay trial of deployed CA365 version
+NEXT_REQUIRED_ACTION  = Teacher test actual public site join, Library reunion/sharing, ACT4 personal vs ACT5 formal ballot, ACT6 Castle Voice ACK and vote, GA Runtime instructions, ACT14 Next/Switch. CA independently confirmed Pages run 46819647658 success and production migration 20261202054152 applied with reunion guard. CD production multi-act smoke NOT_RUN; return only actual observed defects. No additional speculative implementation gate.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
