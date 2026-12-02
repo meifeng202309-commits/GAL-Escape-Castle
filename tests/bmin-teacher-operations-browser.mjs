@@ -29,18 +29,18 @@ async function main(){
       operation("B",{physical_location:"portrait_hall",transition_state:"ENTERED_PORTRAIT_WAITING_FOR_GROUP"}),
       operation("C",{physical_location:"library",transition_state:"ACT6_ENTRY_OBSERVED_NOT_ENTERED"}),
     ]);
-    assert(text.includes("portrait_hall")&&text.includes("library")&&text.includes("ENTERED_PORTRAIT_WAITING_FOR_GROUP")&&text.includes("ACT6_ENTRY_OBSERVED_NOT_ENTERED"),"Mixed ACT6 projection was not rendered");
-    assert(!text.includes("LEGACY_WRONG"),"Displaced legacy player_location still controls Teacher location");
+    assert(text.includes("ENTERED_PORTRAIT_WAITING_FOR_GROUP")&&text.includes("ACT6_ENTRY_OBSERVED_NOT_ENTERED"),"Mixed ACT6 operational states were not rendered");
+    assert(!text.includes("portrait_hall")&&!text.includes("library")&&!text.includes("LEGACY_WRONG"),"Removed Teacher diagnostic location line was still rendered");
 
     text=await render(["A","B","C"].map(id=>operation(id,{physical_location:"portrait_hall",source_domain:"S5",source_identity:{run_id:"run-same",table_name:"s5_run_state"}})));
-    assert((text.match(/portrait_hall/g)||[]).length===3&&(text.match(/S5 · VALID/g)||[]).length===3,"Activated S5 shared ownership was not rendered for all players");
+    assert(text.includes("Gitte")&&text.includes("Anna")&&text.includes("Linda")&&!text.includes("S5 · VALID"),"Teacher player cards did not preserve players while removing source/validity diagnostics");
 
     text=await render([
       operation("A",{physical_location:"main_gate",source_domain:"S6",assignment_role:"A",engagement_state:"ENGAGED",task_state:"COMPLETE"}),
       operation("B",{physical_location:"main_gate",source_domain:"S6",assignment_role:"B",engagement_state:"ASSIGNED_NOT_ENGAGED",task_state:"COMPLETE"}),
       operation("C",{physical_location:"main_gate",source_domain:"S6",assignment_role:"WATCHER",engagement_state:"ASSIGNED_NOT_ENGAGED",task_state:"PENDING"}),
     ]);
-    assert((text.match(/main_gate/g)||[]).length===3&&text.includes("Role A")&&text.includes("Role B")&&text.includes("Role WATCHER"),"ACT11 role/location separation was not rendered");
+    assert(text.includes("Role A")&&text.includes("Role B")&&text.includes("Role WATCHER")&&text.includes("ENGAGED")&&text.includes("COMPLETE"),"ACT11 role and operational state were not rendered");
     assert(!text.includes("location-WATCHER")&&!text.includes("station_b"),"Assignment leaked into physical location");
 
     text=await render([operation("A",{physical_location:"UNKNOWN",source_domain:"S6",engagement_state:"UNKNOWN",task_state:"UNKNOWN",validity:"INVARIANT_BREACH",reason_code:"CONTRADICTORY_S6_ENGAGEMENT_RELATIONSHIP"}),operation("B"),operation("C")]);
