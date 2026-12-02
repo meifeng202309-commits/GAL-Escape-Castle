@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-11-28T08:33:00Z
+> Last refreshed: 2026-12-02T05:17:00Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-362 — GA156 full Runtime source accepted; consolidated CD integration
-CURRENT_GATE          = GA156_ALL_RUNTIME_CANONICAL_SOURCE_COMPLETE / CD_CONSOLIDATED_CONSUMER_INTEGRATION / NO_PRODUCTION_GO
-CURRENT_OWNER         = CD — integrate all GA156 approved Runtime text with existing CA357/CA359/CA358 fixes; CA reviews final source
-NEXT_REQUIRED_ACTION  = CD finish one integrated source package including GA156 exact role/phase/trigger Runtime consumer matrix, existing finale Next, post-library share, timeout and Teacher Console/P1 visual changes; send CD→CA source/test handoff. GA copy complete; no Teacher wording approval due. No live publication authorized.
+CURRENT_SPRINT        = CA-363 — CD270 integrated source completed; focused residual UI/ACT6 verification
+CURRENT_GATE          = CD270_SOURCE_MAIN_FIXES_PASS / CA363_NARROW_RESIDUAL_CORRECTION / NO_PRODUCTION_GO
+CURRENT_OWNER         = CD — one bounded residual Pocket/Scene/Discussion copy and ACT6 ack-vote check, then return CA
+NEXT_REQUIRED_ACTION  = CD resolve confirmed duplicate Gitte Pocket clue and ACT4 Scene captions, assess Discussion copies, verify one real ACT6 voice-ack barrier scenario; send one short source/test handoff. Other CD270 fixes ready in source. DB migration080 unapplied; all source edits NOT deployed. CA then final concentrated review and Teacher production decision.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
