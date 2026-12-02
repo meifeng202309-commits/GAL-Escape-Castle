@@ -25,7 +25,7 @@ for(const token of ["v.player_id=p.player_id","semantic_field='act1_choice_id'",
 for(const token of ["resolution='portrait_fixed_fallback'",'effective_round:=2','distinct_choices=3',"resolution_source='player_majority'","'{obligations,act6.effective_vote}'"])assert(act6EffectiveRound.includes(token),`053 correction missing ${token}`);
 assert(app.includes('p_expected_run_id:runId')&&app.includes('requestIdentity("s8-finalize",runId'),'player finalization identity is not run-scoped');
 assert(app.includes('<strong>${localizedHtml("act14.003")}</strong>')&&app.includes('class="s8-separate-screen">${localizedHtml("act14.004")}</strong>'),'ACT14 locked lines are not staged/whole-sentence bold');
-assert(app.includes('delays=[900,1100,1400,1800,1800]')&&css.includes('@keyframes s8Blackout'),'ACT14 staged fade/pause sequence missing');
+assert(app.includes('if(stage===0)sprint8RevealTimer=setTimeout(()=>{stage=1;advance()},900)')&&app.includes('id="s8NextFrame"')&&app.includes('stage+=1;advance()')&&css.includes('@keyframes s8Blackout'),'ACT14 fade-to-mission plus manual one-frame Next sequence missing');
 assert(app.indexOf('await flushSprint6AudioConsumptions()')<app.indexOf('requestIdentity("s8-finalize",runId'),'pending audio flush must precede finalization');
 assert(!/\.s8-ending[^}]*text-transform\s*:\s*uppercase/.test(css),'ACT14 parent must not uppercase ending copy');
 assert(teacher.includes('s8_export_session')&&teacher.includes('application/json')&&teacher.includes('text/csv'),'Teacher JSON/CSV export missing');
