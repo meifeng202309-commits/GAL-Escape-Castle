@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-02T05:25:00Z
+> Last refreshed: 2026-12-02T06:00:00Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-364 — CD271 final concentrated source audit PASS; production approval pending
-CURRENT_GATE          = CA364_CD271_SOURCE_PASS / TEACHER_SINGLE_PRODUCTION_GO_PENDING
-CURRENT_OWNER         = Teacher — decide one unified migration080 and Player/Teacher Pages release authorization
-NEXT_REQUIRED_ACTION  = Teacher approve or defer one coordinated migration080 + exact Player/Teacher source Pages release at 14f6ef2. Upon approval CD performs no-active-human-game precheck, minimal release/readback/smoke and bounded rollback; reports one CD→CA result. Until then production remains prior CA355 version.
+CURRENT_SPRINT        = CA-365 — Teacher-approved coordinated CD271 production release
+CURRENT_GATE          = CA365_TEACHER_PRODUCTION_GO / CD_ONE_BATCH_M080_PAGES_DEPLOY_EXECUTION
+CURRENT_OWNER         = CD — implement migration080 and audited Player/Teacher Pages unified production release
+NEXT_REQUIRED_ACTION  = CD execute Teacher-approved exact CA365 production scope at audited 14f6ef2 source: no-active-human-game/production baseline preflight, migration080, Player/Teacher Pages, minimal real-browser smoke and rollback; preserve nine images/audio/history. Write one CD→CA production completion/blocker. No repeated Teacher permission required.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
