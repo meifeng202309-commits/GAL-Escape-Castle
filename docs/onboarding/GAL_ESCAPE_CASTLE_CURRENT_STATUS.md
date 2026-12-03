@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-03T10:47:00Z
+> Last refreshed: 2026-12-03T11:00:00Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-368 — Dec03 GA157/CD273 integrated source concentrated review PASS
-CURRENT_GATE          = CA368_SOURCE_REVIEW_PASS / LIVE_VISUAL_AUDIO_LIMITS_DOCUMENTED / TEACHER_RELEASE_GO_PENDING
-CURRENT_OWNER         = Teacher — decide new CA368 Player/Teacher Pages release; GA and CD source handoffs completed
-NEXT_REQUIRED_ACTION  = Teacher approve/defer one coordinated release of reviewed GA157/CD273 source bc4cf76b; no new database migration proposed. If GO CD verifies no active human run, deploys Pages and tests focused visual/audio/ACT6/ACT9/ACT10, reports outcome; CA reconciles. Existing 12/02 live Pages remains CA365. No current release authority.
+CURRENT_SPRINT        = CA-369 — Teacher GO Dec03 GA157/CD273 production release
+CURRENT_GATE          = CA369_TEACHER_PRODUCTION_GO / CD_DEPLOYMENT_PENDING
+CURRENT_OWNER         = CD — perform Teacher-approved exact CA368-reviewed Dec03 Pages production deployment
+NEXT_REQUIRED_ACTION  = CD verify no human session active and no drift; deploy audited bc4cf76b Player/Teacher Pages plus GA generated modules (no DB migration); minimal public checks clock/doors/finale Runtime/ACT9/ACT10 and Take-key audio if feasible; report one completion/blocker to CA. New Teacher approval for this same scope is NOT required.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
