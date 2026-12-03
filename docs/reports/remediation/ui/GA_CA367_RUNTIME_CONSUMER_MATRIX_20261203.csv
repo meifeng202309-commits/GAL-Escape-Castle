@@ -1,0 +1,46 @@
+Slide,Role,Canonical_source,Phase_trigger,NL,ZH,CD_consumer_instruction
+3,ALL,act02.024 (aliases runtime.signal.restored_messages / runtime.signal.restored_no_messages),ACT2 meeting_discussion; composer open,Je merkt dat het signaal hersteld is. Je kunt nu vlot sms'en met je teamgenoten.,你发现信号已恢复，可以和伙伴顺畅地发短信了。,"Single signal sentence; preserve actual queued route suggestions below as one separate row per player, NL/ZH separated; no concatenation."
+4,ALL,act04-05.runtime.no_majority,ALL ACTs with genuine no-majority formal ballot and revote,Er is geen meerderheid. Overleg opnieuw in het Discussion-gedeelte en stem daarna opnieuw.,没有形成多数票，请在 Discussion 区重新讨论，然后再次投票。,"Runtime only; generalize from ACT2/5 to every applicable ACT and round, use authoritative current/previous ballot outcome, not fixed round 2; preserve each existing revote policy."
+6,ALL,act04-05.022 (unchanged),ACT6 entry waiting,,,Remove obsolete technical wait; current branch app.js renderAct6EntryBarrier already removed; verify candidate.
+7,ALL,runtime.portrait.shared_intro,ACT6 entry through discussion/vote; not answer,"Het grote portret kijkt jullie aan. Een lage, koude stem klinkt vlak bij je oor. Het lijkt alsof ze van alle kanten komt, maar ook diep uit je eigen gedachten. ‘Eén vraag. Jullie mogen maar één vraag stellen.’",那幅巨大的肖像注视着你们。一个低沉、冰冷的声音在耳边响起。它似乎来自四面八方，又似乎来自你自己的内心深处。“一个问题，只能问一个问题。”,"One first paragraph for all roles, persist through ACK; no duplicate act06.001."
+7,ALL,runtime.portrait.vote_open,ACT6 actual ballot open and own vote available,Stem nu in de Discussion Room op de vraag die jullie willen stellen.,请现在在 Discussion Room 投票，选择你们想问的问题。,Second separate paragraph; no early vote imperative; before ballot use existing discussion guidance only in Runtime.
+12,Anna,runtime.page.v1.019 / act09.006,ACT9 initial private clue discussion; matching role only,"In de grote zaal staan deuren in verschillende kleuren. Je krijgt een aanwijzing die alleen jij kunt zien:
+‘Achter de rode deur krioelt het op de vloer van de bewakers van het kasteel.’
+Beslis zelf of je deze informatie met je teamgenoten wilt delen.","大厅里有几扇不同颜色的门。你得到一条只对你可见的线索：
+“红门后满地都爬着城堡的守护者。”
+请根据自己的判断，选择是否与伙伴分享这条信息。","Remove shared activation/entry phrase from private clue; keep neutral introduction; shared act09.004 if retained only in Runtime, not Discussion heading. Fallback key role-matched."
+12,Gitte,runtime.page.v1.035 / act09.005,ACT9 initial private clue discussion; matching role only,"In de grote zaal staan deuren in verschillende kleuren. Je krijgt een aanwijzing die alleen jij kunt zien:
+‘De rode deur moet eerst worden geactiveerd.’
+Beslis zelf of je deze informatie met je teamgenoten wilt delen.","大厅里有几扇不同颜色的门。你得到一条只对你可见的线索：
+“红门应该先启动。”
+请根据自己的判断，选择是否与伙伴分享这条信息。","Remove shared activation/entry phrase from private clue; keep neutral introduction; shared act09.004 if retained only in Runtime, not Discussion heading. Fallback key role-matched."
+12,Linda,runtime.page.v1.041 / act09.007,ACT9 initial private clue discussion; matching role only,"In de grote zaal staan deuren in verschillende kleuren. Je krijgt een aanwijzing die alleen jij kunt zien:
+‘De blauwe deur kan pas na de rode deur worden geactiveerd.’
+Beslis zelf of je deze informatie met je teamgenoten wilt delen.","大厅里有几扇不同颜色的门。你得到一条只对你可见的线索：
+“蓝门必须在红门之后才能启动。”
+请根据自己的判断，选择是否与伙伴分享这条信息。","Remove shared activation/entry phrase from private clue; keep neutral introduction; shared act09.004 if retained only in Runtime, not Discussion heading. Fallback key role-matched."
+13,ALL,runtime.act9.first_action_vote,"Normal ACT9 first-action decision; after initial discussion, first vote is next action",Stem over de actie die jullie als eerste moeten ondernemen.,请投票决定你们第一步应该采取的行动。,"Teacher clarification: normal next-step instruction for all three, unrelated to error/unsafe feedback. Show on normal first vote path; no dependency on act09.006, prior wrong vote, or retry. Preserve existing vote availability."
+14,ALL,act09.014 / runtime.page.v1.060,red activated; step2 context,"De rode deur is geactiveerd.
+Bespreek wat jullie nu doen.","红门已经启动。
+请讨论接下来要采取的行动。",Remove crossed-out warning both languages. Retain narrative and discussion sentence; if actual next action is vote use phase-appropriate vote guidance.
+15,ALL,runtime.page.v1.020 / runtime.act9.next_action_vote,act9_console step3 following do_not_enter,"Jullie zijn niet door de rode deur gegaan.
+Een zwak blauw controlelampje begint te knipperen: de blauwe deur kan nu worden geactiveerd.
+Stem over jullie volgende actie.","你们没有进入红门。
+一盏暗蓝色指示灯开始闪烁，这表示蓝门现在可以启动。
+请投票决定下一步行动。",Replace both discussion sentences; no duplicates; after locked show waiting rather than voting imperative.
+16,Anna,act10.002 + runtime.act10.private_preference,act10_private; matching role and own choice unlocked,"Je krijgt een advies dat alleen jij kunt zien:
+‘Neem de gouden sleutel niet mee. Anders gaat het alarm af en kunnen ze hier sneller zijn.’
+Vind jij persoonlijk dat jullie de gouden sleutel moeten meenemen? Geef bij Action jouw mening (alleen jij kunt die zien).","你得到一条只有自己能看到的建议：
+“不要拿走金钥匙。否则警报会响，它们可能更快来到这里。”
+你个人认为是否应该拿走金钥匙？请在 Action 区说出你的想法（仅你个人能看到）。",Preserve private clue and scene narrative; after lock waiting only; never show peers' private positions.
+16,Gitte,act10.001 + runtime.act10.private_preference,act10_private; matching role and own choice unlocked,"Je krijgt een advies dat alleen jij kunt zien:
+‘Neem de gouden sleutel mee. Zonder die sleutel kan het langer duren om de hoofdpoort te openen.’
+Vind jij persoonlijk dat jullie de gouden sleutel moeten meenemen? Geef bij Action jouw mening (alleen jij kunt die zien).","你得到一条只有自己能看到的建议：
+“带走金钥匙。没有它，打开主门可能需要更多时间。”
+你个人认为是否应该拿走金钥匙？请在 Action 区说出你的想法（仅你个人能看到）。",Preserve private clue and scene narrative; after lock waiting only; never show peers' private positions.
+16,Linda,act10.003 + runtime.act10.private_preference,act10_private; matching role and own choice unlocked,"Je krijgt een advies dat alleen jij kunt zien:
+‘Ook zonder deze gouden sleutel kun je de hoofdpoort openen. Waarom zou je hem dan toch meenemen?’
+Vind jij persoonlijk dat jullie de gouden sleutel moeten meenemen? Geef bij Action jouw mening (alleen jij kunt die zien).","你得到一条只有自己能看到的建议：
+“不带走这把金钥匙，也能打开主门。那么，为什么一定要带走它？”
+你个人认为是否应该拿走金钥匙？请在 Action 区说出你的想法（仅你个人能看到）。",Preserve private clue and scene narrative; after lock waiting only; never show peers' private positions.
+17,ALL,runtime.act10.discussion_open,act10_discussion composer open,Bespreek nu met je teamgenoten of jullie de gouden sleutel zullen meenemen.,现在开始和伙伴讨论是否拿走金钥匙。,Suppress private_choices_revealed display but retain underlying data; no early ballot prompt.
