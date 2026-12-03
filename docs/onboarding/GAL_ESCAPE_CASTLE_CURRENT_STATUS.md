@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-02T15:45:00Z
+> Last refreshed: 2026-12-03T03:30:00Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-366 — CD272 CA365 production release reconciled successfully
-CURRENT_GATE          = CA365_PRODUCTION_PAGES_AND_M080_RELEASE_SUCCESS / HUMAN_MULTI_ACT_TRIAL_PENDING
-CURRENT_OWNER         = Teacher — conduct real three-GAL plus Teacher next gameplay trial of deployed CA365 version
-NEXT_REQUIRED_ACTION  = Teacher test actual public site join, Library reunion/sharing, ACT4 personal vs ACT5 formal ballot, ACT6 Castle Voice ACK and vote, GA Runtime instructions, ACT14 Next/Switch. CA independently confirmed Pages run 46819647658 success and production migration 20261202054152 applied with reunion guard. CD production multi-act smoke NOT_RUN; return only actual observed defects. No additional speculative implementation gate.
+CURRENT_SPRINT        = CA-367 — Dec03 human trial 19-slide report owner-split and one-batch assignment
+CURRENT_GATE          = DEC03_GA_RUNTIME_AND_CD_UI_AUDIO_SOURCE_WORK / NOT_DEPLOY_AUTHORIZED
+CURRENT_OWNER         = GA — all Dec03 Runtime canonical NL/ZH changes; CD — non-Runtime UI/actions/audio and later exact GA consumer wiring, parallel
+NEXT_REQUIRED_ACTION  = GA complete Dec03 Runtime manuscript with one formal GA→CA/CD handoff; CD independently fix/diagnose Dec03 non-Runtime issues p1,2,5,8-11,18,19 and code interfaces, then integrate full GA source in one candidate. Both follow 19-slide CA367 repository index. CA perform one consolidated review and obtain NEW Teacher deployment authorization; no production writes yet.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
