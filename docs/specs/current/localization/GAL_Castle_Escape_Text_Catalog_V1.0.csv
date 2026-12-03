@@ -100,7 +100,7 @@ act02.020,ACT 2 — First Contact,static,bilingual,I saw a shadow move at the en
 act02.021,ACT 2 — First Contact,static,bilingual,"Warm air came through the vent, with a faint scraping sound.","Er kwam warme lucht door het ventilatierooster, met een zacht schurend geluid.",暖空气从通风口吹进来，还伴随着轻微的摩擦声。,REUSED_REVIEWED,
 act02.022,ACT 2 — First Contact,static,bilingual,You grab what you can and leave the room.,Je grijpt wat je kunt meenemen en verlaat de kamer.,你拿上能带走的东西，离开了房间。,REUSED_REVIEWED,
 act02.023,ACT 2 — First Contact,static,bilingual,Moving through the castle...,Door het kasteel bewegen...,正在穿过城堡……,REUSED_REVIEWED,
-act02.024,ACT 2 — First Contact,static,bilingual,SIGNAL RESTORED,SIGNAAL HERSTELD,信号已恢复,REUSED_REVIEWED,
+act02.024,ACT 2 — First Contact,static,bilingual,You notice the signal is restored and can now text your teammates smoothly.,Je merkt dat het signaal hersteld is. Je kunt nu vlot sms'en met je teamgenoten.,你发现信号已恢复，可以和伙伴顺畅地发短信了。,GA_TEACHER_APPROVED_2026_12_03, | CA367: Same text for all; actual chat available. Render one key only.
 act02.025,ACT 2 — First Contact,static,bilingual,THREE DEVICES CONNECTED,DRIE APPARATEN VERBONDEN,三台设备已连接,REUSED_REVIEWED,
 act02.026,ACT 2 — First Contact,static,bilingual,You do not all know the same things.,Jullie weten niet allemaal hetzelfde.,你们三个人掌握的信息并不相同。,REUSED_REVIEWED,
 act02.027,ACT 2 — First Contact,static,bilingual,Share what you know. Question what you hear.,Deel wat je weet. Stel vragen bij wat je hoort.,分享你知道的信息。对你听到的内容提出质疑。,REUSED_REVIEWED,
@@ -257,9 +257,9 @@ act09.001,ACT 9 — Great Hall,static,bilingual,RED DOOR,RODE DEUR,红门,REUSED
 act09.002,ACT 9 — Great Hall,static,bilingual,BLUE DOOR,BLAUWE DEUR,蓝门,REUSED_REVIEWED,
 act09.003,ACT 9 — Great Hall,static,bilingual,BLACK DOOR,ZWARTE DEUR,黑门,REUSED_REVIEWED,
 act09.004,ACT 9 — Great Hall,static,bilingual,A DOOR MAY BE ACTIVATED WITHOUT ENTERING.,EEN DEUR KAN WORDEN GEACTIVEERD ZONDER ERIN TE GAAN.,门可以在不进入的情况下被启动。,REUSED_REVIEWED,
-act09.005,ACT 9 — Great Hall,static,bilingual,THE RED DOOR OPENS FIRST.,DE RODE DEUR GAAT EERST OPEN.,红门先打开。,REUSED_REVIEWED,
-act09.006,ACT 9 — Great Hall,static,bilingual,THE FIRST DOOR IS NOT SAFE.,DE EERSTE DEUR IS NIET VEILIG.,第一扇门不安全。,REUSED_REVIEWED,
-act09.007,ACT 9 — Great Hall,static,bilingual,BLUE OPENS ONLY AFTER RED.,BLAUW GAAT PAS OPEN NA ROOD.,蓝门只能在红门之后打开。,REUSED_REVIEWED,
+act09.005,ACT 9 — Great Hall,static,bilingual,The red door must be activated first.,De rode deur moet eerst worden geactiveerd.,红门应该先启动。,GA_TEACHER_APPROVED_2026_12_03, | CA367: Role-private clue only: Gitte; maintain knowledge_key and delivery owner.
+act09.006,ACT 9 — Great Hall,static,bilingual,The floor behind the red door is crawling with the castle's guardians.,Achter de rode deur krioelt het op de vloer van de bewakers van het kasteel.,红门后满地都爬着城堡的守护者。,GA_TEACHER_APPROVED_2026_12_03, | CA367: Role-private clue only: Anna; maintain knowledge_key and delivery owner.
+act09.007,ACT 9 — Great Hall,static,bilingual,The blue door can only be activated after the red door.,De blauwe deur kan pas na de rode deur worden geactiveerd.,蓝门必须在红门之后才能启动。,GA_TEACHER_APPROVED_2026_12_03, | CA367: Role-private clue only: Linda; maintain knowledge_key and delivery owner.
 act09.008,ACT 9 — Great Hall,static,bilingual,3 minutes,3 minuten,3分钟,REUSED_REVIEWED,
 act09.009,ACT 9 — Great Hall,static,bilingual,NO CONSENSUS. NO ACTION.,"Bij deze stemming werd geen overeenstemming bereikt. Daarom heeft het systeem geen deur geactiveerd en is niemand door een deur gegaan.
 Overleg verder en wacht tot de leerkracht de volgende stemronde opent.","这轮投票没有形成共识，所以系统没有执行开门或进入的动作。
@@ -268,9 +268,9 @@ act09.010,ACT 9 — Great Hall,static,bilingual,ACTIVATE WHICH DOOR FIRST?,WELKE
 act09.011,ACT 9 — Great Hall,static,bilingual,RED,ROOD,红,REUSED_REVIEWED,
 act09.012,ACT 9 — Great Hall,static,bilingual,BLUE,BLAUW,蓝,REUSED_REVIEWED,
 act09.013,ACT 9 — Great Hall,static,bilingual,BLACK,ZWART,黑,REUSED_REVIEWED,
-act09.014,ACT 9 — Great Hall,static,bilingual,RED DOOR ACTIVATED.,"De rode deur is geactiveerd.
-Let op: een deur activeren betekent niet dat je er ook doorheen moet gaan. Bespreek wat jullie nu doen.","红门已经启动。
-请注意：启动一扇门并不等于必须从门中进入。请讨论接下来要采取的行动。",GA_TEACHER_APPROVED_2026_11_23, | GA approved page(s) ANNA-044/GITTE-044/LINDA-044; NL/ZH newlines must be rendered as separate lines.
+act09.014,ACT 9 — Great Hall,static,bilingual,The red door is activated. Discuss what to do next.,"De rode deur is geactiveerd.
+Bespreek wat jullie nu doen.","红门已经启动。
+请讨论接下来要采取的行动。",GA_TEACHER_APPROVED_2026_12_03, | GA approved page(s) ANNA-044/GITTE-044/LINDA-044; NL/ZH newlines must be rendered as separate lines. | CA367: Remove redundant caution; no mechanic change.
 act09.015,ACT 9 — Great Hall,static,bilingual,ENTER RED,GA DOOR ROOD,进入红门,REUSED_REVIEWED,
 act09.016,ACT 9 — Great Hall,static,bilingual,DO NOT ENTER,NIET BINNENGAAN,不要进入,REUSED_REVIEWED,
 act09.017,ACT 9 — Great Hall,static,bilingual,A dull blue indicator flickers on.,Een dof blauw controlelampje flikkert aan.,一盏暗淡的蓝色指示灯闪了起来。,REUSED_REVIEWED,
@@ -288,20 +288,14 @@ act09.026,ACT 9 — Great Hall,static,bilingual,The Blue Door opens into a narro
 act09.027,ACT 9 — Great Hall,static,bilingual,Something gold lies on a small pedestal.,Op een kleine sokkel ligt iets goudkleurigs.,一个小基座上放着一件金色的东西。,REUSED_REVIEWED,
 act09.028,ACT 9 — Great Hall,static,bilingual,[ENTER],[GA NAAR BINNEN],[进入],REUSED_REVIEWED,
 act10.001,ACT 10 — Golden Key,static,bilingual,"Take it. Without it, you'll need more time to open the Main Gate.","Je krijgt een advies dat alleen jij kunt zien:
-‘Neem de gouden sleutel mee. Zonder die sleutel kan het langer duren om de hoofdpoort te openen.’
-Beslis tijdens het overleg of je dit aan de anderen vertelt en neem daarna deel aan de groepskeuze.","你得到一条只有自己能看到的建议：
-“带走金钥匙。没有它，打开主门可能需要更多时间。”
-请在讨论中决定是否告诉伙伴，再参与团队选择。",GA_TEACHER_APPROVED_2026_11_23, | GA approved page(s) GITTE-053; NL/ZH newlines must be rendered as separate lines.
+‘Neem de gouden sleutel mee. Zonder die sleutel kan het langer duren om de hoofdpoort te openen.’","你得到一条只有自己能看到的建议：
+“带走金钥匙。没有它，打开主门可能需要更多时间。”",GA_TEACHER_APPROVED_2026_12_03, | GA approved page(s) GITTE-053; NL/ZH newlines must be rendered as separate lines. | CA367: Private advice only; phase-specific guidance separate.
 act10.002,ACT 10 — Golden Key,static,bilingual,"Don't take it. The alarm will go off, and they'll get here sooner.","Je krijgt een advies dat alleen jij kunt zien:
-‘Neem de gouden sleutel niet mee. Anders gaat het alarm af en kunnen ze hier sneller zijn.’
-Beslis tijdens het overleg of je dit aan de anderen vertelt en neem daarna deel aan de groepskeuze.","你得到一条只有自己能看到的建议：
-“不要拿走金钥匙。否则警报会响，它们可能更快来到这里。”
-请在讨论中决定是否告诉伙伴，再参与团队选择。",GA_TEACHER_APPROVED_2026_11_23, | GA approved page(s) ANNA-053; NL/ZH newlines must be rendered as separate lines.
+‘Neem de gouden sleutel niet mee. Anders gaat het alarm af en kunnen ze hier sneller zijn.’","你得到一条只有自己能看到的建议：
+“不要拿走金钥匙。否则警报会响，它们可能更快来到这里。”",GA_TEACHER_APPROVED_2026_12_03, | GA approved page(s) ANNA-053; NL/ZH newlines must be rendered as separate lines. | CA367: Private advice only; phase-specific guidance separate.
 act10.003,ACT 10 — Golden Key,static,bilingual,The gate can be opened without it. Why bother?,"Je krijgt een advies dat alleen jij kunt zien:
-‘Ook zonder deze gouden sleutel kun je de hoofdpoort openen. Waarom zou je hem dan toch meenemen?’
-Beslis tijdens het overleg of je dit aan de anderen vertelt en neem daarna deel aan de groepskeuze.","你得到一条只有自己能看到的建议：
-“不带走这把金钥匙，也能打开主门。那么，为什么一定要带走它？”
-请在讨论中决定是否告诉伙伴，再参与团队选择。",GA_TEACHER_APPROVED_2026_11_23, | GA approved page(s) LINDA-053; NL/ZH newlines must be rendered as separate lines.
+‘Ook zonder deze gouden sleutel kun je de hoofdpoort openen. Waarom zou je hem dan toch meenemen?’","你得到一条只有自己能看到的建议：
+“不带走这把金钥匙，也能打开主门。那么，为什么一定要带走它？”",GA_TEACHER_APPROVED_2026_12_03, | GA approved page(s) LINDA-053; NL/ZH newlines must be rendered as separate lines. | CA367: Private advice only; phase-specific guidance separate.
 act10.004,ACT 10 — Golden Key,static,bilingual,Take the key,Neem de sleutel,拿走钥匙,REUSED_REVIEWED,
 act10.005,ACT 10 — Golden Key,static,bilingual,Leave the key,Laat de sleutel liggen,留下钥匙,REUSED_REVIEWED,
 act10.006,ACT 10 — Golden Key,static,bilingual,TAKE,NEMEN,拿走,REUSED_REVIEWED,
@@ -427,9 +421,9 @@ act01-a.014b,ACT 1 — Anna phone inspection,static,bilingual,For now you cannot
 runtime.castle_voice.first_audible,ACT 6 — Portrait first audible castle voice,static,bilingual,"The huge portrait stares at you. A low, cold voice sounds close to your ear. It seems to come from everywhere and from within your own mind. The voice says:","Het grote portret kijkt jullie aan. Een lage, koude stem klinkt vlak bij je oor. Het lijkt alsof ze van alle kanten komt, maar ook diep uit je eigen gedachten. De stem zegt:",那幅巨大的肖像注视着你们。一个低沉、冰冷的声音在耳边响起。它似乎来自四面八方，又似乎来自你自己的内心深处。那个声音说道：,GA_TEACHER_APPROVED_2026_11_14,ACT6 portrait introduction for Anna/Linda's first audible Castle Voice. Precede existing act06.001; needs server-authoritative per-Player heard state and reconnect-idempotence. Gitte already heard voice in ACT1 dream.
 runtime.castle_voice.returning,ACT 6 — Portrait repeated castle voice,static,bilingual,The huge portrait stares at you. That mysterious voice returns:,Het grote portret kijkt jullie aan. Die mysterieuze stem klinkt opnieuw:,那幅巨大的肖像注视着你们。那个神秘的声音又出现了：,GA_TEACHER_APPROVED_2026_11_14,"ACT6 portrait for Gitte (dream heard in ACT1), and later recurring audible voice for any role. Use before existing portrait speech; never repeatedly append on polling."
 act04-05.runtime.group_ballot_open,ACT5 — formal group ballot,static,bilingual,Voting starts now. Vote in Discussion Room. Everyone follows the majority.,De stemming begint nu. Breng je stem uit in de Discussion Room. Iedereen volgt de keuze die de meerderheid van de stemmen krijgt.,现在开始投票。请在 Discussion Room 投票，所有人按照获得多数票的选择行动。,GA_TEACHER_DIRECTED_2026_11_28,Runtime only; actual formal ballot open and controls available; all 3 live votes required; never private choice or discussion. Actual voteArea in Discussion Room; no relocation.
-act04-05.runtime.no_majority,ACT5 — formal ballot no majority,static,bilingual,"There is no majority. Discuss again in Discussion, then vote again.",Er is geen meerderheid. Overleg opnieuw in het Discussion-gedeelte en stem daarna opnieuw.,没有形成多数票，请在 Discussion 区重新讨论，然后再次投票。,GA_TEACHER_DIRECTED_2026_11_28,Runtime only after genuine 1:1:1 completed formal ballot; discussion before revote; never 2:1 or private choices.
-runtime.signal.restored_messages,GA-156 Runtime event,static,bilingual,Signal restored; received messages; type in Discussion Room.,Het signaal is hersteld. Je ziet de berichten die je teamgenoten je hebben gestuurd. Je kunt nu met hen sms'en. Typ in de Discussion Room rechts wat je tegen hen wilt zeggen.,信号已恢复，你看到了其他伙伴发给你的信息。此时你可以通过手机短信和她们通信了。请在右边 Discussion Room 里输入你想说的话。,GA_TEACHER_APPROVED_2026_11_28,Actual received messages and open chat only.
-runtime.signal.restored_no_messages,GA-156 Runtime event,static,bilingual,Signal restored; type in Discussion Room.,Het signaal is hersteld. Je kunt nu met je teamgenoten sms'en. Typ in de Discussion Room rechts wat je tegen hen wilt zeggen.,信号已恢复。此时你可以通过手机短信和伙伴通信了。请在右边 Discussion Room 里输入你想说的话。,GA_TEACHER_APPROVED_2026_11_28,Chat open; no received messages.
+act04-05.runtime.no_majority,ACT5 — formal ballot no majority,static,bilingual,"There is no majority. Discuss again in Discussion, then vote again.",Er is geen meerderheid. Overleg opnieuw in het Discussion-gedeelte en stem daarna opnieuw.,没有形成多数票，请在 Discussion 区重新讨论，然后再次投票。,GA_TEACHER_DIRECTED_2026_11_28,"GLOBAL: Runtime only, actual completed formal ballot without majority in ANY ACT; show before revote, never 2:1 or private choice; preserve existing rule per ACT."
+runtime.signal.restored_messages,GA-156 Runtime event,static,bilingual,You notice the signal is restored and can now text your teammates smoothly.,Je merkt dat het signaal hersteld is. Je kunt nu vlot sms'en met je teamgenoten.,你发现信号已恢复，可以和伙伴顺畅地发短信了。,GA_TEACHER_APPROVED_2026_12_03,Actual received messages and open chat only. | CA367: Same text for all; actual chat available. Render one key only.
+runtime.signal.restored_no_messages,GA-156 Runtime event,static,bilingual,You notice the signal is restored and can now text your teammates smoothly.,Je merkt dat het signaal hersteld is. Je kunt nu vlot sms'en met je teamgenoten.,你发现信号已恢复，可以和伙伴顺畅地发短信了。,GA_TEACHER_APPROVED_2026_12_03,Chat open; no received messages. | CA367: Same text for all; actual chat available. Render one key only.
 runtime.portrait.discussion_guidance,GA-156 Runtime event,static,bilingual,Discuss the question; vote once open.,Overleg eerst bij Discussion welke vraag jullie willen stellen. Stem zodra de stemming is geopend.,请先在 Discussion 区讨论你们最想问的问题，等待投票开放后投票。,GA_TEACHER_APPROVED_2026_11_28,Append after act06.001 only after intro acknowledgement and actual discussion open.
 runtime.portrait.vote_open,GA-156 Runtime event,static,bilingual,Vote for the question.,Stem nu in de Discussion Room op de vraag die jullie willen stellen.,请现在在 Discussion Room 投票，选择你们想问的问题。,GA_TEACHER_APPROVED_2026_11_28,Actual vote open.
 runtime.act11.wrong_key_voice,GA-156 Runtime event,static,bilingual,Wrong key feedback and returning mocking voice; wait or follow available action.,"Verkeerd meisje. Verkeerde sleutel. Indrukwekkend.
@@ -439,3 +433,8 @@ Wacht op de volgende stap. Als er bij Action een handeling beschikbaar is, volg 
 请等待游戏显示下一步；如果 Action 区出现可用操作，请按照提示继续。",GA_TEACHER_APPROVED_2026_11_28,"Exact act11.010 wrong-key event only; replace old feedback, not all failures."
 runtime.act11.leave_key_guidance,GA-156 Runtime event,static,bilingual,Left golden key; coordinate stations.,Jullie hebben besloten de gouden sleutel niet mee te nemen. Spreek bij Discussion af welke posten nu bediend kunnen worden en volg alleen de opties die bij Action werkelijk beschikbaar zijn.,你们决定不带走金钥匙。请先在 Discussion 区确定当前可操作的岗位，再按照 Action 区显示的实际选项继续。,GA_TEACHER_APPROVED_2026_11_28,LEAVE branch only; discussion then choose when allocation open; C available when gold_key false.
 runtime.action.accepted_waiting,GA-156 Runtime event,static,bilingual,Your choice is locked; wait for the other players.,Je keuze is ontvangen en vastgelegd. Wacht op de andere spelers.,你的选择已提交并锁定。请等待其他玩家。,GA_TEACHER_APPROVED_2026_11_28,Replace acceptedWaiting visible English only; actual accepted state.
+runtime.portrait.shared_intro,CA367 Runtime,static,bilingual,"The great portrait looks at you. A low, cold voice sounds in your ear, as if from everywhere and deep within your mind. One question. You may ask only one question.","Het grote portret kijkt jullie aan. Een lage, koude stem klinkt vlak bij je oor. Het lijkt alsof ze van alle kanten komt, maar ook diep uit je eigen gedachten. ‘Eén vraag. Jullie mogen maar één vraag stellen.’",那幅巨大的肖像注视着你们。一个低沉、冰冷的声音在耳边响起。它似乎来自四面八方，又似乎来自你自己的内心深处。“一个问题，只能问一个问题。”,GA_TEACHER_APPROVED_2026_12_03,ACT6 identical all roles; replaces visible role-varying intro and separate act06.001; preserve ACK.
+runtime.act9.first_action_vote,CA367 Runtime,static,bilingual,Vote on the action you should take first.,Stem over de actie die jullie als eerste moeten ondernemen.,请投票决定你们第一步应该采取的行动。,GA_TEACHER_APPROVED_2026_12_03,"Normal ACT9 first action guidance for ALL, independent of correct/wrong vote or private clue. Display as soon as next action is first vote; not error feedback."
+runtime.act9.next_action_vote,CA367 Runtime,static,bilingual,Vote on your next action.,Stem over jullie volgende actie.,请投票决定下一步行动。,GA_TEACHER_APPROVED_2026_12_03,ACT9 next decision; normal action guidance.
+runtime.act10.private_preference,CA367 Runtime,static,bilingual,Do you personally think the golden key should be taken? Give your opinion in Action (only you can see it).,Vind jij persoonlijk dat jullie de gouden sleutel moeten meenemen? Geef bij Action jouw mening (alleen jij kunt die zien).,你个人认为是否应该拿走金钥匙？请在 Action 区说出你的想法（仅你个人能看到）。,GA_TEACHER_APPROVED_2026_12_03,ACT10 private unlocked choice only.
+runtime.act10.discussion_open,CA367 Runtime,static,bilingual,Now discuss with your teammates whether to take the golden key.,Bespreek nu met je teamgenoten of jullie de gouden sleutel zullen meenemen.,现在开始和伙伴讨论是否拿走金钥匙。,GA_TEACHER_APPROVED_2026_12_03,ACT10 discussion open; no reveal.
