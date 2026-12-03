@@ -697,9 +697,9 @@ export const LOCALIZATION_CATALOG = {
   "act02.024": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "SIGNAL RESTORED",
-    "nl": "SIGNAAL HERSTELD",
-    "zh": "信号已恢复"
+    "englishMaster": "You notice the signal is restored and can now text your teammates smoothly.",
+    "nl": "Je merkt dat het signaal hersteld is. Je kunt nu vlot sms'en met je teamgenoten.",
+    "zh": "你发现信号已恢复，可以和伙伴顺畅地发短信了。"
   },
   "act02.025": {
     "textType": "static",
@@ -1544,23 +1544,23 @@ export const LOCALIZATION_CATALOG = {
   "act09.005": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "THE RED DOOR OPENS FIRST.",
-    "nl": "DE RODE DEUR GAAT EERST OPEN.",
-    "zh": "红门先打开。"
+    "englishMaster": "The red door must be activated first.",
+    "nl": "De rode deur moet eerst worden geactiveerd.",
+    "zh": "红门应该先启动。"
   },
   "act09.006": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "THE FIRST DOOR IS NOT SAFE.",
-    "nl": "DE EERSTE DEUR IS NIET VEILIG.",
-    "zh": "第一扇门不安全。"
+    "englishMaster": "The floor behind the red door is crawling with the castle's guardians.",
+    "nl": "Achter de rode deur krioelt het op de vloer van de bewakers van het kasteel.",
+    "zh": "红门后满地都爬着城堡的守护者。"
   },
   "act09.007": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "BLUE OPENS ONLY AFTER RED.",
-    "nl": "BLAUW GAAT PAS OPEN NA ROOD.",
-    "zh": "蓝门只能在红门之后打开。"
+    "englishMaster": "The blue door can only be activated after the red door.",
+    "nl": "De blauwe deur kan pas na de rode deur worden geactiveerd.",
+    "zh": "蓝门必须在红门之后才能启动。"
   },
   "act09.008": {
     "textType": "static",
@@ -1607,9 +1607,9 @@ export const LOCALIZATION_CATALOG = {
   "act09.014": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "RED DOOR ACTIVATED.",
-    "nl": "De rode deur is geactiveerd.\nLet op: een deur activeren betekent niet dat je er ook doorheen moet gaan. Bespreek wat jullie nu doen.",
-    "zh": "红门已经启动。\n请注意：启动一扇门并不等于必须从门中进入。请讨论接下来要采取的行动。"
+    "englishMaster": "The red door is activated. Discuss what to do next.",
+    "nl": "De rode deur is geactiveerd.\nBespreek wat jullie nu doen.",
+    "zh": "红门已经启动。\n请讨论接下来要采取的行动。"
   },
   "act09.015": {
     "textType": "static",
@@ -1713,22 +1713,22 @@ export const LOCALIZATION_CATALOG = {
     "textType": "static",
     "displayPolicy": "bilingual",
     "englishMaster": "Take it. Without it, you'll need more time to open the Main Gate.",
-    "nl": "Je krijgt een advies dat alleen jij kunt zien:\n‘Neem de gouden sleutel mee. Zonder die sleutel kan het langer duren om de hoofdpoort te openen.’\nBeslis tijdens het overleg of je dit aan de anderen vertelt en neem daarna deel aan de groepskeuze.",
-    "zh": "你得到一条只有自己能看到的建议：\n“带走金钥匙。没有它，打开主门可能需要更多时间。”\n请在讨论中决定是否告诉伙伴，再参与团队选择。"
+    "nl": "Je krijgt een advies dat alleen jij kunt zien:\n‘Neem de gouden sleutel mee. Zonder die sleutel kan het langer duren om de hoofdpoort te openen.’",
+    "zh": "你得到一条只有自己能看到的建议：\n“带走金钥匙。没有它，打开主门可能需要更多时间。”"
   },
   "act10.002": {
     "textType": "static",
     "displayPolicy": "bilingual",
     "englishMaster": "Don't take it. The alarm will go off, and they'll get here sooner.",
-    "nl": "Je krijgt een advies dat alleen jij kunt zien:\n‘Neem de gouden sleutel niet mee. Anders gaat het alarm af en kunnen ze hier sneller zijn.’\nBeslis tijdens het overleg of je dit aan de anderen vertelt en neem daarna deel aan de groepskeuze.",
-    "zh": "你得到一条只有自己能看到的建议：\n“不要拿走金钥匙。否则警报会响，它们可能更快来到这里。”\n请在讨论中决定是否告诉伙伴，再参与团队选择。"
+    "nl": "Je krijgt een advies dat alleen jij kunt zien:\n‘Neem de gouden sleutel niet mee. Anders gaat het alarm af en kunnen ze hier sneller zijn.’",
+    "zh": "你得到一条只有自己能看到的建议：\n“不要拿走金钥匙。否则警报会响，它们可能更快来到这里。”"
   },
   "act10.003": {
     "textType": "static",
     "displayPolicy": "bilingual",
     "englishMaster": "The gate can be opened without it. Why bother?",
-    "nl": "Je krijgt een advies dat alleen jij kunt zien:\n‘Ook zonder deze gouden sleutel kun je de hoofdpoort openen. Waarom zou je hem dan toch meenemen?’\nBeslis tijdens het overleg of je dit aan de anderen vertelt en neem daarna deel aan de groepskeuze.",
-    "zh": "你得到一条只有自己能看到的建议：\n“不带走这把金钥匙，也能打开主门。那么，为什么一定要带走它？”\n请在讨论中决定是否告诉伙伴，再参与团队选择。"
+    "nl": "Je krijgt een advies dat alleen jij kunt zien:\n‘Ook zonder deze gouden sleutel kun je de hoofdpoort openen. Waarom zou je hem dan toch meenemen?’",
+    "zh": "你得到一条只有自己能看到的建议：\n“不带走这把金钥匙，也能打开主门。那么，为什么一定要带走它？”"
   },
   "act10.004": {
     "textType": "static",
@@ -2419,16 +2419,16 @@ export const LOCALIZATION_CATALOG = {
   "runtime.signal.restored_messages": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "Signal restored; received messages; type in Discussion Room.",
-    "nl": "Het signaal is hersteld. Je ziet de berichten die je teamgenoten je hebben gestuurd. Je kunt nu met hen sms'en. Typ in de Discussion Room rechts wat je tegen hen wilt zeggen.",
-    "zh": "信号已恢复，你看到了其他伙伴发给你的信息。此时你可以通过手机短信和她们通信了。请在右边 Discussion Room 里输入你想说的话。"
+    "englishMaster": "You notice the signal is restored and can now text your teammates smoothly.",
+    "nl": "Je merkt dat het signaal hersteld is. Je kunt nu vlot sms'en met je teamgenoten.",
+    "zh": "你发现信号已恢复，可以和伙伴顺畅地发短信了。"
   },
   "runtime.signal.restored_no_messages": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "Signal restored; type in Discussion Room.",
-    "nl": "Het signaal is hersteld. Je kunt nu met je teamgenoten sms'en. Typ in de Discussion Room rechts wat je tegen hen wilt zeggen.",
-    "zh": "信号已恢复。此时你可以通过手机短信和伙伴通信了。请在右边 Discussion Room 里输入你想说的话。"
+    "englishMaster": "You notice the signal is restored and can now text your teammates smoothly.",
+    "nl": "Je merkt dat het signaal hersteld is. Je kunt nu vlot sms'en met je teamgenoten.",
+    "zh": "你发现信号已恢复，可以和伙伴顺畅地发短信了。"
   },
   "runtime.portrait.discussion_guidance": {
     "textType": "static",
@@ -2464,6 +2464,41 @@ export const LOCALIZATION_CATALOG = {
     "englishMaster": "Your choice is locked; wait for the other players.",
     "nl": "Je keuze is ontvangen en vastgelegd. Wacht op de andere spelers.",
     "zh": "你的选择已提交并锁定。请等待其他玩家。"
+  },
+  "runtime.portrait.shared_intro": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "The great portrait looks at you. A low, cold voice sounds in your ear, as if from everywhere and deep within your mind. One question. You may ask only one question.",
+    "nl": "Het grote portret kijkt jullie aan. Een lage, koude stem klinkt vlak bij je oor. Het lijkt alsof ze van alle kanten komt, maar ook diep uit je eigen gedachten. ‘Eén vraag. Jullie mogen maar één vraag stellen.’",
+    "zh": "那幅巨大的肖像注视着你们。一个低沉、冰冷的声音在耳边响起。它似乎来自四面八方，又似乎来自你自己的内心深处。“一个问题，只能问一个问题。”"
+  },
+  "runtime.act9.first_action_vote": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "Vote on the action you should take first.",
+    "nl": "Stem over de actie die jullie als eerste moeten ondernemen.",
+    "zh": "请投票决定你们第一步应该采取的行动。"
+  },
+  "runtime.act9.next_action_vote": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "Vote on your next action.",
+    "nl": "Stem over jullie volgende actie.",
+    "zh": "请投票决定下一步行动。"
+  },
+  "runtime.act10.private_preference": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "Do you personally think the golden key should be taken? Give your opinion in Action (only you can see it).",
+    "nl": "Vind jij persoonlijk dat jullie de gouden sleutel moeten meenemen? Geef bij Action jouw mening (alleen jij kunt die zien).",
+    "zh": "你个人认为是否应该拿走金钥匙？请在 Action 区说出你的想法（仅你个人能看到）。"
+  },
+  "runtime.act10.discussion_open": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "Now discuss with your teammates whether to take the golden key.",
+    "nl": "Bespreek nu met je teamgenoten of jullie de gouden sleutel zullen meenemen.",
+    "zh": "现在开始和伙伴讨论是否拿走金钥匙。"
   }
 };
 
