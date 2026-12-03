@@ -520,13 +520,13 @@ function renderAct5Handoff(sprint3bState,sprint5State){
   const enterButton=document.getElementById("enterAct6");
   rpc("s9_observe_act5_handoff",{p_room_code:session.room_code,p_session_token:session.session_token,p_expected_run_id:sprint5State.state.run_id})
     .then(()=>{if(document.getElementById("enterAct6")===enterButton)enterButton.disabled=false;})
-    .catch(error=>{if(document.getElementById("enterAct6")===enterButton)sprint3bStatus.innerHTML=`<span class="bad">${escapeHtml(error.message)}</span>`;});
+    .catch(error=>{if(document.getElementById("enterAct6")===enterButton)sprint3bStatus.innerHTML=`<span class="bad">${escapeHtml(actionFailureText(error))}</span>`;});
   enterButton?.addEventListener("click",async(event)=>{
     event.currentTarget.disabled=true;
     try{
       await rpc("s9_enter_act6",{p_room_code:session.room_code,p_session_token:session.session_token,p_expected_run_id:sprint5State.state.run_id});
       await refreshState();
-    }catch(error){sprint3bStatus.innerHTML=`<span class="bad">${escapeHtml(error.message)}</span>`;event.currentTarget.disabled=false;}
+    }catch(error){sprint3bStatus.innerHTML=`<span class="bad">${escapeHtml(actionFailureText(error))}</span>`;event.currentTarget.disabled=false;}
   });
 }
 
@@ -576,6 +576,7 @@ function acceptedWaiting(progress=""){return `<div class="notice accepted-waitin
 function setStableHtml(node,html){if(stableHtmlByNode.get(node)===html&&node.childNodes.length)return false;node.innerHTML=html;stableHtmlByNode.set(node,html);return true}
 
 function routeFormalPresentation(){
+  if(currentSprint6State?.state?.act_no===10&&currentSprint6State.private_choices_revealed?.length){for(const node of sprint3bText.querySelectorAll(":scope > .notice"))if(/GAL-[ABC]:/.test(node.textContent||""))node.remove()}
   const desired=[];
   for(const selector of[":scope > #s3bSceneImage",":scope > .act4-comparison",":scope > #s5SceneImage",":scope > .portrait-stage",":scope > .clock-stage",":scope > .route-evidence",":scope > .act8-evidence",":scope > .s6-stage > .s6-scene-wrap",":scope > .s6-stage > .s6-station-legend"]){
     const node=sprint3bText.querySelector(selector);
@@ -861,7 +862,7 @@ async function hydrateSprint6(payload){let scene=null,key=sprint6SceneAssetKey(p
 async function sendSprint6Message(event){event.preventDefault();const input=document.getElementById("s6MessageText"),d=currentSprint6State.discussion,text=input.value,pending=requestIdentity("s6-message",d.discussion_session_id,{session:d.discussion_session_id,text});try{await rpc("s6_send_message_v2",{p_room_code:session.room_code,p_session_token:session.session_token,p_expected_discussion_session_id:d.discussion_session_id,p_client_request_id:pending.requestId,p_message_text:text});clearRequestIdentity(pending.key);pendingMessageAcks.set(sprint6DiscussionIdentity(currentSprint6State),{text,displayName:session.display_name});await refreshState()}catch(error){sprint3bStatus.textContent=error.message}}
 async function submitSprint6Station(event){event.preventDefault();const button=event.currentTarget.querySelector("button");button.dataset.s6Rpc="s6_complete_station_v2";button.dataset.s6Value=document.getElementById("s6StationValue").value;await runSprint6Action(button)}
 async function runSprint6Action(button){button.disabled=true;const rpcName=button.dataset.s6Rpc,body={p_room_code:session.room_code,p_session_token:session.session_token,...sprint6Identity()};if(rpcName==="s6_close_discussion_v2")body.p_expected_discussion_session_id=button.dataset.s6Discussion;if(button.dataset.s6Choice)body[rpcName==="s6_submit_allocation_v2"?"p_role_key":"p_choice_id"]=button.dataset.s6Choice;if(button.dataset.s6Role)body.p_role_key=button.dataset.s6Role;if(button.dataset.s6Value)body.p_task_value=button.dataset.s6Value;const identity=`${body.p_expected_phase}.${body.p_expected_step}.${body.p_expected_round}.${button.dataset.s6Discussion||""}`,pending=requestIdentity(rpcName,identity,body);body.p_client_request_id=pending.requestId;const status=beginInteractionStatus(sprint3bStatus);try{await rpc(rpcName,body);clearRequestIdentity(pending.key);await refreshState()}catch(error){endInteractionStatus(status);sprint3bStatus.innerHTML=`<span class="bad">${escapeHtml(error.message)}</span>`;button.disabled=false}finally{endInteractionStatus(status)}}
-async function runSprint5Action(button){button.disabled=true;const payload={p_room_code:session.room_code,p_session_token:session.session_token};let request;if(button.dataset.s5Choice){payload.p_choice_id=button.dataset.s5Choice;request=requestIdentity("s5",`${button.dataset.s5Rpc}.${currentSprint5State.state.phase_key}.${currentSprint5State.state.vote_round}`,{choice:payload.p_choice_id});payload.p_client_request_id=request.requestId}if(button.dataset.s5Rpc==="s5_submit_vote"){payload.p_expected_discussion_session_id=currentSprint5State.discussion.discussion_session_id;payload.p_expected_vote_round=currentSprint5State.discussion.vote_round}if(button.dataset.s5Rpc==="s10_ack_castle_voice_intro")payload.p_expected_run_id=button.dataset.s5Run;try{await rpc(button.dataset.s5Rpc,payload);if(request)clearRequestIdentity(request.key);await refreshState()}catch(error){sprint3bStatus.innerHTML=`<span class="bad">${escapeHtml(error.message)}</span>`;button.disabled=false}}
+async function runSprint5Action(button){button.disabled=true;const payload={p_room_code:session.room_code,p_session_token:session.session_token};let request;if(button.dataset.s5Choice){payload.p_choice_id=button.dataset.s5Choice;request=requestIdentity("s5",`${button.dataset.s5Rpc}.${currentSprint5State.state.phase_key}.${currentSprint5State.state.vote_round}`,{choice:payload.p_choice_id});payload.p_client_request_id=request.requestId}if(button.dataset.s5Rpc==="s5_submit_vote"){payload.p_expected_discussion_session_id=currentSprint5State.discussion.discussion_session_id;payload.p_expected_vote_round=currentSprint5State.discussion.vote_round}if(button.dataset.s5Rpc==="s10_ack_castle_voice_intro")payload.p_expected_run_id=button.dataset.s5Run;try{await rpc(button.dataset.s5Rpc,payload);if(request)clearRequestIdentity(request.key);await refreshState()}catch(error){sprint3bStatus.innerHTML=`<span class="bad">${escapeHtml(actionFailureText(error))}</span>`;button.disabled=false}}
 
 async function runSprint3bAction(button) {
   button.disabled=true; const payload={p_room_code:session.room_code,p_session_token:session.session_token};
