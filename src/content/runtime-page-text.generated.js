@@ -75,12 +75,12 @@ export const APPROVED_RUNTIME_PAGE_TEXT = {
     "zh": "你们认出眼前的旧通道与1897年照片里的仆人通道相符。\n通道指向大厅。请沿这条路线继续。\n你们认出了通往大厅的旧仆人通道。请按 Action 区的继续选项沿通道前进。"
   },
   "runtime.page.v1.019": {
-    "nl": "In de grote zaal staan deuren in verschillende kleuren. Je krijgt een aanwijzing die alleen jij kunt zien:\n‘Je kunt een deur activeren zonder er meteen doorheen te gaan. De eerste deur is gevaarlijk.’\nBeslis zelf of je deze informatie met je teamgenoten wilt delen.",
-    "zh": "大厅里有几扇不同颜色的门。你得到一条只对你可见的线索：\n“一扇门可以先启动，而不必马上进去。第一扇门不安全。”\n请根据自己的判断，选择是否与伙伴分享这条信息。"
+    "nl": "In de grote zaal staan deuren in verschillende kleuren. Je krijgt een aanwijzing die alleen jij kunt zien:\n‘Achter de rode deur krioelt het op de vloer van de bewakers van het kasteel.’\nBeslis zelf of je deze informatie met je teamgenoten wilt delen.",
+    "zh": "大厅里有几扇不同颜色的门。你得到一条只对你可见的线索：\n“红门后满地都爬着城堡的守护者。”\n请根据自己的判断，选择是否与伙伴分享这条信息。"
   },
   "runtime.page.v1.020": {
-    "nl": "Jullie zijn niet door de rode deur gegaan.\nEen zwak blauw controlelampje begint te knipperen: de blauwe deur kan nu worden geactiveerd.\nBespreek de volgende stap.\nOverleg bij Discussion en wacht op de volgende keuze.",
-    "zh": "你们没有进入红门。\n一盏暗蓝色指示灯开始闪烁，这表示蓝门现在可以启动。\n请讨论下一步。\n请在 Discussion 区讨论下一步，等待新的选择开放。"
+    "nl": "Jullie zijn niet door de rode deur gegaan.\nEen zwak blauw controlelampje begint te knipperen: de blauwe deur kan nu worden geactiveerd.\nStem over jullie volgende actie.",
+    "zh": "你们没有进入红门。\n一盏暗蓝色指示灯开始闪烁，这表示蓝门现在可以启动。\n请投票决定下一步行动。"
   },
   "runtime.page.v1.021": {
     "nl": "Jullie besluiten voorlopig te blijven staan.\nWacht tot het spel de volgende toestand toont.\nJullie besluiten voorlopig niet naar binnen te gaan. Je hoeft nu niets aan te klikken; wacht tot het spel de volgende stap toont.",
@@ -139,8 +139,8 @@ export const APPROVED_RUNTIME_PAGE_TEXT = {
     "zh": "你搜索床下，找到了一只旧手电筒。\n请记住这个发现，留意它随后是否出现在 Pocket 中。\n请点击 Action 区的“继续”，进入下一步。"
   },
   "runtime.page.v1.035": {
-    "nl": "In de grote zaal staan deuren in verschillende kleuren. Je krijgt een aanwijzing die alleen jij kunt zien:\n‘Je kunt een deur activeren zonder er meteen doorheen te gaan. De rode deur moet eerst worden geactiveerd.’\nBeslis zelf of je deze informatie met je teamgenoten wilt delen.",
-    "zh": "大厅里有几扇不同颜色的门。你得到一条只对你可见的线索：\n“一扇门可以先启动，而不必马上进去。红门应该先启动。”\n请根据自己的判断，选择是否与伙伴分享这条信息。"
+    "nl": "In de grote zaal staan deuren in verschillende kleuren. Je krijgt een aanwijzing die alleen jij kunt zien:\n‘De rode deur moet eerst worden geactiveerd.’\nBeslis zelf of je deze informatie met je teamgenoten wilt delen.",
+    "zh": "大厅里有几扇不同颜色的门。你得到一条只对你可见的线索：\n“红门应该先启动。”\n请根据自己的判断，选择是否与伙伴分享这条信息。"
   },
   "runtime.page.v1.036": {
     "nl": "Je wordt wakker in een kleine studeerkamer.\nHet is 23.49 uur en je telefoon heeft geen bereik.\nJe ziet een zakhorloge dat op 23.49 uur is blijven staan, met daarnaast een zilveren sleutel met een vijfpuntige ster (★).\nWanneer je opstaat, stoot je tegen de tafel. Een dik boek valt op de grond en er glijdt een vergeeld vel papier tussen de bladzijden uit.\nHet is een gemeentelijk sluitingsbevel uit 1897, met als titel: ‘Westtoren gesloten tot nader order’.\nBekijk deze aanwijzingen en kies bij Action welk voorwerp je nader wilt onderzoeken.",
@@ -163,8 +163,8 @@ export const APPROVED_RUNTIME_PAGE_TEXT = {
     "zh": "你检查破裂镜子后面，发现镜框后的石墙上刻着一句警告：\n“当最后的钟声响起时，不要跟随暖空气。”\n你还不知道这句话是谁留下的。\n请点击 Action 区的“继续”，进入下一步。"
   },
   "runtime.page.v1.041": {
-    "nl": "In de grote zaal staan deuren in verschillende kleuren. Je krijgt een aanwijzing die alleen jij kunt zien:\n‘Je kunt een deur activeren zonder er meteen doorheen te gaan. De blauwe deur kan pas na de rode deur worden geactiveerd.’\nBeslis zelf of je deze informatie met je teamgenoten wilt delen.",
-    "zh": "大厅里有几扇不同颜色的门。你得到一条只对你可见的线索：\n“一扇门可以先启动，而不必马上进去。蓝门必须在红门之后才能启动。”\n请根据自己的判断，选择是否与伙伴分享这条信息。"
+    "nl": "In de grote zaal staan deuren in verschillende kleuren. Je krijgt een aanwijzing die alleen jij kunt zien:\n‘De blauwe deur kan pas na de rode deur worden geactiveerd.’\nBeslis zelf of je deze informatie met je teamgenoten wilt delen.",
+    "zh": "大厅里有几扇不同颜色的门。你得到一条只对你可见的线索：\n“蓝门必须在红门之后才能启动。”\n请根据自己的判断，选择是否与伙伴分享这条信息。"
   },
   "runtime.page.v1.042": {
     "nl": "Je haalt je telefoon boven en probeert iemand buiten het kasteel te bereiken.\nOp het scherm staat: geen mobiel bereik.\nJe kunt voorlopig niemand met je telefoon bereiken.\nKlik op Doorgaan bij Action om verder te gaan.",
@@ -239,8 +239,8 @@ export const APPROVED_RUNTIME_PAGE_TEXT = {
     "zh": "画像回答：\n“城堡把答案藏着。先逃出去。去找时间停止的房间。”"
   },
   "runtime.page.v1.060": {
-    "nl": "De rode deur is geactiveerd.\nLet op: een deur activeren betekent niet dat je er ook doorheen moet gaan. Bespreek wat jullie nu doen.\nOverleg bij Discussion en kies bij Action zodra de volgende keuze beschikbaar is.",
-    "zh": "红门已经启动。\n请注意：启动一扇门并不等于必须从门中进入。请讨论接下来要采取的行动。\n请先在 Discussion 区讨论，待下一步选项开放后在 Action 区做出选择。"
+    "nl": "De rode deur is geactiveerd.\nBespreek wat jullie nu doen.",
+    "zh": "红门已经启动。\n请讨论接下来要采取的行动。"
   },
   "runtime.page.v1.061": {
     "nl": "Deze volgorde is niet juist.\nDe systeemmelding zegt dat jullie eerst de rode deur moeten activeren. Overleg opnieuw.\nDe deur reageert niet. Overleg en stem daarna opnieuw in de eerste ronde.",
