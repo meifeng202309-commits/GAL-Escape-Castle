@@ -246,6 +246,7 @@ async function readPlayerProjection(name, payload) {
 function statementTimeout(error) {
   return /statement timeout|canceling statement/i.test(String(error?.message || ""));
 }
+function actionFailureText(error){const message=String(error?.message||"");if(/^(FOLLOW SIGN|ACT 4|Castle Voice introduction) transition is unavailable\.?$|^Castle Voice introduction is unavailable\.?$/i.test(message)){console.warn("Action phase changed before request",error);void refreshState();return "The game state changed. Please try the available action again. / 游戏状态已更新，请按当前操作重试。"}return message}
 
 async function settlePlayerProjectionReads(reads) {
   const settled = await Promise.allSettled(reads);
@@ -759,7 +760,7 @@ function bindPocketActions(){pocketMount.querySelectorAll("[data-select-pocket-i
 function sprint6Identity(){const s=currentSprint6State.state;return{p_expected_phase:s.phase_key,p_expected_step:s.act9_step,p_expected_round:s.round_no}}
 function sprint6AudioVolume(){return sprint6VolumeMode==="mute"?0:sprint6VolumeMode==="reduced"?.35:1}
 async function armSprint6Audio(){sprint6AudioArmed=true;for(const key of["audio.snake_hiss_short","audio.old_alarm_bell","audio.wet_scraping","audio.snakes_approaching","audio.mechanism_clang","audio.gate_opening"]){const asset=await rpc("asset_resolve",{p_asset_key:key}).catch(()=>null);if(!asset?.ok)continue;const url=`https://qdcbdcjobzytzhnhfwyn.supabase.co/storage/v1/object/public/${asset.storage_path}`,audio=new Audio(url);audio.preload="auto";audio.load();sprint6AudioUrls.set(key,url)}}
-function setSprint6Volume(mode){sprint6VolumeMode=mode;localStorage.setItem("gal.s6.audio-mode",mode);for(const audio of sprint6AudioHandles.values())audio.volume=sprint6AudioVolume();document.querySelectorAll("[data-s6-volume]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.s6Volume===mode)));if(!sprint6AudioArmed)void armSprint6Audio().then(retryPendingSprint6Audio);else retryPendingSprint6Audio()}
+function setSprint6Volume(mode){sprint6VolumeMode=mode;localStorage.setItem("gal.s6.audio-mode",mode);for(const audio of sprint6AudioHandles.values())audio.volume=sprint6AudioVolume();document.querySelectorAll("[data-s6-volume]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.s6Volume===mode)));if(!sprint6AudioArmed)void armSprint6Audio();retryPendingSprint6Audio()}
 function fadeSprint6Audio(audio,duration){const started=performance.now();audio.volume=0;const timer=setInterval(()=>{const progress=Math.min(1,(performance.now()-started)/duration);audio.volume=sprint6AudioVolume()*progress;if(progress===1)clearInterval(timer)},50)}
 async function flushSprint6AudioConsumptions(){if(!session)return;const outbox=sprint6AudioOutbox();for(const[occurrenceId,outcome]of Object.entries(outbox)){try{await rpc("s6_mark_audio_consumed",{p_room_code:session.room_code,p_session_token:session.session_token,p_occurrence_id:occurrenceId,p_outcome:outcome});delete outbox[occurrenceId];saveSprint6AudioOutbox(outbox)}catch(error){console.warn("Sprint6 audio consumption remains queued",occurrenceId,error)}}}
 async function markSprint6AudioConsumed(occurrenceId,outcome="ended"){if(!occurrenceId)return;const outbox=sprint6AudioOutbox();outbox[occurrenceId]=outcome;saveSprint6AudioOutbox(outbox);await flushSprint6AudioConsumptions()}
@@ -873,7 +874,7 @@ async function runSprint3bAction(button) {
   }
   if(button.dataset.s3bRpc==="s3b_ack_library_discovery")payload.p_expected_run_id=button.dataset.s3bRun;
   try { await rpc(button.dataset.s3bRpc,payload);if(pending)clearRequestIdentity(pending.key);await refreshState(); }
-  catch(error){sprint3bStatus.innerHTML=`<span class="bad">${escapeHtml(error.message)}</span>`;button.disabled=false;}
+  catch(error){sprint3bStatus.innerHTML=`<span class="bad">${escapeHtml(actionFailureText(error))}</span>`;button.disabled=false;}
 }
 
 async function submitLibraryCode(event) {
