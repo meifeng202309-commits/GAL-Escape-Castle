@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-03T13:05:00Z
+> Last refreshed: 2026-12-03T13:30:00Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-370 — CA369 production release confirmed; live Take-key alarm still NOT_RUN
-CURRENT_GATE          = CA369_PRODUCTION_PAGES_RELEASE_SUCCESS / LIVE_AUDIO_VISUAL_ACCEPTANCE_PENDING
-CURRENT_OWNER         = Teacher — targeted live Golden Key alarm test plus Dec03 game visual acceptance
-NEXT_REQUIRED_ACTION  = Teacher verify alarm sound on actual Take Golden Key branch with selected audible volume and user interaction; also ACT6/7/9/10/14 visual. Audio volume/gesture-retry code deployed but real audible alarm remains NOT_RUN; if failure reproduced, return concrete browser/phase/sound evidence to CA/CD for narrow fix. Pages workflow 47110422056 success at 39b01187.
+CURRENT_SPRINT        = CA-371 — Teacher directs sound volume selection followed by Doorgaan gate before Take-key alarm
+CURRENT_GATE          = CA371_CD_AUDIO_CONFIRMATION_SOURCE_CHANGE / NO_NEW_PRODUCTION_GO
+CURRENT_OWNER         = CD — implement bounded local Player volume selection → Doorgaan confirmation then old alarm playback
+NEXT_REQUIRED_ACTION  = CD implement no-timer audio preference confirmation in Action, one per-player Doorgaan/继续 to release eligible pending alarm, preserve group progression and mute/blocked retry, test one compact fixture, hand code/results to CA. This changes currently deployed CA369 behavior; fresh Teacher deployment authorization later required.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
