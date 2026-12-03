@@ -96,17 +96,15 @@ Jullie herkennen de oude dienstgang naar de grote zaal. Ga via de beschikbare ve
 通道指向大厅。请沿这条路线继续。
 你们认出了通往大厅的旧仆人通道。请按 Action 区的继续选项沿通道前进。",act08.010 | act08.011,GA-approved Page-ID exact Runtime presentation; CD must use role/phase/trigger checks; never use to replace Pocket/Action or object inscription
 runtime.page.v1.019,ANNA-042,"In de grote zaal staan deuren in verschillende kleuren. Je krijgt een aanwijzing die alleen jij kunt zien:
-‘Je kunt een deur activeren zonder er meteen doorheen te gaan. De eerste deur is gevaarlijk.’
+‘Achter de rode deur krioelt het op de vloer van de bewakers van het kasteel.’
 Beslis zelf of je deze informatie met je teamgenoten wilt delen.","大厅里有几扇不同颜色的门。你得到一条只对你可见的线索：
-“一扇门可以先启动，而不必马上进去。第一扇门不安全。”
-请根据自己的判断，选择是否与伙伴分享这条信息。",act09.004 | act09.006,GA-approved Page-ID exact Runtime presentation; CD must use role/phase/trigger checks; never use to replace Pocket/Action or object inscription
+“红门后满地都爬着城堡的守护者。”
+请根据自己的判断，选择是否与伙伴分享这条信息。",act09.004 | act09.006,GA-approved Page-ID exact Runtime presentation; CD must use role/phase/trigger checks; never use to replace Pocket/Action or object inscription | CA367 Teacher-approved Dec03 correction.
 runtime.page.v1.020,ANNA-045;GITTE-045;LINDA-045,"Jullie zijn niet door de rode deur gegaan.
 Een zwak blauw controlelampje begint te knipperen: de blauwe deur kan nu worden geactiveerd.
-Bespreek de volgende stap.
-Overleg bij Discussion en wacht op de volgende keuze.","你们没有进入红门。
+Stem over jullie volgende actie.","你们没有进入红门。
 一盏暗蓝色指示灯开始闪烁，这表示蓝门现在可以启动。
-请讨论下一步。
-请在 Discussion 区讨论下一步，等待新的选择开放。",act09.017 | act09.018,GA-approved Page-ID exact Runtime presentation; CD must use role/phase/trigger checks; never use to replace Pocket/Action or object inscription
+请投票决定下一步行动。",act09.017 | act09.018,GA-approved Page-ID exact Runtime presentation; CD must use role/phase/trigger checks; never use to replace Pocket/Action or object inscription | CA367 Teacher-approved Dec03 correction.
 runtime.page.v1.021,ANNA-047;GITTE-047;LINDA-047,"Jullie besluiten voorlopig te blijven staan.
 Wacht tot het spel de volgende toestand toont.
 Jullie besluiten voorlopig niet naar binnen te gaan. Je hoeft nu niets aan te klikken; wacht tot het spel de volgende stap toont.","你们选择暂时留在原地。
@@ -192,10 +190,10 @@ Klik op Doorgaan bij Action om verder te gaan.","你搜索床下，找到了一�
 请记住这个发现，留意它随后是否出现在 Pocket 中。
 请点击 Action 区的“继续”，进入下一步。",act01-g.030,GA-approved Page-ID exact Runtime presentation; CD must use role/phase/trigger checks; never use to replace Pocket/Action or object inscription
 runtime.page.v1.035,GITTE-042,"In de grote zaal staan deuren in verschillende kleuren. Je krijgt een aanwijzing die alleen jij kunt zien:
-‘Je kunt een deur activeren zonder er meteen doorheen te gaan. De rode deur moet eerst worden geactiveerd.’
+‘De rode deur moet eerst worden geactiveerd.’
 Beslis zelf of je deze informatie met je teamgenoten wilt delen.","大厅里有几扇不同颜色的门。你得到一条只对你可见的线索：
-“一扇门可以先启动，而不必马上进去。红门应该先启动。”
-请根据自己的判断，选择是否与伙伴分享这条信息。",act09.004 | act09.005,GA-approved Page-ID exact Runtime presentation; CD must use role/phase/trigger checks; never use to replace Pocket/Action or object inscription
+“红门应该先启动。”
+请根据自己的判断，选择是否与伙伴分享这条信息。",act09.004 | act09.005,GA-approved Page-ID exact Runtime presentation; CD must use role/phase/trigger checks; never use to replace Pocket/Action or object inscription | CA367 Teacher-approved Dec03 correction.
 runtime.page.v1.036,LINDA-001,"Je wordt wakker in een kleine studeerkamer.
 Het is 23.49 uur en je telefoon heeft geen bereik.
 Je ziet een zakhorloge dat op 23.49 uur is blijven staan, met daarnaast een zilveren sleutel met een vijfpuntige ster (★).
@@ -238,10 +236,10 @@ Klik op Doorgaan bij Action om verder te gaan.","你检查破裂镜子后面，�
 你还不知道这句话是谁留下的。
 请点击 Action 区的“继续”，进入下一步。",act01-l.020 | act01-l.021,GA-approved Page-ID exact Runtime presentation; CD must use role/phase/trigger checks; never use to replace Pocket/Action or object inscription
 runtime.page.v1.041,LINDA-042,"In de grote zaal staan deuren in verschillende kleuren. Je krijgt een aanwijzing die alleen jij kunt zien:
-‘Je kunt een deur activeren zonder er meteen doorheen te gaan. De blauwe deur kan pas na de rode deur worden geactiveerd.’
+‘De blauwe deur kan pas na de rode deur worden geactiveerd.’
 Beslis zelf of je deze informatie met je teamgenoten wilt delen.","大厅里有几扇不同颜色的门。你得到一条只对你可见的线索：
-“一扇门可以先启动，而不必马上进去。蓝门必须在红门之后才能启动。”
-请根据自己的判断，选择是否与伙伴分享这条信息。",act09.004 | act09.007,GA-approved Page-ID exact Runtime presentation; CD must use role/phase/trigger checks; never use to replace Pocket/Action or object inscription
+“蓝门必须在红门之后才能启动。”
+请根据自己的判断，选择是否与伙伴分享这条信息。",act09.004 | act09.007,GA-approved Page-ID exact Runtime presentation; CD must use role/phase/trigger checks; never use to replace Pocket/Action or object inscription | CA367 Teacher-approved Dec03 correction.
 runtime.page.v1.042,ANNA-004,"Je haalt je telefoon boven en probeert iemand buiten het kasteel te bereiken.
 Op het scherm staat: geen mobiel bereik.
 Je kunt voorlopig niemand met je telefoon bereiken.
@@ -333,10 +331,8 @@ runtime.page.v1.059,ANNA-035;GITTE-035;LINDA-035,"Het portret antwoordt:
 ‘Het kasteel houdt zijn antwoorden verborgen. Ontsnap eerst. Zoek de kamer waar de tijd stilstond.’","画像回答：
 “城堡把答案藏着。先逃出去。去找时间停止的房间。”",act06.010,GA-156 exact Runtime role/phase/trigger only; preserve separate voice intro and controls.
 runtime.page.v1.060,ANNA-044;GITTE-044;LINDA-044,"De rode deur is geactiveerd.
-Let op: een deur activeren betekent niet dat je er ook doorheen moet gaan. Bespreek wat jullie nu doen.
-Overleg bij Discussion en kies bij Action zodra de volgende keuze beschikbaar is.","红门已经启动。
-请注意：启动一扇门并不等于必须从门中进入。请讨论接下来要采取的行动。
-请先在 Discussion 区讨论，待下一步选项开放后在 Action 区做出选择。",act09.014,GA-156 exact Runtime role/phase/trigger only; preserve separate voice intro and controls.
+Bespreek wat jullie nu doen.","红门已经启动。
+请讨论接下来要采取的行动。",act09.014,GA-156 exact Runtime role/phase/trigger only; preserve separate voice intro and controls. | CA367 Teacher-approved Dec03 correction.
 runtime.page.v1.061,ANNA-048;GITTE-048;LINDA-048,"Deze volgorde is niet juist.
 De systeemmelding zegt dat jullie eerst de rode deur moeten activeren. Overleg opnieuw.
 De deur reageert niet. Overleg en stem daarna opnieuw in de eerste ronde.","这次开门顺序不正确。
