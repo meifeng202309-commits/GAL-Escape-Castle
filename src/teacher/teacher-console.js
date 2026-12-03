@@ -275,14 +275,11 @@ function renderDiscussionState(state) {
   ).join("");
 
   discussionState.innerHTML = `
-    <p><b>Run:</b> ${escapeHtml(state.run.run_id)} · <b>Eligible:</b> ${state.run.behavior_dataset_eligible ? "yes" : "no"}</p>
-    <p><b>Session:</b> ${escapeHtml(discussion.discussion_session_id)} · <b>Round:</b> ${discussion.vote_round}</p>
     <p><b>Status:</b> ${escapeHtml(discussion.status)} · <b>Deadline:</b> ${escapeHtml(formatDeadline(discussion.phase_deadline))}</p>
     <p><b>Topic:</b> ${escapeHtml(discussion.topic)}</p>
     <div class="transcript teacher-transcript">${state.messages.length ? state.messages.map((message) => `
       <article class="message"><div><b>${escapeHtml(message.display_name)}</b><time>${escapeHtml(formatTime(message.created_at))}</time></div><p>${escapeHtml(message.message_text)}</p></article>
     `).join("") : "<p class='muted'>No messages yet.</p>"}</div>
-    <table><thead><tr><th>Player</th><th>Role</th><th>Vote</th>${discussion.status === "resolved" ? "<th>Revealed choice</th>" : ""}</tr></thead><tbody>${voteRows}</tbody></table>
     ${discussion.outcome ? `<div class="notice"><b>Outcome:</b> ${escapeHtml(JSON.stringify(discussion.outcome))}</div>` : ""}
   `;
   const nextTranscript=discussionState.querySelector(".teacher-transcript");
@@ -326,15 +323,12 @@ function renderOperationsState(state){
   formalRunActive=true;currentSessionRunId=state.run.run_id;syncStartAvailability();syncSessionActions();
   operationsBadge.textContent=`${state.run.run_mode.toUpperCase()} · ACT ${current.act_no||"?"}`;
   auditPrivateDebug.checked=Boolean(state.run.audit_private_debug_view);auditPrivateDebug.disabled=state.run.run_mode!=="audit";
-  const playerCards=players.map(p=>{const operation=operationsByPlayer.get(p.player_id)||{};const operationalStatus=[operation.transition_state,operation.assignment_role&&`Role ${operation.assignment_role}`,operation.engagement_state,operation.task_state].filter(value=>value&&value!=="NONE"&&value!=="NOT_APPLICABLE").join(" · ")||operation.discussion_or_vote_state||p.locked_choice_state||"WAITING";const submitted=Boolean(p.submitted)||operation.discussion_or_vote_state==="SUBMITTED";return`<article class="teacher-player-card"><strong>${escapeHtml(p.display_name)}</strong><span class="${p.online?"good":"muted"}">${p.online?"Connected / Verbonden":"Not connected"}</span><span class="${submitted?"good":"muted"}"><b>${submitted?"Submitted":"Waiting"}</b> · ${escapeHtml(operationalStatus)}</span>${state.run.audit_private_debug_view?`<small>${escapeHtml(JSON.stringify(p.audit_debug||{}))}</small>`:""}</article>`}).join("");
+  const playerCards=players.map(p=>{const operation=operationsByPlayer.get(p.player_id)||{};const operationalStatus=[operation.transition_state,operation.assignment_role&&`Role ${operation.assignment_role}`,operation.engagement_state,operation.task_state].filter(value=>value&&value!=="NONE"&&value!=="NOT_APPLICABLE"&&value!=="WAITING").join(" · ");const submitted=Boolean(p.submitted)||operation.discussion_or_vote_state==="SUBMITTED";return`<article class="teacher-player-card"><strong>${escapeHtml(p.display_name)}</strong><span class="${p.online?"good":"muted"}">${p.online?"Connected / Verbonden":"Not connected"}</span><span class="${submitted?"good":"muted"}"><b>${submitted?"Submitted":"Waiting"}</b>${operationalStatus?` · ${escapeHtml(operationalStatus)}`:""}</span></article>`}).join("");
   const pockets=(state.pockets||[]).map(p=>`<details><summary>${escapeHtml(p.display_name)} Pocket</summary><p><b>Items:</b> ${escapeHtml((p.items||[]).map(x=>x.item_key).join(", ")||"none")}</p><p><b>Observations:</b> ${escapeHtml((p.observations||[]).map(x=>x.display_text_key).join(", ")||"none")}</p><p><b>Shared photos:</b> ${escapeHtml((p.shared_photos||[]).map(x=>`${x.source_item_key}:${x.source_view}`).join(", ")||"none")}</p></details>`).join("");
   operationsState.innerHTML=`
     <div class="teacher-current-state"><p><b>当前幕 / Huidige ACT:</b> ACT ${escapeHtml(current.act_no||"unknown")} · ${escapeHtml(current.scene_id||"-")}</p><p><b>Current vote/discussion stage:</b> ${escapeHtml(current.phase_key||"-")} / ${escapeHtml(current.step_key||"-")} · ${escapeHtml(discussion.status||"no active discussion")}</p><p><b>Route:</b> ${escapeHtml(current.current_route||"undecided")} · <b>Countdown:</b> ${escapeHtml(state.countdown?.remaining_seconds??"-")} sec</p></div>
     <div class="teacher-player-grid">${playerCards}</div>
-    <details><summary>Pockets and group items</summary>${pockets}<p><b>Group Items:</b> ${escapeHtml((state.group_items||[]).map(x=>x.item_key).join(", ")||"none")}</p></details>
-    <details><summary>Audio trigger debug</summary><p><b>Current cue:</b> ${escapeHtml(state.audio?.current_cue_key||"none")}</p><pre>${escapeHtml(JSON.stringify(state.audio?.recent||[],null,2))}</pre></details>
-    <details><summary>Teacher interventions and validity</summary><p><b>Per-phase validity:</b></p><pre>${escapeHtml(JSON.stringify(state.phase_behavior_validity||[],null,2))}</pre><p><b>Durable interventions:</b></p><pre>${escapeHtml(JSON.stringify({interventions:state.teacher_interventions||[],overrides:state.override_history||[]},null,2))}</pre></details>
-    <p><b>Export:</b> ${escapeHtml(exp.json_filename||exp.filename_preview||"unavailable")} · ${exp.export_ready?"ready":"waiting for ACT 14 finalization"}</p>`;
+    `;
 }
 function syncExportRunSelection(select,button,completedRuns,fallbackRunId,fallbackReady){
   const selectedRunId=select.value||button.dataset.runId;
