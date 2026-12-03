@@ -50,6 +50,7 @@ let refreshQueued = null;
 let lastConfirmedFrame = null;
 const refreshDisabledControls = new Set();
 let currentDiscussion = null;
+let discussionRuntimeGuidance = "";
 let currentSprint5State = null;
 let currentSprint6State = null;
 let currentSprint3bState = null;
@@ -332,7 +333,7 @@ function commitPlayerFrame(frame) {
   }
   sceneTitle.textContent="";
   const runtimeViewport={top:sprint3bPanel.scrollTop,identity:sprint3bPanel.dataset.runtimeIdentity||""};
-  renderDiscussion(frame.discussionView);
+  renderDiscussion(frame.discussionView,frame.sprint5State?.state?.act_no);
   if (frame.sprint8State.active) renderSprint8(frame.sprint8State);
   else if (frame.sprint6State.active) {
     const priorSprint6Identity=sprint6DiscussionIdentity(currentSprint6State);
@@ -346,8 +347,15 @@ function commitPlayerFrame(frame) {
     acknowledgePendingMessage(nextSprint6Identity,document.getElementById("s6MessageText"),sprint6DiscussionMount);
     renderPocket(frame.pocketState,frame.sprint6State.state.phase_key);
     renderSprint6AcceptedWaiting(frame.sprint6State);
+    routeFormalPresentation();
   } else if (frame.sprint5State.active){renderSprint5(frame.sprint5State, frame.pocketState,frame.discussionView);renderPocket(frame.pocketState,frame.sprint5State.state.phase_key)}
   else {renderSprint3b(frame.sprint3bState, frame.pocketState);renderPocket(frame.pocketState,frame.sprint3bState.scene?.phase_key||"")}
+  const topic=frame.discussionView?.discussion?.topic;
+  if(topic&&topic!=="act06.001"&&topic!=="act10.004"&&topic!=="act11.001"){
+    const topicHtml=topic.includes(".")?localizedHtml(topic):escapeHtml(topic),probe=document.createElement("div");probe.innerHTML=topicHtml;
+    if(!sprint3bText.textContent.includes(probe.textContent.trim()))discussionRuntimeGuidance=`${topicHtml}${discussionRuntimeGuidance}`;
+  }
+  if(discussionRuntimeGuidance)sprint3bText.insertAdjacentHTML("beforeend",`<div class="notice bilingual">${discussionRuntimeGuidance}</div>`);
   const d=frame.discussionView?.discussion;
   if(d?.status==="discussion"&&Number(d.vote_round)>1&&(frame.discussionView?.vote_history||[]).some(round=>Number(round.vote_round)===Number(d.vote_round)-1&&round.outcome?.type==="no_consensus")){
     const banner=document.createElement("div");banner.className="notice bilingual tie-retry-instruction";banner.dataset.tieSession=d.discussion_session_id;banner.dataset.tieRound=String(d.vote_round);banner.innerHTML=localizedHtml("act04-05.runtime.no_majority");sprint3bText.append(banner);
@@ -886,7 +894,8 @@ async function submitLibraryCode(event) {
   catch(error){sprint3bStatus.innerHTML=`<span class="bad">${escapeHtml(error.message)}</span>`;}
 }
 
-function renderDiscussion(state) {
+function renderDiscussion(state,activeAct) {
+  discussionRuntimeGuidance="";
   const priorIdentity=currentDiscussion?.discussion_session_id||"";
   captureDiscussionViewport(transcript,priorIdentity);
   if (!state.active || !state.discussion) {
@@ -902,7 +911,7 @@ function renderDiscussion(state) {
     status: discussion.status,
   };
   discussionPanel.classList.remove("hidden");
-  discussionTopic.innerHTML = discussion.topic.includes(".") ? localizedHtml(discussion.topic) : escapeHtml(discussion.topic);
+  discussionTopic.textContent = "Discussion · 讨论";
   discussionMeta.innerHTML = localizedTemplateHtml("discussion.vote_round", {round_no:String(discussion.vote_round)});
   discussionDeadline.textContent = formatDeadline(discussion.phase_deadline, discussion.status);
   if(!interactionStatusActive(discussionStatus))discussionStatus.textContent = "";
@@ -923,12 +932,12 @@ function renderDiscussion(state) {
   restoreDiscussionViewport(transcript,discussion.discussion_session_id);
 
   messageComposer.classList.toggle("hidden", discussion.status !== "discussion");
-  renderVote(state);
+  renderVote(state,activeAct);
   renderVoteHistory(state.vote_history);
   acknowledgePendingMessage(discussion.discussion_session_id,messageText,discussionPanel);
 }
 
-function renderVote(state) {
+function renderVote(state,activeAct) {
   const discussion = state.discussion;
   if (!discussion.require_final_vote) {
     voteArea.innerHTML = "";
@@ -936,13 +945,14 @@ function renderVote(state) {
   }
 
   if (discussion.status === "discussion") {
-    const confirmedFirstRoundTie=Number(discussion.vote_round)===2&&(state.vote_history||[]).some(round=>Number(round.vote_round)===1&&round.outcome?.type==="no_consensus");
-    voteArea.innerHTML = `<p class="muted voting-after-discussion">${localizedHtml("discussion.voting_after_discussion")}</p>`;
+    discussionRuntimeGuidance+=localizedHtml("discussion.voting_after_discussion");
+    voteArea.innerHTML = "";
     return;
   }
 
   if (discussion.status === "waiting_for_missing_player") {
-    voteArea.innerHTML = `<div class="notice warn"><b>${localizedHtml("discussion.waiting_missing_player")}</b><p>${localizedTemplateHtml("discussion.votes_received_progress", {submitted:String(state.submitted_vote_count)})}</p></div>`;
+    discussionRuntimeGuidance+=localizedHtml("discussion.waiting_missing_player")+localizedTemplateHtml("discussion.votes_received_progress", {submitted:String(state.submitted_vote_count)});
+    voteArea.innerHTML = "";
     return;
   }
 
@@ -954,17 +964,17 @@ function renderVote(state) {
   }
 
   if (state.my_vote) {
-    voteArea.innerHTML = `<div class="notice"><p class="good">${localizedHtml("discussion.vote_locked")} <b>${state.my_vote.choice_label.includes(".") ? localizedHtml(state.my_vote.choice_label) : escapeHtml(state.my_vote.choice_label)}</b></p><p class="muted">${localizedTemplateHtml("discussion.submitted_progress", {submitted:String(state.submitted_vote_count)})}</p></div>`;
+    discussionRuntimeGuidance+=localizedHtml("discussion.vote_locked")+localizedTemplateHtml("discussion.submitted_progress", {submitted:String(state.submitted_vote_count)});
+    voteArea.innerHTML = `<div class="notice"><b>${state.my_vote.choice_label.includes(".") ? localizedHtml(state.my_vote.choice_label) : escapeHtml(state.my_vote.choice_label)}</b></div>`;
     return;
   }
 
-  const act5Ballot=currentSprint5State?.state?.act_no===5?`<div class="notice bilingual">${localizedHtml("act04-05.runtime.group_ballot_open")}</div>`:"";
-  voteArea.innerHTML = `${act5Ballot}
-    <h4>${localizedHtml("discussion.final_vote")}</h4>
+  if(activeAct===5)discussionRuntimeGuidance+=localizedHtml("act04-05.runtime.group_ballot_open");
+  discussionRuntimeGuidance+=localizedTemplateHtml("discussion.submitted_progress", {submitted:String(state.submitted_vote_count)});
+  voteArea.innerHTML = `<h4>${localizedHtml("discussion.final_vote")}</h4>
     <div class="choice-list">${discussion.vote_options.map((option) =>
       `<button type="button" data-vote-id="${escapeHtml(option.id)}">${option.label.includes(".") ? localizedHtml(option.label) : escapeHtml(option.label)}</button>`
-    ).join("")}</div>
-    <p class="muted">${localizedTemplateHtml("discussion.submitted_progress", {submitted:String(state.submitted_vote_count)})}</p>`;
+    ).join("")}</div>`;
   voteArea.querySelectorAll("[data-vote-id]").forEach((button) => {
     button.addEventListener("click", () => submitVote(button.dataset.voteId));
   });
