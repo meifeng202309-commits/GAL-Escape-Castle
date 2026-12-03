@@ -668,7 +668,7 @@ function renderSprint3b(state,pocket) {
   else html="";
   if (state.queued_first_messages?.length) html+=`<div class="notice">${state.queued_first_messages.map(x=>{
     const location=x.location_text_key ? resolveLocalizedText(x.location_text_key) : {nl:"",zh:""};
-    return `<p>${localizedTemplateHtml(x.template_text_key,{player_display_name:x.display_name,location})}</p>`;
+    return `<p class="queued-first-message">${localizedTemplateHtml(x.template_text_key,{player_display_name:x.display_name,location})}</p>`;
   }).join("")}</div>`;
   setStableHtml(sprint3bActions,html);
   sprint3bPanel.dataset.runtimeIdentity=`${state.run_id}.${scene.scene_id}.${scene.phase_key}.${me.act1_stage||""}.${me.act1_choice_id||""}`;
