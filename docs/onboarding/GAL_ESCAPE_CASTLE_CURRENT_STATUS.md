@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-03T03:30:00Z
+> Last refreshed: 2026-12-03T10:47:00Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-367 — Dec03 human trial 19-slide report owner-split and one-batch assignment
-CURRENT_GATE          = DEC03_GA_RUNTIME_AND_CD_UI_AUDIO_SOURCE_WORK / NOT_DEPLOY_AUTHORIZED
-CURRENT_OWNER         = GA — all Dec03 Runtime canonical NL/ZH changes; CD — non-Runtime UI/actions/audio and later exact GA consumer wiring, parallel
-NEXT_REQUIRED_ACTION  = GA complete Dec03 Runtime manuscript with one formal GA→CA/CD handoff; CD independently fix/diagnose Dec03 non-Runtime issues p1,2,5,8-11,18,19 and code interfaces, then integrate full GA source in one candidate. Both follow 19-slide CA367 repository index. CA perform one consolidated review and obtain NEW Teacher deployment authorization; no production writes yet.
+CURRENT_SPRINT        = CA-368 — Dec03 GA157/CD273 integrated source concentrated review PASS
+CURRENT_GATE          = CA368_SOURCE_REVIEW_PASS / LIVE_VISUAL_AUDIO_LIMITS_DOCUMENTED / TEACHER_RELEASE_GO_PENDING
+CURRENT_OWNER         = Teacher — decide new CA368 Player/Teacher Pages release; GA and CD source handoffs completed
+NEXT_REQUIRED_ACTION  = Teacher approve/defer one coordinated release of reviewed GA157/CD273 source bc4cf76b; no new database migration proposed. If GO CD verifies no active human run, deploys Pages and tests focused visual/audio/ACT6/ACT9/ACT10, reports outcome; CA reconciles. Existing 12/02 live Pages remains CA365. No current release authority.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
