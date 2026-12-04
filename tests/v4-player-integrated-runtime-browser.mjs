@@ -87,8 +87,8 @@ async function ca371AlarmGate(browser,base,mode){
   state.pocketOverride={active:false};
   const context=await browser.newContext(),page=await context.newPage();
   try{
-    await page.addInitScript(()=>{globalThis.__GAL_A1_TEST_HOOKS__={};globalThis.__alarmPlays=0;globalThis.__alarmAudio=null;globalThis.Audio=class{constructor(){this.dataset={};this.listeners={};this.volume=1;globalThis.__alarmAudio=this}load(){}pause(){}addEventListener(name,handler){this.listeners[name]=handler}play(){globalThis.__alarmPlays++;return Promise.resolve()}}});
-    await installPlayerRoutes(page,"page",{state,playerIndex:0});
+    await page.addInitScript(()=>{globalThis.__GAL_A1_TEST_HOOKS__={};globalThis.__alarmPlays=0;globalThis.__alarmAudio=null;globalThis.__playedAudio=null;globalThis.Audio=class{constructor(){this.dataset={};this.listeners={};this.volume=1;globalThis.__alarmAudio=this}load(){}pause(){}addEventListener(name,handler){this.listeners[name]=handler}play(){globalThis.__alarmPlays++;globalThis.__playedAudio=this;return Promise.resolve()}}});
+    await installPlayerRoutes(page,"page",{state,playerIndex:mode==="mute"?1:0});
     await page.route("**/rest/v1/rpc/asset_resolve",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({ok:true,storage_path:"audio.old_alarm_bell/v002/alarm.ogg"})}));
     await page.route("**/rest/v1/rpc/s6_mark_audio_consumed",route=>{state.s6Override.audio_consumed=true;return route.fulfill({status:200,contentType:"application/json",body:'{"ok":true,"consumed":true}'})});
     await page.goto(`${base}/index.html`,{waitUntil:"networkidle"});
@@ -98,10 +98,11 @@ async function ca371AlarmGate(browser,base,mode){
     assert(await page.locator(`[data-s6-volume="${mode}"]`).getAttribute("aria-pressed")==="true","Chosen alarm volume is not pressed");
     for(let i=0;i<3;i++)await page.evaluate(()=>globalThis.__GAL_A1_TEST_HOOKS__.refreshState());
     assert(await confirm.count()===1&&await page.evaluate(()=>globalThis.__alarmPlays)===0,"Alarm gate expired or played before Continue");
+    if(mode!=="mute"){state.s6Override.state={...state.s6Override.state,act_no:11,phase_key:"act11_allocation",feedback_audio_key:null};state.s6Override.audio_occurrence_id=null;await page.evaluate(()=>globalThis.__GAL_A1_TEST_HOOKS__.refreshState());assert(await confirm.count()===1,"Locally observed alarm gate vanished when group state advanced");}
     await confirm.click();
     if(mode==="mute")assert(await page.evaluate(()=>globalThis.__alarmPlays)===0,"Mute confirmation played the alarm");
-    else{await page.waitForFunction(()=>globalThis.__alarmPlays===1);assert(await page.locator('[data-s6-rpc="s6_advance_v2"]').count()===0,"Global advance appeared before alarm ended");await page.evaluate(()=>globalThis.__alarmAudio.listeners.ended());}
-    await page.locator('[data-s6-rpc="s6_advance_v2"]').waitFor();
+    else{await page.waitForFunction(()=>globalThis.__alarmPlays===1);assert(await page.locator('[data-s6-rpc="s6_submit_allocation_v2"]').count()===0,"Later ACT action appeared before alarm ended");await page.evaluate(()=>globalThis.__playedAudio.listeners.ended());}
+    await page.locator(mode==="mute"?'[data-s6-rpc="s6_advance_v2"]':'[data-s6-rpc="s6_submit_allocation_v2"]').first().waitFor();
     for(let i=0;i<2;i++)await page.evaluate(()=>globalThis.__GAL_A1_TEST_HOOKS__.refreshState());
     assert(await page.evaluate(()=>globalThis.__alarmPlays)===(mode==="mute"?0:1),"Alarm repeated after refresh");
     return{mode,plays:mode==="mute"?0:1,unhurriedRefreshes:3};
