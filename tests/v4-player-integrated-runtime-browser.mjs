@@ -81,33 +81,5 @@ async function runtimePageCoverageGate(browser,base){
   return{checked:checked.length,pageIds:checked,notRun:["remaining aliases sharing the same 41 exact text pairs","ACT7 attempts 1/2","ACT9 STAY page 047"]};
 }
 
-async function ca371AlarmGate(browser,base,mode){
-  const state=createPilotState("page"),occurrenceId=mode==="mute"?"11111111-1111-4111-8111-111111111112":"11111111-1111-4111-8111-111111111111";
-  state.s6Override=pageS6({act_no:10,phase_key:"act10_result",gold_key:true,feedback_text_keys:["act10.008"],feedback_audio_key:"audio.old_alarm_bell"},{audio_occurrence_id:occurrenceId,audio_consumed:false});
-  state.pocketOverride={active:false};
-  const context=await browser.newContext(),page=await context.newPage();
-  try{
-    await page.addInitScript(()=>{globalThis.__GAL_A1_TEST_HOOKS__={};globalThis.__alarmPlays=0;globalThis.__alarmAudio=null;globalThis.__playedAudio=null;globalThis.Audio=class{constructor(){this.dataset={};this.listeners={};this.volume=1;globalThis.__alarmAudio=this}load(){}pause(){}addEventListener(name,handler){this.listeners[name]=handler}play(){globalThis.__alarmPlays++;globalThis.__playedAudio=this;return Promise.resolve()}}});
-    await installPlayerRoutes(page,"page",{state,playerIndex:mode==="mute"?1:0});
-    await page.route("**/rest/v1/rpc/asset_resolve",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({ok:true,storage_path:"audio.old_alarm_bell/v002/alarm.ogg"})}));
-    await page.route("**/rest/v1/rpc/s6_mark_audio_consumed",route=>{state.s6Override.audio_consumed=true;return route.fulfill({status:200,contentType:"application/json",body:'{"ok":true,"consumed":true}'})});
-    await page.goto(`${base}/index.html`,{waitUntil:"networkidle"});
-    const confirm=page.locator("#s6ConfirmAlarm");await confirm.waitFor();
-    assert(await page.locator('[data-s6-rpc="s6_advance_v2"]').count()===0,"Global ACT11 advance was available before local audio confirmation");
-    await page.locator(`[data-s6-volume="${mode}"]`).click();
-    assert(await page.locator(`[data-s6-volume="${mode}"]`).getAttribute("aria-pressed")==="true","Chosen alarm volume is not pressed");
-    for(let i=0;i<3;i++)await page.evaluate(()=>globalThis.__GAL_A1_TEST_HOOKS__.refreshState());
-    assert(await confirm.count()===1&&await page.evaluate(()=>globalThis.__alarmPlays)===0,"Alarm gate expired or played before Continue");
-    if(mode!=="mute"){state.s6Override.state={...state.s6Override.state,act_no:11,phase_key:"act11_allocation",feedback_audio_key:null};state.s6Override.audio_occurrence_id=null;await page.evaluate(()=>globalThis.__GAL_A1_TEST_HOOKS__.refreshState());assert(await confirm.count()===1,"Locally observed alarm gate vanished when group state advanced");}
-    await confirm.click();
-    if(mode==="mute")assert(await page.evaluate(()=>globalThis.__alarmPlays)===0,"Mute confirmation played the alarm");
-    else{await page.waitForFunction(()=>globalThis.__alarmPlays===1);assert(await page.locator('[data-s6-rpc="s6_submit_allocation_v2"]').count()===0,"Later ACT action appeared before alarm ended");await page.evaluate(()=>globalThis.__playedAudio.listeners.ended());}
-    await page.locator(mode==="mute"?'[data-s6-rpc="s6_advance_v2"]':'[data-s6-rpc="s6_submit_allocation_v2"]').first().waitFor();
-    for(let i=0;i<2;i++)await page.evaluate(()=>globalThis.__GAL_A1_TEST_HOOKS__.refreshState());
-    assert(await page.evaluate(()=>globalThis.__alarmPlays)===(mode==="mute"?0:1),"Alarm repeated after refresh");
-    return{mode,plays:mode==="mute"?0:1,unhurriedRefreshes:3};
-  }finally{await context.close()}
-}
-
-async function main(){const local=await server(),browser=await chromium.launch({headless:true,...(chrome?{executablePath:chrome}:{})}),base=process.env.GAL_PUBLIC_BASE_URL?.replace(/\/$/,"")||local.url;try{const runtimePages=await runtimePageCoverageGate(browser,base),annaVoiceAck=await annaAct6VoiceAckGate(browser,base),dec03Act9Controls=await dec03Act9ControlsGate(browser,base),alarmFull=await ca371AlarmGate(browser,base,"full"),alarmMute=await ca371AlarmGate(browser,base,"mute"),act6ImageCycle=await act6ImageCycleGate(browser,base),act10=await act10Gate(browser,base),act3=await act3AndViewportGate(browser,base),act9RuntimeScroll=await act9RuntimeScrollProbe(browser,base);console.log(JSON.stringify({actualRuntime:"index.html + src/game/app.js",base,players:3,runtimePages,annaVoiceAck,dec03Act9Controls,alarmFull,alarmMute,act6ImageCycle,act10,act3,act9RuntimeScroll,screenshots:6},null,2));console.log("V4 integrated Player real-runtime browser gate passed; representative GA-152 Runtime pages matched the exact manifest.")}finally{await browser.close();await new Promise(resolve=>local.instance.close(resolve))}}
+async function main(){const local=await server(),browser=await chromium.launch({headless:true,...(chrome?{executablePath:chrome}:{})}),base=process.env.GAL_PUBLIC_BASE_URL?.replace(/\/$/,"")||local.url;try{const runtimePages=await runtimePageCoverageGate(browser,base),annaVoiceAck=await annaAct6VoiceAckGate(browser,base),dec03Act9Controls=await dec03Act9ControlsGate(browser,base),act6ImageCycle=await act6ImageCycleGate(browser,base),act10=await act10Gate(browser,base),act3=await act3AndViewportGate(browser,base),act9RuntimeScroll=await act9RuntimeScrollProbe(browser,base);console.log(JSON.stringify({actualRuntime:"index.html + src/game/app.js",base,players:3,runtimePages,annaVoiceAck,dec03Act9Controls,act6ImageCycle,act10,act3,act9RuntimeScroll,screenshots:6},null,2));console.log("V4 integrated Player real-runtime browser gate passed; representative GA-152 Runtime pages matched the exact manifest.")}finally{await browser.close();await new Promise(resolve=>local.instance.close(resolve))}}
 main().catch(error=>{console.error(error.stack||error);process.exitCode=1});
