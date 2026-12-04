@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-03T13:30:00Z
+> Last refreshed: 2026-12-04T03:46:07Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-371 — Teacher directs sound volume selection followed by Doorgaan gate before Take-key alarm
-CURRENT_GATE          = CA371_CD_AUDIO_CONFIRMATION_SOURCE_CHANGE / NO_NEW_PRODUCTION_GO
-CURRENT_OWNER         = CD — implement bounded local Player volume selection → Doorgaan confirmation then old alarm playback
-NEXT_REQUIRED_ACTION  = CD implement no-timer audio preference confirmation in Action, one per-player Doorgaan/继续 to release eligible pending alarm, preserve group progression and mute/blocked retry, test one compact fixture, hand code/results to CA. This changes currently deployed CA369 behavior; fresh Teacher deployment authorization later required.
+CURRENT_SPRINT        = CA-372 — Teacher-approved passive Golden Key audio warning
+CURRENT_GATE          = CA372_SIMPLE_AUDIO_WARNING_SOURCE_CHANGE / NO_NEW_PRODUCTION_GO
+CURRENT_OWNER         = GA (canonical warning copy); CD (bounded implementation and integration)
+NEXT_REQUIRED_ACTION  = GA provide one bilingual ACTION warning key; CD replace CA-371 confirmation with persistent warning from blue-door opening/Golden Key appearance until next ACT, preserve Take-key audio trigger and compatibility, return one exact source/test handoff to CA. No DB change; fresh Teacher release approval required.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
