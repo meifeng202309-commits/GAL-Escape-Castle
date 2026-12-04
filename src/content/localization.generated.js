@@ -2499,6 +2499,13 @@ export const LOCALIZATION_CATALOG = {
     "englishMaster": "Now discuss with your teammates whether to take the golden key.",
     "nl": "Bespreek nu met je teamgenoten of jullie de gouden sleutel zullen meenemen.",
     "zh": "现在开始和伙伴讨论是否拿走金钥匙。"
+  },
+  "runtime.audio.passive_warning": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "Attention! Sound effects may occur in the following part of the game. Adjust the volume if needed.",
+    "nl": "Let op! In het volgende deel van het spel kunnen geluidseffecten voorkomen. Pas indien nodig het volume aan.",
+    "zh": "注意！下面的情节可能出现音响效果，请注意调整音量。"
   }
 };
 
