@@ -81,5 +81,27 @@ async function runtimePageCoverageGate(browser,base){
   return{checked:checked.length,pageIds:checked,notRun:["remaining aliases sharing the same 41 exact text pairs","ACT7 attempts 1/2","ACT9 STAY page 047"]};
 }
 
-async function main(){const local=await server(),browser=await chromium.launch({headless:true,...(chrome?{executablePath:chrome}:{})}),base=process.env.GAL_PUBLIC_BASE_URL?.replace(/\/$/,"")||local.url;try{const runtimePages=await runtimePageCoverageGate(browser,base),annaVoiceAck=await annaAct6VoiceAckGate(browser,base),dec03Act9Controls=await dec03Act9ControlsGate(browser,base),act6ImageCycle=await act6ImageCycleGate(browser,base),act10=await act10Gate(browser,base),act3=await act3AndViewportGate(browser,base),act9RuntimeScroll=await act9RuntimeScrollProbe(browser,base);console.log(JSON.stringify({actualRuntime:"index.html + src/game/app.js",base,players:3,runtimePages,annaVoiceAck,dec03Act9Controls,act6ImageCycle,act10,act3,act9RuntimeScroll,screenshots:6},null,2));console.log("V4 integrated Player real-runtime browser gate passed; representative GA-152 Runtime pages matched the exact manifest.")}finally{await browser.close();await new Promise(resolve=>local.instance.close(resolve))}}
+async function ca372PassiveAudioWarning(browser,base){
+  const state=createPilotState("page");state.s6Override=pageS6({act_no:9,phase_key:"act9_console",act9_step:2,feedback_text_keys:["act09.014"]});state.pocketOverride={active:false};
+  const {page,context}=await openPlayer(browser,base,state,0),warning=page.locator("#sprint6AudioWarning");
+  try{
+    assert(!(await warning.isVisible()),"Audio warning appeared before the blue door opened");
+    state.s6Override.state={...state.s6Override.state,act_no:10,phase_key:"act10_private",act9_step:4,feedback_text_keys:["act09.026","act09.027"]};
+    await page.evaluate(()=>globalThis.__GAL_A1_TEST_HOOKS__.refreshState());
+    assert(await warning.isVisible()&&(await warning.innerText()).includes("Let op! In het volgende deel"),"Canonical ACTION warning missing at Golden Key appearance");
+    assert(!(await page.locator("#sprint3bText").innerText()).includes("Let op! In het volgende deel"),"ACTION warning leaked into Runtime");
+    state.s6Override.state={...state.s6Override.state,phase_key:"act10_result",gold_key:true,feedback_text_keys:["act10.008"],feedback_audio_key:"audio.old_alarm_bell"};
+    state.s6Override.audio_occurrence_id="22222222-2222-4222-8222-222222222222";
+    await page.route("**/rest/v1/rpc/asset_resolve",route=>route.fulfill({status:200,contentType:"application/json",body:'{"ok":true,"storage_path":"audio.old_alarm_bell/v002/alarm.ogg"}'}));
+    await page.evaluate(()=>globalThis.__GAL_A1_TEST_HOOKS__.refreshState());
+    assert(await warning.isVisible(),"Audio warning vanished during ACT10 result");
+    assert(await page.locator('#sprint3bActions [data-s6-rpc="s6_advance_v2"]').count()===1&&await page.locator("#s6ConfirmAlarm").count()===0,"Superseded confirmation gate still blocks ACT10 progression");
+    state.s6Override.state={...state.s6Override.state,act_no:11,phase_key:"act11_allocation",feedback_text_keys:["act11.001"],feedback_audio_key:null};state.s6Override.audio_occurrence_id=null;
+    await page.evaluate(()=>globalThis.__GAL_A1_TEST_HOOKS__.refreshState());
+    assert(!(await warning.isVisible()),"Audio warning persisted into the next ACT");
+    return{actionOnly:true,visibleThroughAct10:true,hiddenAtAct11:true,noConfirmationGate:true};
+  }finally{await context.close()}
+}
+
+async function main(){const local=await server(),browser=await chromium.launch({headless:true,...(chrome?{executablePath:chrome}:{})}),base=process.env.GAL_PUBLIC_BASE_URL?.replace(/\/$/,"")||local.url;try{const runtimePages=await runtimePageCoverageGate(browser,base),annaVoiceAck=await annaAct6VoiceAckGate(browser,base),dec03Act9Controls=await dec03Act9ControlsGate(browser,base),ca372AudioWarning=await ca372PassiveAudioWarning(browser,base),act6ImageCycle=await act6ImageCycleGate(browser,base),act10=await act10Gate(browser,base),act3=await act3AndViewportGate(browser,base),act9RuntimeScroll=await act9RuntimeScrollProbe(browser,base);console.log(JSON.stringify({actualRuntime:"index.html + src/game/app.js",base,players:3,runtimePages,annaVoiceAck,dec03Act9Controls,ca372AudioWarning,act6ImageCycle,act10,act3,act9RuntimeScroll,screenshots:6},null,2));console.log("V4 integrated Player real-runtime browser gate passed; representative GA-152 Runtime pages matched the exact manifest.")}finally{await browser.close();await new Promise(resolve=>local.instance.close(resolve))}}
 main().catch(error=>{console.error(error.stack||error);process.exitCode=1});
