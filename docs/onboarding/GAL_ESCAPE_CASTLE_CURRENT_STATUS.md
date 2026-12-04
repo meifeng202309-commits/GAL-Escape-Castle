@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-04T07:57:15Z
+> Last refreshed: 2026-12-04T08:05:33Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-373 — passive Golden Key audio warning source PASS
-CURRENT_GATE          = CA373_SOURCE_PASS / WAIT_TEACHER_PAGES_RELEASE_GO
-CURRENT_OWNER         = Teacher — one production release decision
-NEXT_REQUIRED_ACTION  = Teacher decide Pages-only release of exact CA372 candidate 8dd859a8; upon approval CD deploy bounded Player files/generated localization and perform focused smoke. Actual audible alarm NOT_VERIFIED; no DB/Storage changes.
+CURRENT_SPRINT        = CA-374 — Teacher authorizes passive Golden Key audio warning Pages release
+CURRENT_GATE          = CA374_TEACHER_PRODUCTION_PAGES_GO / CD_EXECUTION
+CURRENT_OWNER         = CD — bounded production Pages release
+NEXT_REQUIRED_ACTION  = CD verify no active human game and production baseline, deploy exact reviewed CA372 candidate 8dd859a8 Player HTML/JS/CSS and generated localization, preserve rollback, focused smoke and actual audible alarm evidence or NOT_VERIFIED; return one CD→CA outcome. No DB/Storage/asset mutation.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
