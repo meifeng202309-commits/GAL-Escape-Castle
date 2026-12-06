@@ -44,11 +44,7 @@ Je bestemming is nu de westtoren. Pas je route aan via de keuzes bij Action.","�
 runtime.page.v1.009,ANNA-011;GITTE-011;LINDA-011,"Jullie hebben besloten elkaar in de kapel te ontmoeten.
 Je bestemming is nu de kapel. Pas je route aan via de keuzes bij Action.","你们已经决定在礼拜堂会合。
 你的目标地点已更新为礼拜堂。请按照 Action 区的选项改变路线。",act02.032 | act02.033,GA-approved Page-ID exact Runtime presentation; CD must use role/phase/trigger checks; never use to replace Pocket/Action or object inscription
-runtime.page.v1.010,ANNA-028;GITTE-028;LINDA-028,"Jullie besluiten de deur die niet op de kaart staat eerst een klein stukje te openen.
-De doorgang erachter is donker en smal. Er komt een vochtige, bedompte geur uit, maar je lijkt erdoor te kunnen.
-Het einde van de doorgang is nog niet te zien. Kies bij Action opnieuw een route.","你们决定先把地图上没有标出的那扇门打开一点点。
-门后的通道黑暗狭窄，潮湿腐败的气息扑面而来，但似乎可以通行。
-你们仍然看不到通道尽头。请在 Action 区重新选择路线。",act04-05.015 | act04-05.016 | act04-05.017,GA-approved Page-ID exact Runtime presentation; CD must use role/phase/trigger checks; never use to replace Pocket/Action or object inscription
+runtime.page.v1.010,ANNA-028;GITTE-028;LINDA-028,"Uitslag van de stemming: de meerderheid heeft besloten eerst de deur te bekijken die niet op de kaart staat. Jullie openen de deur en kijken naar binnen. De doorgang erachter is donker en smal. Een vochtige, bedompte geur komt jullie tegemoet. De doorgang lijkt begaanbaar, maar het einde is nog steeds niet te zien. Kies bij Action opnieuw een route.",投票结果：多数人决定先初步查看一下地图上没有标出的那扇门的情况。你们打开门向里张望，门后的通道黑暗狭窄，潮湿腐败的气息扑面而来，似乎可以通行，但仍然看不到通道尽头。请在 Action 区重新选择路线。,act04-05.015 | act04-05.016 | act04-05.017,"GA-approved Page-ID exact Runtime presentation; CD must use role/phase/trigger checks; never use to replace Pocket/Action or object inscription | CA376 p3 exact Teacher replacement; actual inspect-first majority branch only; after own second choice lock keep outcome/narrative and waiting, not active instruction."
 runtime.page.v1.011,ANNA-029;GITTE-029;LINDA-029,"Jullie kiezen de bekende route op de kaart en komen in een brede, maar lange gang.
 Hoe dieper jullie het kasteel ingaan, hoe nieuwer de portretten aan de muren lijken.
 Uiteindelijk bereiken jullie een lange gang met aan beide kanten portretten.
