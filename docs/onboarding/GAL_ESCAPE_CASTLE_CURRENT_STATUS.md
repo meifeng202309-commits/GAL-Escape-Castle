@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-04T08:12:03Z
+> Last refreshed: 2026-12-06T12:57:01Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-375 — passive Golden Key audio warning production release verified
-CURRENT_GATE          = CA375_PAGES_RELEASE_VERIFIED / WAIT_TEACHER_LIVE_ACCEPTANCE
-CURRENT_OWNER         = Teacher — focused live acceptance
-NEXT_REQUIRED_ACTION  = Teacher check ACT10 Action warning lifetime, Take-key alarm audibility with non-muted player, warning absent ACT11 in next live game; report any concrete failure. Production 060ad664 verified exact four reviewed blobs and Pages success. No further coding trigger.
+CURRENT_SPRINT        = CA-376 — Dec06 ten-slide human trial regression and UI correction batch
+CURRENT_GATE          = CA376_DEC06_GA_CD_PARALLEL_SOURCE_WORK / NO_NEW_PRODUCTION_GO
+CURRENT_OWNER         = GA (canonical copy/semantics); CD (integrated debug implementation)
+NEXT_REQUIRED_ACTION  = GA canonical p3/p4 and private/round/flow semantics handoff to CD; CD parallel regression and UI fixes all ten slides, one integrated source/test handoff to CA. Prioritize P0 completion/private choices/verified discussion bypass; no production writes.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
