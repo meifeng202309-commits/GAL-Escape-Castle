@@ -1,0 +1,25 @@
+# CA-376 — Teacher live trial report 6 Dec — 10-slide allocation
+
+Date: 2026-12-06T12:57:01Z
+Source: Teacher-uploaded debug report 6 Dec.pptx, all ten slides and screenshots reviewed by CA. Source observations transcribed below so agents can work without original PPT. Current recorded production 060ad664; screenshot build identity not independently proven. No production authorization.
+
+| Slide | Teacher observation / required correction | Owner / priority |
+|---|---|---|
+| 1 | Linda Runtime repeats “De stemming opent na de bespreking. / 讨论结束后开放投票。” in multiple cards. Same symptom p4 ACT6. Fix repeated presentation of same semantic event, not merely delete wording. Preserve legitimate later rounds. | CD implementation P1; GA define semantic display occurrence across ACTs |
+| 2 | Library route discussion Linda sees Gitte/Anna/Linda private decisions listed by name. Teacher forbids other players seeing private decisions. Same list persists p3; p10 shows role-slot Take/Leave choices. Investigate all affected ACTs and data/render paths, distinguish private choices from approved public group outcome and voluntary chat. | CD P0 gameplay confidentiality; GA authoritative visibility semantics |
+| 3 | Library inspection majority branch Runtime replacement exact Chinese below; use approved NL translation and correct trigger. | GA copy; CD integration P1 |
+| 4 | ACT6 portrait first voice Runtime replacement below, including explicit instruction to discuss question; same repeated voting notice as p1. | GA copy; CD integration and dedup P1 |
+| 5 | Gitte shares map; Anna/Linda Pocket shows only “Kasteelkaart / 城堡地图” text, not graphic. Restore actual shared map image access for both recipients, verify real render and persistence. | CD P1 |
+| 6 | Clock room earlier fix wrongly replaced animated clocks with fixed digital times over picture clocks. Restore three animated dial/hand states (clockwise, counterclockwise, stationary), preserve prior approved A/B/C association, time semantics and animation, move to lower part of Scene/image as arrows show, no obstruction of picture dials. No asset editing, no fixed-number substitute. | CD P1; GA verify canonical mapping if ambiguous |
+| 7 | Teacher reports discussion skipped before vote ACT10. Screenshot itself shows private preference instructions and buttons, not proof final vote skipped; p8 shows discussion actually existed in at least one observed state. Reproduce all three roles, distinguish private choice from public vote; verify intended private choice→discussion→final vote transition, clear Runtime guidance, no automatic bypass. | CD P0 if reachable skip; GA check canonical flow and wording |
+| 8 | ACT10 discussion Doorgaan button under chat input, wrong location. Move game progression control to ACTION, chat send stays Discussion; preserve readiness/advance semantics. Audit other ACTs for misplaced equivalent progression controls. | CD P1 |
+| 9 | Main gate WATCHER overlay: large bilingual text box, bottom repeated “HOUD DE GANG IN DE GATEN / 监视走廊” strip and green outline. Teacher says remove all added text/text boxes. Remove added Scene overlay labels/boxes/legend including unwanted highlight frame where part of overlay; preserve original image and actual action/Runtime instructions, role semantics. | CD P1; GA verify action instruction only if needed |
+| 10 | ACT13 escape image, ACTION Doorgaan, cannot finish normally. Runtime also shows concatenated text and GAL-A/B/C individual Take/Leave choices. Reproduce real finalization to ACT14/completed, independent final controls, no loop/stall; verify actual Teacher completion and next session ability, preserve historical records. Private decisions issue under p2. | CD P0; GA verify intended finale semantics if needed |
+
+Exact Teacher p3 Chinese:
+投票结果：多数人决定先初步查看一下地图上没有标出的那扇门的情况。你们打开门向里张望，门后的通道黑暗狭窄，潮湿腐败的气息扑面而来，似乎可以通行，但仍然看不到通道尽头。请在 Action 区重新选择路线。
+
+Teacher p4 supplied Chinese (literal transcription, apparent stray “这” and unmatched quotation; GA normalize punctuation only, preserve meaning and add discussion guidance):
+那幅巨大的肖像注视着你们。一个低沉、冰冷的声音，似乎来自四面八方，又似乎来自你自己的内心深处。这个声音在耳边响起：这 “一个问题，只能问一个问题。请讨论你们想问什么问题。
+
+General rule: recurrent defects p1/2/5/8/10 are suspected regressions or prior incomplete fixes, not proven causes. CD compare prior accepted fixes/production and current paths, identify concrete reason old test failed to catch them; do not simply reapply patch or claim root cause from screenshot. p6 and p9 correction of prior design interpretation. GA and CD work concurrently; GA one canonical semantic/copy handoff to CD, CD one integrated implementation/test handoff to CA. Prioritize true P0 completion/flow/private choices, then other issues. Existing test fixtures only where practical, representative three-player + Teacher run and impacted branches; actual UI screenshot and NOT_RUN where unavailable. No new generalized framework, no unrelated scope. No production mutations until explicit Teacher authorization. p7 audio notice visible in screenshot; no evidence of alarm audibility or full lifecycle acceptance, retain CA375 implementation and do not infer audio fixed.
