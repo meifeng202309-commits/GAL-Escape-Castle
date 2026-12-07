@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-06T12:57:01Z
+> Last refreshed: 2026-12-07T04:10:25Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-376 — Dec06 ten-slide human trial regression and UI correction batch
-CURRENT_GATE          = CA376_DEC06_GA_CD_PARALLEL_SOURCE_WORK / NO_NEW_PRODUCTION_GO
-CURRENT_OWNER         = GA (canonical copy/semantics); CD (integrated debug implementation)
-NEXT_REQUIRED_ACTION  = GA canonical p3/p4 and private/round/flow semantics handoff to CD; CD parallel regression and UI fixes all ten slides, one integrated source/test handoff to CA. Prioritize P0 completion/private choices/verified discussion bypass; no production writes.
+CURRENT_SPRINT        = CA-377 — focused Dec06 integrated review: two residual closure items
+CURRENT_GATE          = CA377_CD_FOCUSED_RESIDUAL_CLOSURE / NO_PRODUCTION_GO
+CURRENT_OWNER         = CD — two bounded residuals
+NEXT_REQUIRED_ACTION  = CD fix eligible Runtime topic persistence and demonstrate actual s8_finalize on disposable fallback/no-manual-correct run; one exact-head handoff to CA. Other CA376 fixes retained; no production mutation.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
