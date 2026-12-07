@@ -1,6 +1,7 @@
 const {rpc,assert,auth,fixture,sprint6,vote,state}=require('./sprint5-live-e2e');
 async function completeSprint5(f){
  await sprint8Vote(f,['escape','1897','trapped']);await sprint8Vote(f,['escape','1897','trapped']);await rpc('s5_advance',auth(f,0));
+ await rpc('s9_inspect_pocket_item',{...auth(f,2),p_item_key:'linda_stopped_watch'});
  await rpc('s3_set_item_view',{...auth(f,2),p_item_key:'linda_stopped_watch',p_target_view:'back'});
  await sprint8Vote(f,['clock_a','clock_a','clock_c']);await sprint8Vote(f,['clock_c','clock_c','clock_b']);await rpc('s5_advance',auth(f,0));
  for(const [i,p_choice_id]of [[0,'main_gate'],[1,'west_tower'],[2,'compare']])await rpc('s5_submit_private_choice',{...auth(f,i),p_client_request_id:crypto.randomUUID(),p_choice_id});
