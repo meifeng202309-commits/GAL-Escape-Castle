@@ -12,10 +12,13 @@ do $$declare fixture_id uuid:=nullif(current_setting('gal.ca376_run_id',true),''
   end if;
 end$$;
 
+-- Simulate the alternate ACT3 authority in this rolled-back fixture only.
+set local session_replication_role=replica;
 delete from public.s3b_library_attempts
 where run_id=current_setting('gal.ca376_run_id')::uuid and correct;
 update public.s3b_run_state set puzzle_hint_stage=8
 where run_id=current_setting('gal.ca376_run_id')::uuid;
+set local session_replication_role=origin;
 
 do $$declare report jsonb;begin
   report:=public.s8_verify_integrity(current_setting('gal.ca376_run_id')::uuid);
