@@ -38,7 +38,9 @@ async function main(){
  assert(result.csv.split('\n')[0]==='timestamp,event_type,run_id,scene_id,phase_key,step_key,actor_id,payload_json,validity','CSV columns invalid');
  assert(player.integrity_report.obligations['act12.station_c'].state==='not_applicable'&&player.integrity_report.obligations['act12.station_c'].reason_code==='golden_key_watcher_path','legitimate branch absence was not accepted');
  assert(result.json.header.run_mode===mode&&result.json.header.behavior_dataset_eligible===(mode==='normal'),'run mode metadata invalid');
- const next=await rpc('s2_start_run',{p_room_code:f.room,p_teacher_token:f.teacher,p_run_mode:mode});assert(next.run_id!==finalized.run_id,'completed run still blocks a new run');
+ await rpc('s10_prepare_room_for_next_run',{p_room_code:f.room,p_teacher_token:f.teacher,p_expected_run_id:finalized.run_id});
+ await Promise.all(f.joins.map(p_join_code=>rpc('s1_join_player',{p_room_code:f.room,p_join_code})));
+ const next=await rpc('s9_start_formal_game',{p_room_code:f.room,p_teacher_token:f.teacher,p_run_mode:mode});assert(next.run_id!==finalized.run_id,'completed run still blocks a new run');
  const prior=await rpc('s8_export_session',{p_room_code:f.room,p_teacher_token:f.teacher,p_run_id:finalized.run_id});assert(prior.json.header.run_id===finalized.run_id,'completed export was lost after next run start');
  console.log(`Sprint 8 ${mode.toUpperCase()} live E2E passed.`);
 }
