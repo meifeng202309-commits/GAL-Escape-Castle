@@ -43,10 +43,12 @@ GA has completed its latest checkpoint through GA-100. CA's latest newer actions
 ```text
 GA_CHECKPOINT = GA-100
 CA_CHECKPOINT = CA-350
-CD_CHECKPOINT = CD-120
+CD_CHECKPOINT = CD-280
 VA_CHECKPOINT = NONE
 ISA_CHECKPOINT = NONE
 ```
+
+CD checkpoint reconciliation (2026-12-07): replacement CD Active Writer reviewed CD-271..CD-280 and recovered continuity from the former CD-120 pointer. CD-275/276 audio confirmation was superseded by CD-277/278; CD-279/280 completed CA376/377 and GA159 consumption. CA-378 accepts exact source/test candidate `b32fee75ac5dd62291130e7f896d19b3401139b9`; no current implementation residual remains assigned to CD. Teacher owns the separate migration081 + Pages production decision above. Production and the unfinished Dec06 run remain unchanged; live acceptance remains pending. See CD-281.
 
 Universal cold-start entry:
 
