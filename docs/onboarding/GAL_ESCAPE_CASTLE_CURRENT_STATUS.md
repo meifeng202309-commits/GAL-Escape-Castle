@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-07T04:10:25Z
+> Last refreshed: 2026-12-07T05:02:54Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-377 — focused Dec06 integrated review: two residual closure items
-CURRENT_GATE          = CA377_CD_FOCUSED_RESIDUAL_CLOSURE / NO_PRODUCTION_GO
-CURRENT_OWNER         = CD — two bounded residuals
-NEXT_REQUIRED_ACTION  = CD fix eligible Runtime topic persistence and demonstrate actual s8_finalize on disposable fallback/no-manual-correct run; one exact-head handoff to CA. Other CA376 fixes retained; no production mutation.
+CURRENT_SPRINT        = CA-378 — Dec06 integrated source and nonproduction validation PASS
+CURRENT_GATE          = CA378_SOURCE_NONPROD_PASS / WAIT_TEACHER_DB081_PAGES_GO
+CURRENT_OWNER         = Teacher — bounded DB081 and Pages release decision
+NEXT_REQUIRED_ACTION  = Teacher decide one bounded migration081 + exact candidate b32fee75 Pages release; CD preflight/backup/recovery, apply 081 before Pages, verify and smoke if approved. No retrospective Dec06 run mutation or assets. Live acceptance pending.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
