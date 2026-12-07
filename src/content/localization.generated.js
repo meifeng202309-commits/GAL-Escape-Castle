@@ -2433,9 +2433,9 @@ export const LOCALIZATION_CATALOG = {
   "runtime.portrait.discussion_guidance": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "Discuss the question; vote once open.",
-    "nl": "Overleg eerst bij Discussion welke vraag jullie willen stellen. Stem zodra de stemming is geopend.",
-    "zh": "请先在 Discussion 区讨论你们最想问的问题，等待投票开放后投票。"
+    "englishMaster": "Discuss which question you want to ask.",
+    "nl": "Bespreek welke vraag jullie willen stellen.",
+    "zh": "请讨论你们想问什么问题。"
   },
   "runtime.portrait.vote_open": {
     "textType": "static",
@@ -2468,9 +2468,9 @@ export const LOCALIZATION_CATALOG = {
   "runtime.portrait.shared_intro": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "The great portrait looks at you. A low, cold voice sounds in your ear, as if from everywhere and deep within your mind. One question. You may ask only one question.",
-    "nl": "Het grote portret kijkt jullie aan. Een lage, koude stem klinkt vlak bij je oor. Het lijkt alsof ze van alle kanten komt, maar ook diep uit je eigen gedachten. ‘Eén vraag. Jullie mogen maar één vraag stellen.’",
-    "zh": "那幅巨大的肖像注视着你们。一个低沉、冰冷的声音在耳边响起。它似乎来自四面八方，又似乎来自你自己的内心深处。“一个问题，只能问一个问题。”"
+    "englishMaster": "The great portrait looks at you. A low, cold voice seems to come from everywhere and from deep within your own mind. The voice sounds in your ear: 'One question. You may ask only one question.'",
+    "nl": "Het grote portret kijkt jullie aan. Een lage, koude stem lijkt van alle kanten te komen, maar ook diep uit je eigen gedachten. De stem klinkt vlak bij je oor: ‘Eén vraag. Jullie mogen maar één vraag stellen.’",
+    "zh": "那幅巨大的肖像注视着你们。一个低沉、冰冷的声音，似乎来自四面八方，又似乎来自你自己的内心深处。这个声音在耳边响起：“一个问题，只能问一个问题。”"
   },
   "runtime.act9.first_action_vote": {
     "textType": "static",
@@ -2506,6 +2506,13 @@ export const LOCALIZATION_CATALOG = {
     "englishMaster": "Attention! Sound effects may occur in the following part of the game. Adjust the volume if needed.",
     "nl": "Let op! In het volgende deel van het spel kunnen geluidseffecten voorkomen. Pas indien nodig het volume aan.",
     "zh": "注意！下面的情节可能出现音响效果，请注意调整音量。"
+  },
+  "runtime.act10.final_vote_open": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "Vote now on whether your group should take the golden key.",
+    "nl": "Stem nu over de vraag of jullie de gouden sleutel zullen meenemen.",
+    "zh": "现在请投票决定你们是否拿走金钥匙。"
   }
 };
 

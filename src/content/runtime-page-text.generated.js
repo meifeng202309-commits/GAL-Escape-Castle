@@ -39,8 +39,8 @@ export const APPROVED_RUNTIME_PAGE_TEXT = {
     "zh": "你们已经决定在礼拜堂会合。\n你的目标地点已更新为礼拜堂。请按照 Action 区的选项改变路线。"
   },
   "runtime.page.v1.010": {
-    "nl": "Jullie besluiten de deur die niet op de kaart staat eerst een klein stukje te openen.\nDe doorgang erachter is donker en smal. Er komt een vochtige, bedompte geur uit, maar je lijkt erdoor te kunnen.\nHet einde van de doorgang is nog niet te zien. Kies bij Action opnieuw een route.",
-    "zh": "你们决定先把地图上没有标出的那扇门打开一点点。\n门后的通道黑暗狭窄，潮湿腐败的气息扑面而来，但似乎可以通行。\n你们仍然看不到通道尽头。请在 Action 区重新选择路线。"
+    "nl": "Uitslag van de stemming: de meerderheid heeft besloten eerst de deur te bekijken die niet op de kaart staat. Jullie openen de deur en kijken naar binnen. De doorgang erachter is donker en smal. Een vochtige, bedompte geur komt jullie tegemoet. De doorgang lijkt begaanbaar, maar het einde is nog steeds niet te zien. Kies bij Action opnieuw een route.",
+    "zh": "投票结果：多数人决定先初步查看一下地图上没有标出的那扇门的情况。你们打开门向里张望，门后的通道黑暗狭窄，潮湿腐败的气息扑面而来，似乎可以通行，但仍然看不到通道尽头。请在 Action 区重新选择路线。"
   },
   "runtime.page.v1.011": {
     "nl": "Jullie kiezen de bekende route op de kaart en komen in een brede, maar lange gang.\nHoe dieper jullie het kasteel ingaan, hoe nieuwer de portretten aan de muren lijken.\nUiteindelijk bereiken jullie een lange gang met aan beide kanten portretten.\nGebruik de knop bij Action om de portrettengalerij binnen te gaan.",
