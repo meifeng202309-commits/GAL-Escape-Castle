@@ -355,12 +355,12 @@ function commitPlayerFrame(frame) {
     routeFormalPresentation();
   } else if (frame.sprint5State.active){renderSprint5(frame.sprint5State, frame.pocketState,frame.discussionView);renderPocket(frame.pocketState,frame.sprint5State.state.phase_key)}
   else {renderSprint3b(frame.sprint3bState, frame.pocketState);renderPocket(frame.pocketState,frame.sprint3bState.scene?.phase_key||"")}
+  sprint3bText.querySelectorAll(":scope > [data-discussion-runtime-guidance], :scope > .tie-retry-instruction").forEach(node=>node.remove());
   const topic=frame.discussionView?.discussion?.topic;
   if(topic&&topic!=="act06.001"&&topic!=="act10.004"&&topic!=="act11.001"){
     const topicHtml=topic.includes(".")?localizedHtml(topic):escapeHtml(topic),probe=document.createElement("div");probe.innerHTML=topicHtml;
     if(!sprint3bText.textContent.includes(probe.textContent.trim()))discussionRuntimeGuidance=`${topicHtml}${discussionRuntimeGuidance}`;
   }
-  sprint3bText.querySelectorAll(":scope > [data-discussion-runtime-guidance], :scope > .tie-retry-instruction").forEach(node=>node.remove());
   if(discussionRuntimeGuidance)sprint3bText.insertAdjacentHTML("beforeend",`<div class="notice bilingual" data-discussion-runtime-guidance="true">${discussionRuntimeGuidance}</div>`);
   const d=frame.discussionView?.discussion;
   if(d?.status==="discussion"&&Number(d.vote_round)>1&&(frame.discussionView?.vote_history||[]).some(round=>Number(round.vote_round)===Number(d.vote_round)-1&&round.outcome?.type==="no_consensus")){

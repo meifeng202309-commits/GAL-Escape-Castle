@@ -17,7 +17,7 @@ async function sprint8Vote(f,choices){
  for(let i=0;i<3;i++)await rpc('s5_submit_vote',{...auth(f,i),p_expected_discussion_session_id:before.discussion.discussion_session_id,p_expected_vote_round:before.discussion.vote_round,p_client_request_id:crypto.randomUUID(),p_choice_id:choices[i]});
 }
 async function main(){
- const mode=process.env.S8_MODE||'audit',f=await fixture(mode);await completeSprint5(f);await sprint6(f,'take');
+ const mode=process.env.S8_MODE||'audit',f=await fixture(mode,mode==='audit');await completeSprint5(f);await sprint6(f,'take');
  const ready=await rpc('s6_get_player_state',auth(f,0));const expectedRunId=ready.state.run_id;
  const requests=[0,1,2].map(i=>({...auth(f,i),p_client_request_id:crypto.randomUUID(),p_expected_run_id:expectedRunId}));
  const finals=await Promise.all(requests.map(body=>rpc('s8_finalize',body)));const finalized=finals.find(x=>x.session_integrity_verified)||finals[0];
@@ -26,6 +26,7 @@ async function main(){
  const body=requests[0];
  const replay=await rpc('s8_finalize',body);assert(replay.idempotent_replay,'duplicate finalization was not idempotent');
  const player=await rpc('s8_get_player_state',auth(f,1));assert(player.active&&player.phase_key==='act14_complete'&&player.text_keys.join(',')==='act14.001,act14.002,act14.003,act14.004,act14.005','ACT14 reconnect state failed');
+ if(mode==='audit')assert(player.integrity_report?.obligations?.['act3.puzzle_resolution']?.evidence_identity?.resolution_source==='system_fallback','ACT3 fallback did not survive actual finalization');
  const result=await rpc('s8_export_session',{p_room_code:f.room,p_teacher_token:f.teacher,p_run_id:finalized.run_id});
  assert(new Date(result.json.header.exported_at).getTime()>Date.now()-30000,'exported_at is not export-generation time');
  const suffix=mode==='audit'?'_audit':'';assert(result.json_filename.endsWith(`${finalized.run_id}${suffix}.json`)&&result.csv_filename.endsWith(`${finalized.run_id}${suffix}.csv`),`${mode} filenames invalid`);

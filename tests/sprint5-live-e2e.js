@@ -6,7 +6,7 @@ async function rpc(name,body){const r=await fetch(`${REST}/rpc/${name}`,{method:
 const auth=(f,i)=>({p_room_code:f.room,p_session_token:f.players[i].session_token});
 async function state(f,i=0){return rpc("s5_get_player_state",auth(f,i))}
 async function oldVote(f,choices){const s=await rpc("s2_get_teacher_state",{p_room_code:f.room,p_teacher_token:f.teacher});await rpc("s2_open_vote",{p_room_code:f.room,p_teacher_token:f.teacher});for(let i=0;i<3;i++)await rpc("s2_submit_vote",{...auth(f,i),p_expected_discussion_session_id:s.discussion.discussion_session_id,p_expected_vote_round:s.discussion.vote_round,p_choice_id:choices[i]})}
-async function fixture(runMode="audit"){
+async function fixture(runMode="audit",act3SystemFallback=false){
  const room=id("S5"),teacher=id("T"),joins=[id("G"),id("A"),id("L")];
  await rpc("s1_create_room",{p_room_code:room,p_teacher_token:teacher,p_gitte_join_code:joins[0],p_anna_join_code:joins[1],p_linda_join_code:joins[2]});
  const players=await Promise.all(joins.map(p_join_code=>rpc("s1_join_player",{p_room_code:room,p_join_code}))),f={room,teacher,players,joins};
@@ -20,7 +20,11 @@ async function fixture(runMode="audit"){
  await Promise.all([0,1,2].map(i=>rpc("s3b_ack_route_update",auth(f,i))));
  await rpc("s3b_complete_foldback",auth(f,0));
  await Promise.all([0,1,2].map(i=>rpc("s3b_follow_sign",auth(f,i))));
- await rpc("s3b_submit_library_code",{...auth(f,0),p_client_request_id:crypto.randomUUID(),p_code:"41739"});
+ if(act3SystemFallback){
+  assert(runMode==="audit","ACT3 elapsed-time probe requires an audit run");
+  const fallback=await rpc("s3b_audit_set_puzzle_elapsed",{p_room_code:room,p_teacher_token:teacher,p_elapsed_seconds:151});
+  assert(fallback.resolved&&fallback.hint_stage===8&&fallback.attempt_number===0,"Genuine ACT3 system fallback did not resolve without manual attempts");
+ }else await rpc("s3b_submit_library_code",{...auth(f,0),p_client_request_id:crypto.randomUUID(),p_code:"41739"});
  await Promise.all([0,1,2].map(i=>rpc("s3b_ack_library_discovery",{...auth(f,i),p_expected_run_id:started.run_id})));
  await Promise.all([0,1,2].map(i=>rpc("s3b_submit_act4_choice",{...auth(f,i),p_choice_id:"known"})));
  for(let i=0;i<3;i++){
