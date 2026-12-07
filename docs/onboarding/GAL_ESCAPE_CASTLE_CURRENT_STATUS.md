@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-07T05:02:54Z
+> Last refreshed: 2026-12-07T17:50:29Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-378 — Dec06 integrated source and nonproduction validation PASS
-CURRENT_GATE          = CA378_SOURCE_NONPROD_PASS / WAIT_TEACHER_DB081_PAGES_GO
-CURRENT_OWNER         = Teacher — bounded DB081 and Pages release decision
-NEXT_REQUIRED_ACTION  = Teacher decide one bounded migration081 + exact candidate b32fee75 Pages release; CD preflight/backup/recovery, apply 081 before Pages, verify and smoke if approved. No retrospective Dec06 run mutation or assets. Live acceptance pending.
+CURRENT_SPRINT        = CA-379 — Dec06 migration081 and Pages deployment verified
+CURRENT_GATE          = CA379_DB081_PAGES_DEPLOYMENT_VERIFIED / WAIT_TEACHER_LIVE_ACCEPTANCE
+CURRENT_OWNER         = Teacher — next human trial acceptance
+NEXT_REQUIRED_ACTION  = Teacher run next normal game and check Dec06 ten items plus audible alarm; report concrete failures. DB081 and Pages e6d81c91 verified, public HTTP bytes and production interactive smoke NOT_RUN. CD reports direct Teacher approval; no new production writes or historical run changes.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
