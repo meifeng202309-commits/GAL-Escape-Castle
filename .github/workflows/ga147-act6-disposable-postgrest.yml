@@ -9,7 +9,11 @@ on:
       - database/078_ca327_castle_voice_phase_guard.sql
       - database/079_ca347_runtime_consumer_integration.sql
       - database/080_ca359_library_reunion_share_gate.sql
+      - database/081_ca376_private_player_projection_redaction.sql
       - tests/ga147-canonical-copy-integration-live-e2e.js
+      - tests/ca376-private-fallback-postgresql.sql
+      - tests/sprint5-live-e2e.js
+      - tests/sprint8-live-e2e.js
       - tests/act9-asset-variants-postgresql.sql
       - tests/ca331-act9-registry-release-rehearsal.sql
       - tests/ca342-library-ajar-release-rehearsal.sql
@@ -50,7 +54,7 @@ jobs:
           set -euo pipefail
           psql -X -v ON_ERROR_STOP=1 -c "do \$\$ begin if not exists(select 1 from pg_roles where rolname='anon')then create role anon nologin;end if;if not exists(select 1 from pg_roles where rolname='authenticated')then create role authenticated nologin;end if;if not exists(select 1 from pg_roles where rolname='service_role')then create role service_role nologin;end if;end \$\$;"
           psql -X -v ON_ERROR_STOP=1 -c "create schema if not exists storage;create table if not exists storage.buckets(id text primary key,name text not null,public boolean not null default false,file_size_limit bigint,allowed_mime_types text[]);"
-      - name: Apply migration history through 080
+      - name: Apply migration history through 081
         shell: bash
         run: |
           set -euo pipefail
@@ -58,7 +62,7 @@ jobs:
             name="${file##*/}"
             if [[ "$name" =~ ^([0-9]{3})([^0-9].*)?\.sql$ ]];then
               n=$((10#${BASH_REMATCH[1]}))
-              if ((n>=1&&n<=80));then echo "MIGRATION_APPLY: $name";psql -X -v ON_ERROR_STOP=1 -q -f "$file";fi
+              if ((n>=1&&n<=81));then echo "MIGRATION_APPLY: $name";psql -X -v ON_ERROR_STOP=1 -q -f "$file";fi
             fi
           done < <(find database -maxdepth 1 -type f -name '*.sql'|LC_ALL=C sort)
       - name: Start disposable PostgREST
@@ -123,3 +127,13 @@ jobs:
             echo "::error title=GA147 disposable lifecycle failure::$diagnostic"
             exit "$status"
           fi
+      - name: Verify private Player projections and ACT3 system fallback
+        run: psql -X -v ON_ERROR_STOP=1 -f tests/ca376-private-fallback-postgresql.sql
+      - name: Verify three-player ACT10 discussion and ACT14 completion
+        shell: bash
+        run: |
+          set -euo pipefail
+          header='{"alg":"HS256","typ":"JWT"}'
+          payload='{"role":"anon","exp":4102444800}'
+          jwt="$(node -e 'const c=require("crypto"),b=x=>Buffer.from(x).toString("base64url"),h=process.argv[1],p=process.argv[2],s=process.env.PGRST_JWT_SECRET,m=b(h)+"."+b(p);process.stdout.write(m+"."+c.createHmac("sha256",s).update(m).digest("base64url"))' "$header" "$payload")"
+          GAL_NONPROD_SUPABASE_URL=http://127.0.0.1:3000 GAL_NONPROD_SUPABASE_ANON_KEY="$jwt" GAL_NONPROD_POSTGREST_DIRECT=1 node tests/sprint8-live-e2e.js

@@ -238,20 +238,9 @@ async function testThreePlayerFlow() {
   ]);
   assert(playerStatesAfterReveal.every((state) => state.phase === "revealed"), "Not all players received the revealed phase.");
   pass("C5a all three player states report revealed");
-  assert(playerStatesAfterReveal.every((state) => state.revealed_decisions.length === 3), "Not all players received three revealed decisions.");
-  pass("C5b each player receives all three revealed decisions");
-  const expectedScene1Labels = [
-    "Check the old keys on the desk",
-    "Go straight to the door",
-    "Study the map on the wall",
-  ];
-  const revealSignatures = playerStatesAfterReveal.map((state) => JSON.stringify(
-    state.revealed_decisions.map((decision) => decision.choice_label).sort(),
-  ));
-  assert(revealSignatures.every((signature) => signature === JSON.stringify(expectedScene1Labels)), "A player did not receive all canonical Scene 1 labels.");
-  pass("C5c all three canonical Scene 1 labels are present for every player");
-  assert(new Set(revealSignatures).size === 1, "Players received different reveal states.");
-  pass("C5d all players receive the same reveal state");
+  assert(playerStatesAfterReveal.every((state) => state.revealed_decisions.length === 0), "Private decisions leaked to players after reveal phase.");
+  assert(playerStatesAfterReveal.every((state) => state.my_decision?.choice_id), "Own private choice was lost after reveal phase.");
+  pass("C5b private decisions remain player specific; Teacher retains canonical record");
 
   const reconnectState = await rpc("s1_get_player_state", {
     p_room_code: roomCode,

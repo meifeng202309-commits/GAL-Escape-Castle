@@ -153,9 +153,9 @@ async function testChatPrivacyAndThreeZero() {
   const opened = await openDiscussion(f);
   const states = await Promise.all([playerState(f, 0), playerState(f, 1), playerState(f, 2)]);
   assert(states.every((state) => state.discussion.discussion_session_id === opened.discussion_session_id), "Players did not share one discussion session.");
-  assert(states.every((state) => state.initial_choices.length === 3), "Configured initial choices were not revealed.");
+  assert(states.every((state) => state.initial_choices.length === 0), "Private initial choices leaked to Players.");
   assert(states.every((state) => state.run.silent_texting_mode === true), "silent_texting_mode was not persisted.");
-  pass("A3 shared session, initial reveal, and silent mode restore", opened.discussion_session_id);
+  pass("A3 shared session, private choices hidden, and silent mode restore", opened.discussion_session_id);
 
   for (let index = 0; index < 3; index += 1) {
     await sendMessage(f, index, `message-${index + 1}`);

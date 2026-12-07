@@ -119,12 +119,10 @@ async function act4ThroughAct6(browser) {
   invariant(await pages[0].locator(".act4-reveal").count() === 0, "ACT4 reveal appeared before the final private choice.");
   await shot(pages[0], "act4-missing-player-wait");
   await rpc("s3b_submit_act4_choice", { ...auth(f, 2), p_choice_id: "ask" });
-  await Promise.all(pages.map(page => page.locator(".act4-reveal li").nth(2).waitFor({ state: "visible", timeout: 12000 })));
-  const reveals = await Promise.all(pages.map(page => text(page, ".act4-reveal")));
-  invariant(reveals.every(value => /GAL-A/.test(value) && /GAL-B/.test(value) && /GAL-C/.test(value)), "ACT4 reveal omitted a canonical position.");
   await pages[0].locator("#discussionPanel:not(.hidden)").waitFor({ state: "visible", timeout: 12000 });
-  report.checks.act4Reveal = { simultaneous: true, discussionVisible: true, reveals };
-  await shot(pages[0], "act4-reveal-discussion");
+  invariant((await Promise.all(pages.map(page => page.locator(".act4-reveal").count()))).every(count => count === 0), "ACT4 private choices leaked after final lock.");
+  report.checks.act4Privacy = { privateChoiceListAbsent: true, discussionVisible: true };
+  await shot(pages[0], "act4-private-discussion");
 
   await oldVote(f, ["known", "known", "unknown"]);
   let s3 = await rpc("s3b_get_player_state", auth(f, 0));
@@ -191,8 +189,7 @@ async function act9ThroughAct12(f, page) {
   s = await s6state(f);
   await rpc("s6_submit_allocation_v2", { ...auth(f, 0), ...s6id(s), p_client_request_id: crypto.randomUUID(), p_role_key: "A" });
   await page.locator(".accepted-waiting").waitFor({ state: "visible", timeout: 12000 });
-  await page.locator(".s6-station-legend").waitFor({ state: "visible", timeout: 12000 });
-  invariant(await page.locator(".s6-station-legend").isVisible(), "Main Gate station legend is not readable in placeholder mode.");
+  invariant(await page.locator(".s6-station-legend,.s6-station-label").count() === 0, "Main Gate Scene retained added station overlays.");
   await page.locator("#s6SceneImage.trial-asset-placeholder").waitFor({ state: "visible", timeout: 12000 });
   const mainGatePlaceholder = await page.locator("#s6SceneImage.trial-asset-placeholder").count();
   await shot(page, "act11-allocation-waiting-main-gate");
@@ -204,7 +201,7 @@ async function act9ThroughAct12(f, page) {
   await page.locator(".accepted-waiting").waitFor({ state: "visible", timeout: 12000 });
   await page.evaluate(() => { document.querySelector("#sprint3bStatus").textContent = "STALE_STATUS_SENTINEL"; });
   await page.waitForFunction(() => document.querySelector("#sprint3bStatus")?.textContent === "", null, { timeout: 5000 });
-  report.checks.act9To12 = { act9LockedWaiting: true, act10LockedWaiting: true, act11AllocationWaiting: true, act12EngageWaiting: true, staleSprint6StatusCleared: true, mainGatePlaceholder: Boolean(mainGatePlaceholder), stationLegendVisible: true };
+  report.checks.act9To12 = { act9LockedWaiting: true, act10LockedWaiting: true, act11AllocationWaiting: true, act12EngageWaiting: true, staleSprint6StatusCleared: true, mainGatePlaceholder: Boolean(mainGatePlaceholder), stationOverlayAbsent: true };
   await shot(page, "act12-engage-waiting-status-recovered");
 }
 

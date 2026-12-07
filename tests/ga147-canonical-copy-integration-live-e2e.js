@@ -38,6 +38,7 @@ async function fixture(){
   await Promise.all([0,1,2].map(i=>rpc("s3b_submit_act4_choice",{...auth(f,i),p_choice_id:"known"})));
   const completed=await Promise.all([0,1,2].map(i=>rpc("s3b_get_player_state",auth(f,i))));
   assert(completed.every(state=>state.flow.terminal_state==="SPRINT3B_COMPLETE"),"ACT5 did not reach its authoritative terminal state.");
+  assert(completed.every(state=>state.act4_revealed.length===0),"ACT4 private choices leaked into Player projections.");
   await expectReject(()=>rpc("s10_ack_castle_voice_intro",{...auth(f,0),p_expected_run_id:started.run_id}),/unavailable/);
   for(let i=0;i<3;i++){
     await rpc("s9_observe_act5_handoff",{...auth(f,i),p_expected_run_id:started.run_id});
@@ -79,6 +80,10 @@ async function main(){
   assert(continued.state.phase_key==="act7_solved","ACT7 supported solve did not complete.");
   await rpc("s5_advance",auth(f,0));
   for(const [i,p_choice_id]of [[0,"main_gate"],[1,"west_tower"],[2,"compare"]])await rpc("s5_submit_private_choice",{...auth(f,i),p_client_request_id:crypto.randomUUID(),p_choice_id});
+  const privateStates=await Promise.all([0,1,2].map(i=>rpc("s5_get_player_state",auth(f,i))));
+  assert(privateStates.every(state=>state.private_choices_revealed.length===0&&state.state.phase_key==="act8_final_vote"),"ACT8 private choices leaked or formal vote was skipped.");
+  const privateDiscussion=await rpc("s5_get_discussion_state",auth(f,1));
+  assert(privateDiscussion.initial_choices.length===0,"ACT8 Discussion exposed other players' private choices.");
   await s5Vote(f,["west_tower","west_tower","main_gate"]);
   await rpc("s5_advance",auth(f,0));
   continued=await rpc("s5_get_player_state",auth(f,0));

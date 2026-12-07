@@ -100,13 +100,14 @@ for (const fragment of ["s2_get_player_state", "s2_send_message", "s2_submit_vot
 }
 
 for (const textKey of [
-  "discussion.initial_choices", "discussion.no_messages", "discussion.voting_after_discussion",
+  "discussion.no_messages", "discussion.voting_after_discussion",
   "discussion.waiting_missing_player", "discussion.vote_locked", "discussion.final_vote",
   "discussion.previous_vote_rounds", "discussion.vote_round", "discussion.submitted_progress",
   "discussion.votes_received_progress",
 ]) {
   if (!student.includes(textKey)) throw new Error(`Student DiscussionRoom localization binding missing: ${textKey}`);
 }
+if (student.includes("state.initial_choices.map")) throw new Error("Player DiscussionRoom must not list named private choices.");
 
 for (const removedLabel of ["Vote resolved", "Discussion complete.", "silent texting", "No vote has been synthesized."]) {
   if (student.includes(removedLabel)) throw new Error(`Removed DiscussionRoom developer label is still student-visible: ${removedLabel}`);

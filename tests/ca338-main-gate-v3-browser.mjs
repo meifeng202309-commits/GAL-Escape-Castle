@@ -21,15 +21,11 @@ try{
   await page.route("**/rest/v1/rpc/**",route=>{const name=new URL(route.request().url()).pathname.split("/").pop(),body=route.request().postDataJSON?.()||{},value=rpcValue(name,body);return route.fulfill({status:value===null?400:200,contentType:"application/json",body:JSON.stringify(value===null?{message:`Unexpected RPC ${name}`}:value)})});
   await page.route("**/storage/v1/object/public/**",async route=>route.fulfill({status:200,contentType:"image/webp",body:await readFile(imagePath)}));
   await page.goto(local.url,{waitUntil:"networkidle"});await page.waitForFunction(()=>{const image=document.querySelector("#s6SceneImage");return image?.dataset.assetState==="decoded"&&image.naturalWidth>0});
-  const embedded=page.locator('.s6-station-label[data-station-role="A"],.s6-station-label[data-station-role="B"],.s6-station-label[data-station-role="C"]');
-  assert(await embedded.count()===3,"Main Gate did not retain all three station anchors");
-  for(const node of await embedded.all()){assert((await node.getAttribute("class")).includes("artwork-state"),"Baked station was not marked as artwork");assert(!await node.locator(".localized").isVisible(),"Runtime duplicated a baked station letter")}
-  assert(await page.locator('.s6-station-legend [data-station-role="A"] .localized').isHidden(),"Legend duplicated baked station A");
+  assert(await page.locator('.s6-station-label,.s6-station-legend').count()===0,"Scene contains added station overlays");
   const controls=page.locator('#sprint3bActions button[data-s6-rpc="s6_submit_allocation_v2"]');assert(await controls.count()===3,"A/B/C playable controls were lost");for(const control of await controls.all())assert(await control.isEnabled(),"Main Gate allocation control is disabled");
 
-  state.goldKey=true;await page.evaluate(()=>globalThis.__GAL_A1_TEST_HOOKS__.refreshState());await page.waitForFunction(()=>{const node=document.querySelector('.s6-station-label[data-station-role="WATCHER"]');return node&&!node.hidden&&!node.classList.contains("artwork-state")});
-  const watcher=await page.locator('.s6-station-label[data-station-role="WATCHER"]').evaluate(node=>{const text=node.querySelector(".localized"),box=node.getBoundingClientRect();return{hidden:node.hidden,className:node.className,text:node.textContent.trim(),nodeVisibility:getComputedStyle(node).visibility,textVisibility:text?getComputedStyle(text).visibility:null,width:box.width,height:box.height}});
-  assert(!watcher.hidden&&!watcher.className.includes("artwork-state")&&watcher.text.includes("HOUD DE GANG")&&watcher.nodeVisibility!=="hidden"&&watcher.textVisibility!=="hidden"&&watcher.width>0&&watcher.height>0,`Watcher label was hidden even though it is not baked into the image: ${JSON.stringify(watcher)}`);
+  state.goldKey=true;await page.evaluate(()=>globalThis.__GAL_A1_TEST_HOOKS__.refreshState());
+  assert(await page.locator('.s6-station-label,.s6-station-legend').count()===0,"Watcher overlay reappeared after refresh");
   assert(await page.locator('#sprint3bActions button[data-s6-choice="WATCHER"]').isEnabled(),"Watcher playable control was lost");
-  console.log("CA338 Main Gate v003 decoded image, anchors, baked-label suppression and controls passed.");
+  console.log("CA376 Main Gate image, absent Scene overlays, and playable controls passed.");
 }finally{await context.close();await browser.close();await new Promise(resolve=>local.instance.close(resolve))}
