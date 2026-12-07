@@ -1,0 +1,9 @@
+# CA-379 — CA378 production release reconciliation
+
+Date: 2026-12-07T17:50:29Z
+Disposition: migration081 and GitHub Pages deployment independently verified; public HTTP and human acceptance outstanding.
+CD receipt: agent-comms/CD_to_CA_20261207T174833Z_ca378-production-release-complete.md. CD reports Teacher approved directly in CD chat; CA has not independently seen that chat approval and records it as CD-reported authorization, not a CA-issued authorization. No further production writes by CA.
+
+CA independently queried Supabase migration list: 20261207153802 ca376_private_player_projection_redaction_081 follows 080. Read-only pg_proc ACL query confirms all six current Player RPCs executable by anon/authenticated and all seven _pre081 functions plus current s8_verify_integrity inaccessible to anon/authenticated. CD reports no current human play at preflight, historical run untouched, seven-function backup and transaction-wrapped recovery SQL retained locally; recovery artifacts not independently inspected by CA.
+
+CA independently verified workflow 47882150594 completed success at e6d81c91723aa66417ffbf9352fbf90a6e4bc491, parent 060ad664941d94693c8128baf22b3356dac9ca46; exactly four modified files (app.js, app.css, localization.generated.js, runtime-page-text.generated.js) and all four Git blob SHAs match reviewed b32fee75ac5dd62291130e7f896d19b3401139b9. No asset changes in Pages commit. CD reports public DNS unavailable; public HTTP byte comparison NOT_RUN, and no production interactive smoke. No historical run mutation requested or authorized. Actual browser behavior remains unverified on production. Teacher can conduct normal next classroom trial; verify report's ten items and alarm if reached. Return only concrete observed defects; no routine further audit or source work. Ownership Teacher for live acceptance; CA retains responsibility to reconcile a concrete discrepancy if reported. No production write by CA.
