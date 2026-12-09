@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-09T13:30:06Z
+> Last refreshed: 2026-12-09T13:40:14Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-384 — Teacher approves Dec08 six-slide Pages release
-CURRENT_GATE          = CA384_TEACHER_PAGES_GO / CD_EXECUTION
-CURRENT_OWNER         = CD — bounded production Pages release
-NEXT_REQUIRED_ACTION  = CD verify no active game, production baseline and recovery; deploy exact reviewed 72d5ec0a three frontend files, verify release and return one receipt to CA. Waiting-notice acceptance deferred to Teacher trial; no further verification gate, no DB/assets changes.
+CURRENT_SPRINT        = CA-385 — Dec08 Pages release verified
+CURRENT_GATE          = CA385_PAGES_RELEASE_VERIFIED / WAIT_TEACHER_LIVE_ACCEPTANCE
+CURRENT_OWNER         = Teacher — next human trial
+NEXT_REQUIRED_ACTION  = Teacher may start next normal human trial; check Dec08 six-slide package and deferred discovery waiting. Production 6b514c74 verified exact three reviewed blobs and Pages workflow; CD public HTTP/mock checks PASS, actual interactive game/Teacher console/audio NOT_RUN. No further CD or GA task.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
