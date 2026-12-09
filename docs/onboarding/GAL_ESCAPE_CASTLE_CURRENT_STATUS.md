@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-09T13:26:47Z
+> Last refreshed: 2026-12-09T13:30:06Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-383 — Dec08 package ready for release decision; discovery check deferred to human trial
-CURRENT_GATE          = CA383_SOURCE_ACCEPTED_WITH_DEFERRED_LIVE_CHECK / WAIT_TEACHER_PAGES_GO
-CURRENT_OWNER         = Teacher — bounded Pages release decision
-NEXT_REQUIRED_ACTION  = Teacher decide Pages-only release of reviewed 72d5ec0a three frontend files. No additional discovery verification before trial; CA382 pre-ack item deferred, not proven fixed. CD verify baseline/no active game and recovery if authorized. No DB/assets. Production still e6d81c91 per last verified record.
+CURRENT_SPRINT        = CA-384 — Teacher approves Dec08 six-slide Pages release
+CURRENT_GATE          = CA384_TEACHER_PAGES_GO / CD_EXECUTION
+CURRENT_OWNER         = CD — bounded production Pages release
+NEXT_REQUIRED_ACTION  = CD verify no active game, production baseline and recovery; deploy exact reviewed 72d5ec0a three frontend files, verify release and return one receipt to CA. Waiting-notice acceptance deferred to Teacher trial; no further verification gate, no DB/assets changes.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
