@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-09T12:34:23Z
+> Last refreshed: 2026-12-09T12:53:23Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-380 — Dec08 six-slide Teacher trial debug, CD only
+CURRENT_SPRINT        = CA-381 — Dec08 six-slide CD-only debug, slide 2 clarified
 CURRENT_GATE          = CA380_CD_SINGLE_PACKAGE_SOURCE_WORK / NO_PRODUCTION_GO
-CURRENT_OWNER         = CD — all six slides, including two bounded canonical copy edits
-NEXT_REQUIRED_ACTION  = CD diagnose delay and screenshot-only missing visual, restore Runtime format, implement two Teacher-directed CN/NL private messages and image zoom; one integrated six-slide source/test handoff to CA. No GA assignment or production writes. Original PPTX binary not archived; evidence mirror committed.
+CURRENT_OWNER         = CD — all six slides, including three bounded canonical copy edits
+NEXT_REQUIRED_ACTION  = CD diagnose delay, implement slide2 generic non-Library Runtime fallback only when no specific message exists (blank Scene NOT a bug), restore Runtime format, edit Gitte/Linda advice and image zoom; one integrated six-slide source/test handoff to CA. No GA or production writes. Original PPTX binary not archived; amended evidence mirror committed.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
