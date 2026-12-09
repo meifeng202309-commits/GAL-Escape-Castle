@@ -1712,9 +1712,9 @@ export const LOCALIZATION_CATALOG = {
   "act10.001": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "Take it. Without it, you'll need more time to open the Main Gate.",
-    "nl": "Je krijgt een advies dat alleen jij kunt zien:\n‘Neem de gouden sleutel mee. Zonder die sleutel kan het langer duren om de hoofdpoort te openen.’",
-    "zh": "你得到一条只有自己能看到的建议：\n“带走金钥匙。没有它，打开主门可能需要更多时间。”"
+    "englishMaster": "Take the golden key. Otherwise you will be short-handed when you open the Main Gate.",
+    "nl": "Je krijgt een advies dat alleen jij kunt zien:\n‘Neem de gouden sleutel mee. Anders hebben jullie niet genoeg mensen om de hoofdpoort te openen.’",
+    "zh": "你得到一条只有自己能看到的建议：\n“带走金钥匙。否则你们打开主门时会人手不够。”"
   },
   "act10.002": {
     "textType": "static",
@@ -1726,9 +1726,9 @@ export const LOCALIZATION_CATALOG = {
   "act10.003": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "The gate can be opened without it. Why bother?",
-    "nl": "Je krijgt een advies dat alleen jij kunt zien:\n‘Ook zonder deze gouden sleutel kun je de hoofdpoort openen. Waarom zou je hem dan toch meenemen?’",
-    "zh": "你得到一条只有自己能看到的建议：\n“不带走这把金钥匙，也能打开主门。那么，为什么一定要带走它？”"
+    "englishMaster": "Make your own decision and bear the consequences yourself.",
+    "nl": "Je krijgt een advies dat alleen jij kunt zien:\n‘Neem zelf je beslissing en draag zelf de gevolgen.’",
+    "zh": "你得到一条只有自己能看到的建议：\n“自己做决定，自己承担后果”。"
   },
   "act10.004": {
     "textType": "static",
@@ -2513,6 +2513,13 @@ export const LOCALIZATION_CATALOG = {
     "englishMaster": "Vote now on whether your group should take the golden key.",
     "nl": "Stem nu over de vraag of jullie de gouden sleutel zullen meenemen.",
     "zh": "现在请投票决定你们是否拿走金钥匙。"
+  },
+  "runtime.act3.wayfinding_blocked_route": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "While following the chosen route, you find that the road is blocked. An old brass signpost stands beside the road. Continue in the direction the signpost indicates.",
+    "nl": "Terwijl je de gekozen route volgt, merk je dat de weg geblokkeerd is. Langs de weg staat een oude messing wegwijzer. Volg de richting die de wegwijzer aangeeft.",
+    "zh": "沿着选定路线前进时，你发现道路被堵死了。道路旁边立着一块旧黄铜路牌。请按路牌指示的方向继续前进。"
   }
 };
 
