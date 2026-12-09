@@ -90,6 +90,35 @@ function interactionStatusActive(element){return pendingInteraction?.element===e
 const stableHtmlByNode=new WeakMap(),assetUrlCache=new Map();
 let selectedPocketItem="";
 let playerCompositionActive=false,deferredCompositionFrame=null,playerCompositionTarget=null;
+// CA380 slide 6: click a meaningful Scene/Pocket image to enlarge it; click again to return.
+// The enlarged copy lives outside the re-rendered regions, so polling does not close or duplicate it.
+const ZOOMABLE_IMAGE_SELECTOR="#formalSceneMount img,#pocketMount img.v4-pocket-media,#sprint3bText img.v4-pocket-media,#sprint3bText img.s5-scene";
+let imageZoom=null;
+function framePhaseIdentity(frame){return `${frame?.kind||""}|${frameRunId(frame)}|${frame?.sprint6State?.active?frame.sprint6State.state.phase_key:frame?.sprint5State?.active?frame.sprint5State.state.phase_key:`${frame?.sprint3bState?.scene?.scene_id||""}.${frame?.sprint3bState?.scene?.phase_key||""}`}`}
+function zoomSourceImage(target){
+  if(!(target instanceof Element)||target.closest("button,a,input,textarea,select,summary,label,form"))return null;
+  const stage=target.closest(".s6-scene-wrap,.portrait-stage,.act4-media");
+  const image=target.matches("img")&&!target.classList.contains("portrait-overlay")?target:stage?.querySelector("img:not(.portrait-overlay)");
+  if(!image||!image.matches(ZOOMABLE_IMAGE_SELECTOR)||image.classList.contains("trial-asset-placeholder")||!image.currentSrc||!image.naturalWidth)return null;
+  return image;
+}
+function closeImageZoom(){if(!imageZoom)return;imageZoom.node.remove();imageZoom=null}
+function openImageZoom(image){
+  closeImageZoom();
+  const node=document.createElement("div"),copy=document.createElement("img");
+  node.className="image-zoom";node.setAttribute("role","dialog");node.setAttribute("aria-modal","true");node.setAttribute("aria-label","Enlarged image · 放大的图片");
+  copy.src=image.currentSrc;copy.alt=image.alt||"";node.append(copy);
+  node.addEventListener("click",closeImageZoom);
+  document.body.append(node);
+  imageZoom={node,src:image.currentSrc,id:image.id||"",key:image.dataset.pocketAsset||image.dataset.assetKey||"",phase:framePhaseIdentity(lastConfirmedFrame)};
+}
+function syncImageZoomSource(){
+  if(!imageZoom)return;
+  const live=[...document.querySelectorAll(ZOOMABLE_IMAGE_SELECTOR)].find(image=>imageZoom.id?image.id===imageZoom.id:(image.dataset.pocketAsset||image.dataset.assetKey||"")===imageZoom.key);
+  if(!live||(live.currentSrc&&live.currentSrc!==imageZoom.src))closeImageZoom();
+}
+document.addEventListener("click",event=>{if(imageZoom)return;const image=zoomSourceImage(event.target);if(image)openImageZoom(image)});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeImageZoom()});
 
 function finishPlayerComposition(target=playerCompositionTarget,commitDeferred=true){
   if(!playerCompositionActive&&!playerCompositionTarget&&!deferredCompositionFrame)return;
@@ -301,6 +330,7 @@ async function loadPlayerFrame(activeSession) {
 
 function commitPlayerFrame(frame) {
   if(playerCompositionActive&&playerCompositionTarget?.id!=="messageText"){deferredCompositionFrame=frame;return}
+  if(imageZoom&&imageZoom.phase!==framePhaseIdentity(frame))closeImageZoom();
   sprint6AudioWarning.hidden=true;
   if(frame.kind==="active"||frame.kind==="completed")sprint3bPanel.append(gameStatus);
   else sprint3bActions.before(gameStatus);
@@ -368,6 +398,7 @@ function commitPlayerFrame(frame) {
   }
   const nextRuntimeIdentity=sprint3bPanel.dataset.runtimeIdentity||"";
   if(runtimeViewport.identity&&runtimeViewport.identity===nextRuntimeIdentity)sprint3bPanel.scrollTop=runtimeViewport.top;
+  syncImageZoomSource();
 }
 
 function disableUnverifiedPlayerMutations() {
@@ -587,6 +618,7 @@ function actionButtons(items, rpcName) {
 }
 
 function localizedKeys(keys=[]) { return keys.map(key=>localizedHtml(key==="act11.010"?"runtime.act11.wrong_key_voice":key)).join(""); }
+function localizedKeysBlock(keys=[]){try{const values=keys.map(key=>resolveLocalizedText(key));return `<span class="localized-line" lang="nl">${escapeHtml(values.map(value=>value.nl).join("\n"))}</span><span class="localized-line" lang="zh">${escapeHtml(values.map(value=>value.zh||"").join("\n"))}</span>`}catch{return localizedKeys(keys)}}
 function acceptedWaiting(progress=""){return `<div class="notice accepted-waiting"><p class="good">${localizedHtml("runtime.action.accepted_waiting")}</p>${progress?`<p class="muted">${escapeHtml(progress)}</p>`:""}</div>`}
 
 function setStableHtml(node,html){if(stableHtmlByNode.get(node)===html&&node.childNodes.length)return false;node.innerHTML=html;stableHtmlByNode.set(node,html);return true}
@@ -599,7 +631,11 @@ function routeFormalPresentation(){
   }
   if(desired.length)for(const node of[...formalSceneMount.children])if(!desired.includes(node))node.remove();
   for(const node of sprint3bText.querySelectorAll(":scope > [data-formal-routed-action]"))node.remove();
-  for(const node of sprint3bActions.querySelectorAll(":scope > .notice, :scope > .bilingual, :scope > .warn, :scope > span[lang]")){node.dataset.formalRoutedAction="true";sprint3bText.append(node)}
+  let routedCopy=null;
+  for(const node of sprint3bActions.querySelectorAll(":scope > .notice, :scope > .bilingual, :scope > .warn, :scope > span[lang]")){
+    if(node.matches("span[lang]")){if(!routedCopy){routedCopy=document.createElement("div");routedCopy.className="bilingual";routedCopy.dataset.formalRoutedAction="true";sprint3bText.append(routedCopy)}routedCopy.append(node);continue}
+    node.dataset.formalRoutedAction="true";sprint3bText.append(node);
+  }
   const audioControls=sprint3bText.querySelector(":scope > .s6-audio-controls");
   if(audioControls)sprint3bActions.prepend(audioControls);
 }
@@ -642,13 +678,15 @@ function renderSprint3b(state,pocket) {
   if(!showAct4Comparison&&!sceneAsset)formalSceneMount.replaceChildren();
   const libraryDiscovery=scene.phase_key==="library_discovery";
   const libraryDiscoveryHtml=libraryDiscovery?`<section class="notice library-discovery" data-library-discovery="${escapeHtml(state.run_id)}"><p>${localizedHtml("act03.015")}</p><article><h3>${localizedHtml("item.photo_1897")}</h3><img id="libraryDiscoveryPhoto" class="v4-pocket-media" alt=""></article><article><h3>${localizedHtml("item.torn_note")}</h3><img id="libraryDiscoveryNote" class="v4-pocket-media" alt="">${localizedHtml("act03.016")}</article></section>`:"";
+  const libraryDiscoveryWaitingHtml=libraryDiscovery&&me.library_discovery_ack_at?`<div class="notice accepted-waiting bilingual" data-library-discovery-waiting="true">${localizedHtml("act01-g.031")}</div>`:"";
   const act1Page=act1RuntimePage(me);
   const routePage=({library:7,great_hall:8,main_gate:9,west_tower:10,chapel:11})[scene.current_route_target];
   const runtimePage=scene.phase_key==="route_update"?routePage:scene.scene_id==="act4_known_unknown"&&!me.act4_locked_at?26:scene.scene_id==="act5_route_discussion"?27:scene.phase_key==="post_inspection_route"?28:scene.scene_id==="act1_wake_up"?act1Page:null;
-  const routeConsequenceHtml=scene.phase_key==="route_consequence"&&scene.current_route_target==="main_gate"?localizedKeys(["act02.043","act02.044","act02.045"]):localizedHtml(state.scene.text_key);
+  const blockedRouteWayfinding=scene.phase_key==="wayfinding"&&Boolean(state.flow.final_meeting_result)&&state.flow.final_meeting_result!=="library";
+  const routeConsequenceHtml=scene.phase_key==="route_consequence"&&scene.current_route_target==="main_gate"?localizedKeys(["act02.043","act02.044","act02.045"]):localizedHtml(blockedRouteWayfinding?"runtime.act3.wayfinding_blocked_route":state.scene.text_key);
   setStableHtml(sprint3bText,(showAct4Comparison?act4ComparisonHtml():sceneAsset?`<img id="s3bSceneImage" class="s5-scene" data-asset-key="${escapeHtml(sceneAsset)}" alt="">`:"")+(scene.phase_key==="route_update"
     ? `<div class="bilingual">${approvedRuntimePageHtml(runtimePage)||`${localizedTemplateHtml("act02.032",{location:routeLocationKey ? resolveLocalizedText(routeLocationKey) : ""})}${localizedHtml("act02.033")}`}</div>`
-    : `<div class="bilingual">${runtimePage===28&&state.my_post_inspection_vote?approvedRuntimePageAfterChoiceLocked(28):approvedRuntimePageHtml(runtimePage)||routeConsequenceHtml}</div>${libraryDiscoveryHtml}${state.scene.phase_key==="post_inspection_route"&&!runtimePage ? `<div class="bilingual">${localizedHtml("act04-05.016")}${localizedHtml("act04-05.017")}</div>` : ""}`)+act4RevealHtml(state.act4_revealed));
+    : `<div class="bilingual">${runtimePage===28&&state.my_post_inspection_vote?approvedRuntimePageAfterChoiceLocked(28):approvedRuntimePageHtml(runtimePage)||routeConsequenceHtml}</div>${libraryDiscoveryWaitingHtml}${libraryDiscoveryHtml}${state.scene.phase_key==="post_inspection_route"&&!runtimePage ? `<div class="bilingual">${localizedHtml("act04-05.016")}${localizedHtml("act04-05.017")}</div>` : ""}`)+act4RevealHtml(state.act4_revealed));
   if(sceneAsset)void setS5Asset("s3bSceneImage",sceneAsset,sceneAsset===LIBRARY_AJAR_ASSET_KEY?{fallbackKey:"shared.library"}:{});
   if(libraryDiscovery)void hydrateLibraryDiscovery();
   if(showAct4Comparison)hydrateAct4Comparison();
@@ -666,7 +704,7 @@ function renderSprint3b(state,pocket) {
   else if (scene.phase_key==="wayfinding" && me.player_location==="library") html=acceptedWaiting();
   else if (scene.phase_key==="library_box" && !state.flow.puzzle_resolved_at) { const locked=state.flow.puzzle_locked_prefix||""; const remaining=5-locked.length; html=`<form id="libraryCodeForm" class="composer"><div class="locked-wheels"><b>${escapeHtml(locked)}</b><input id="libraryCode" inputmode="numeric" maxlength="${remaining}" pattern="[0-9]{${remaining}}" data-locked-prefix="${escapeHtml(locked)}"></div><button>${localizedHtml("act03.009")}</button></form>${state.flow.puzzle_hint_stage ? `<div class="notice">${localizedHtml([null,"act03.011","act03.012","act03.013","act03.014","act03.017","act03.018","act03.019","act03.020"][state.flow.puzzle_hint_stage])}</div>` : ""}`; }
   else if (scene.phase_key==="library_discovery" && !me.library_discovery_ack_at) html=`<button type="button" data-s3b-rpc="s3b_ack_library_discovery" data-s3b-run="${escapeHtml(state.run_id)}">${localizedHtml("common.004")}</button>`;
-  else if (scene.phase_key==="library_discovery") html=acceptedWaiting();
+  else if (scene.phase_key==="library_discovery") html="";
   else if (scene.scene_id==="act4_known_unknown" && !me.act4_locked_at) html=actionButtons(ROUTE_CHOICES,"s3b_submit_act4_choice");
   else if (scene.scene_id==="act4_known_unknown" && me.act4_locked_at) html=acceptedWaiting();
   else if (scene.phase_key==="post_inspection_route") {
@@ -744,14 +782,14 @@ function renderSprint5(payload,pocket,discussionView){
   choiceArea.classList.add("hidden");revealArea.classList.add("hidden");sprint3bPanel.classList.remove("hidden");sprint3bStatus.textContent="";
   const s=payload.state;let visual="",actions="";
   if(s.phase_key.startsWith("act6")){const intro=s.phase_key!=="act6_answer"?`<div class="notice">${localizedHtml("runtime.portrait.shared_intro")}</div>`:"",guidance=payload.castle_voice_intro_acknowledged&&s.phase_key==="act6_discussion"?localizedHtml("runtime.portrait.discussion_guidance"):s.phase_key==="act6_vote"&&!discussionView?.my_vote&&discussionView?.discussion?.status==="voting"?localizedHtml("runtime.portrait.vote_open"):"",answerPage=s.phase_key==="act6_answer"?({"act06.008":31,"act06.006":32,"act06.007":33,"act06.009":34,"act06.010":35})[payload.presentation_text_key]:null,narrative=answerPage?approvedRuntimePageHtml(answerPage):"";visual=`<div class="portrait-stage"><img id="s5SceneImage" alt=""><img id="s5OverlayImage" class="portrait-overlay" alt=""></div>${intro}${narrative}${guidance}${s.phase_key==="act6_answer"?`<div class="route-evidence"><img id="s5MapImage" class="s5-scene" alt=""><div class="route-board"><b>${localizedHtml("act01-g.014")}</b><span aria-hidden="true">→</span><b>${localizedHtml("act01-g.015")}</b></div></div>`:""}`;}
-  if(s.phase_key.startsWith("act7")){const page=s.act7_wrong_attempts?Math.min(39,36+s.act7_wrong_attempts):36,narrative=s.phase_key==="act7_vote"?approvedRuntimePageHtml(page):localizedKeys(["act07.001","act07.002","act07.003","act07.004","act07.005","act07.006","act07.007"]);visual=`<div class="clock-stage"><img id="s5SceneImage" class="s5-scene" alt=""><div class="clock-dials"><div class="clock-unit"><div class="clock"><b>A</b><i class="hand clockwise"></i></div><span>23:54</span></div><div class="clock-unit"><div class="clock"><b>B</b><i class="hand counterclockwise"></i></div><span>11:54</span></div><div class="clock-unit"><div class="clock"><b>C</b><i class="hand stopped"></i></div><span>23:49</span></div></div></div><div class="bilingual">${narrative}</div>`;}
+  if(s.phase_key.startsWith("act7")){const page=s.act7_wrong_attempts?Math.min(39,36+s.act7_wrong_attempts):36,narrative=s.phase_key==="act7_vote"?approvedRuntimePageHtml(page):s.phase_key==="act7_solved"?localizedKeysBlock(["act07.015","act07.016","act07.017"]):localizedKeys(["act07.001","act07.002","act07.003","act07.004","act07.005","act07.006","act07.007"]);visual=`<div class="clock-stage"><img id="s5SceneImage" class="s5-scene" alt=""><div class="clock-dials"><div class="clock-unit"><div class="clock"><b>A</b><i class="hand clockwise"></i></div><span>23:54</span></div><div class="clock-unit"><div class="clock"><b>B</b><i class="hand counterclockwise"></i></div><span>11:54</span></div><div class="clock-unit"><div class="clock"><b>C</b><i class="hand stopped"></i></div><span>23:49</span></div></div></div><div class="bilingual">${narrative}</div>`;}
   const pocketHtml="";
   if(s.phase_key.startsWith("act6")||s.phase_key.startsWith("act7"))visual+=pocketHtml;
   if(s.phase_key.startsWith("act8"))visual=`${["act8_private","act8_final_vote"].includes(s.phase_key)?`<div class="act8-evidence"><img id="s5MapImage" class="s5-scene" alt=""><img id="s5PhotoImage" class="s5-scene" alt="">${localizedHtml("item.photo_1897")}</div>`:`<img id="s5SceneImage" class="s5-scene" alt="">`}<div class="bilingual">${s.phase_key==="act8_route"?approvedRuntimePageHtml(s.route_taken_act8==="main_gate"?40:41):""}</div>${pocketHtml}`;
   if(["act6_vote","act7_vote","act8_final_vote"].includes(s.phase_key))actions="";
   else if(s.phase_key==="act8_private")actions=payload.my_private_choice?acceptedWaiting(`${payload.private_choices_revealed?.length||1}/3`):s5Buttons(S5_PRIVATE,"s5_submit_private_choice");
   else if(s.phase_key==="act6_answer")actions=`${localizedHtml("act06.011")}<button type="button" data-s5-rpc="s5_advance">${localizedHtml("act06.012")}</button>`;
-  else if(s.phase_key==="act7_solved")actions=`${localizedKeys(["act07.015","act07.016","act07.017"])}<button type="button" data-s5-rpc="s5_advance">${localizedHtml("act07.018")}</button>`;
+  else if(s.phase_key==="act7_solved")actions=`<button type="button" data-s5-rpc="s5_advance">${localizedHtml("act07.018")}</button>`;
   else if(s.phase_key==="act8_route")actions=`<button type="button" data-s5-rpc="s5_advance">${localizedHtml(s.route_taken_act8==="main_gate"?"act08.008":"act08.012")}</button>`;
   else actions=localizedHtml(s.route_taken_act8==="main_gate"?"act08.009":"act08.013");
   if(s.phase_key.startsWith("act6")&&!payload.castle_voice_intro_acknowledged)actions=`<button type="button" data-s5-rpc="s10_ack_castle_voice_intro" data-s5-run="${escapeHtml(payload.run_id||s.run_id)}">${localizedHtml("common.004")}</button>`;
@@ -1094,6 +1132,7 @@ async function submitChoice(choiceId, choiceLabel) {
 }
 
 function showJoin() {
+  closeImageZoom();
   joinPanel.classList.remove("hidden");
   gamePanel.classList.add("hidden");
   discussionPanel.classList.add("hidden");
