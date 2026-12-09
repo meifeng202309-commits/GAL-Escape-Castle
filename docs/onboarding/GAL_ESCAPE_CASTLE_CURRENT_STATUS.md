@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-09T13:22:30Z
+> Last refreshed: 2026-12-09T13:26:47Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-382 — Dec08 concentrated review, actual Trial5 acknowledgement evidence
-CURRENT_GATE          = CA382_CD_FOCUSED_PRE_ACK_GUIDANCE / NO_PRODUCTION_GO
-CURRENT_OWNER         = CD — one bounded library discovery guidance correction
-NEXT_REQUIRED_ACTION  = CD retain post-ack notice and clarify required Continue before ack; actual Trial5 Anna last +195.722s, ACT4 same time. Other five slides source accepted. One focused exact-head handoff to CA; no GA or production writes.
+CURRENT_SPRINT        = CA-383 — Dec08 package ready for release decision; discovery check deferred to human trial
+CURRENT_GATE          = CA383_SOURCE_ACCEPTED_WITH_DEFERRED_LIVE_CHECK / WAIT_TEACHER_PAGES_GO
+CURRENT_OWNER         = Teacher — bounded Pages release decision
+NEXT_REQUIRED_ACTION  = Teacher decide Pages-only release of reviewed 72d5ec0a three frontend files. No additional discovery verification before trial; CA382 pre-ack item deferred, not proven fixed. CD verify baseline/no active game and recovery if authorized. No DB/assets. Production still e6d81c91 per last verified record.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
