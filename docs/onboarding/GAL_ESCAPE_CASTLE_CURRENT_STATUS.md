@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-10T16:42:46Z
+> Last refreshed: 2026-12-10T16:44:04Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-392 — CD288 strong keys and cache tag accepted
-CURRENT_GATE          = CA392_SOURCE_ACCEPTED / WAIT_TEACHER_PAGES_GO
-CURRENT_OWNER         = Teacher — five-file Pages release decision
-NEXT_REQUIRED_ACTION  = Teacher decide five-file Pages release from 9c4e7a64; CD preflight no live game/baseline/recovery then publish if authorized. No DB change or further source work. Production a38e8b71; actual visual/cache acceptance pending.
+CURRENT_SPRINT        = CA-393 — Teacher approves CD288 Pages release
+CURRENT_GATE          = CA393_TEACHER_PAGES_GO / CD_EXECUTION
+CURRENT_OWNER         = CD — five-file Pages release
+NEXT_REQUIRED_ACTION  = CD confirm no live human game, baseline/recovery, publish five exact 9c4e7a64 files together and return release receipt to CA. No DB or other changes.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
