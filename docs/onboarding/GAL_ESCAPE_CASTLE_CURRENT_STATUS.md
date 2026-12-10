@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-10T15:11:43Z
+> Last refreshed: 2026-12-10T15:18:44Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-389 — Teacher approved release; DB082 tool blocked
-CURRENT_GATE          = CA389_DB082_NOT_APPLIED / HOLD_PAGES / MANUAL_DB_OPERATION_REQUIRED
-CURRENT_OWNER         = Teacher — authorized database operation; then CA verification
-NEXT_REQUIRED_ACTION  = Authorized operator apply exact reviewed DB082 via normal administration interface; CA verify actual schema/history/ACL/data preservation then hand CD six-file Pages release. Teacher already approved, no new debug/approval; do not republish or rerun migration solely on history.
+CURRENT_SPRINT        = CA-390 — manual DB082 verified; CD Pages release authorized
+CURRENT_GATE          = CA390_DB082_VERIFIED / CD_PAGES_GO
+CURRENT_OWNER         = CD — approved six-file Pages release
+NEXT_REQUIRED_ACTION  = CD fresh no-live-play/baseline preflight then publish six exact d22d460f files; verify and hand back CA. DB082 actual schema verified, manual SQL Editor history still 081; never rerun migration.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
