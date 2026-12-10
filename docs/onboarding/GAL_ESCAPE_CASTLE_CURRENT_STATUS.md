@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-10T15:18:44Z
+> Last refreshed: 2026-12-10T15:35:59Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-390 — manual DB082 verified; CD Pages release authorized
-CURRENT_GATE          = CA390_DB082_VERIFIED / CD_PAGES_GO
-CURRENT_OWNER         = CD — approved six-file Pages release
-NEXT_REQUIRED_ACTION  = CD fresh no-live-play/baseline preflight then publish six exact d22d460f files; verify and hand back CA. DB082 actual schema verified, manual SQL Editor history still 081; never rerun migration.
+CURRENT_SPRINT        = CA-391 — Dec10 DB082 and Pages release verified
+CURRENT_GATE          = CA391_PRODUCTION_RELEASE_VERIFIED / WAIT_TEACHER_LIVE_ACCEPTANCE
+CURRENT_OWNER         = Teacher — next human trial
+NEXT_REQUIRED_ACTION  = Teacher may start normal human trial. Pages a38e8b71 six exact reviewed files and Actions verified; DB082 manually applied and structurally verified (history 081, never rerun). CD public HTTP/mock smoke PASS; real production game/RPC/export acceptance pending. No further CD or GA task.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
