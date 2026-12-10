@@ -43,7 +43,7 @@ const overrideActions = document.getElementById("overrideActions");
 const overrideStatus = document.getElementById("overrideStatus");
 const overrideHistory = document.getElementById("overrideHistory");
 const operationsBadge=document.getElementById("operationsBadge"),operationsStatus=document.getElementById("operationsStatus"),operationsState=document.getElementById("operationsState"),refreshOperationsButton=document.getElementById("refreshOperationsButton"),auditPrivateDebug=document.getElementById("auditPrivateDebug"),exportRunSelect=document.getElementById("exportRunSelect"),exportSessionButton=document.getElementById("exportSessionButton");
-const exportCurrentSnapshotButton=document.getElementById("exportCurrentSnapshotButton"),currentExportStatus=document.getElementById("currentExportStatus"),clearRoomButton=document.getElementById("clearRoomButton"),clearRoomStatus=document.getElementById("clearRoomStatus");
+const exportCurrentSnapshotButton=document.getElementById("exportCurrentSnapshotButton"),currentExportStatus=document.getElementById("currentExportStatus");
 const loadAssetsButton=document.getElementById("loadAssetsButton"),assetReadyBadge=document.getElementById("assetReadyBadge"),assetStatus=document.getElementById("assetStatus"),assetManagerState=document.getElementById("assetManagerState");
 const anchorDialog=document.getElementById('anchorDialog'),anchorStage=document.getElementById('anchorStage'),anchorImage=document.getElementById('anchorImage'),anchorBox=document.getElementById('anchorBox'),anchorPrompt=document.getElementById('anchorPrompt'),anchorStatus=document.getElementById('anchorStatus'),anchorNameSelect=document.getElementById('anchorNameSelect'),saveAnchorButton=document.getElementById('saveAnchorButton');let anchorDraft=null,anchorCandidate=null,anchorStart=null;
 
@@ -57,9 +57,12 @@ let operationsLoadGeneration = 0;
 let joinedPlayerCount = 0;
 let formalRunActive = false;
 let currentSessionRunId = "";
+let reuseNote = "";
+const LAST_ROOM_KEY="gal_teacher_last_room_v1";
 
 createRoomButton.addEventListener("click", createRoom);
 watchButton.addEventListener("click", watchRoom);
+restoreLastRoom();
 advanceButton.addEventListener("click", advanceScene);
 resetButton.addEventListener("click", resetRoom);
 toggleTeacherTokenButton.addEventListener("click", toggleTeacherToken);
@@ -79,8 +82,7 @@ auditPrivateDebug.addEventListener("change",setAuditPrivateDebug);
 exportSessionButton.addEventListener("click",exportSprint8Session);
 exportRunSelect.addEventListener("change",()=>{exportSessionButton.dataset.runId=exportRunSelect.value;exportSessionButton.disabled=!exportRunSelect.value;});
 exportCurrentSnapshotButton.addEventListener("click",exportCurrentSnapshot);
-clearRoomButton.addEventListener("click",clearRoomForNextSession);
-roomCodeInput.addEventListener("input",()=>{joinedPlayerCount=0;formalRunActive=false;currentSessionRunId="";syncStartAvailability();syncSessionActions()});
+roomCodeInput.addEventListener("input",()=>{reuseNote="";joinedPlayerCount=0;formalRunActive=false;currentSessionRunId="";syncStartAvailability();syncSessionActions()});
 teacherTokenInput.addEventListener("input",syncStartAvailability);
 
 function actionError(error){return `[${error?.code||"RPC_ERROR"}] ${error?.message||"Unknown error"}`}
@@ -103,8 +105,7 @@ function syncStartAvailability(){
   runModeInput.disabled=formalRunActive;
 }
 
-function syncClearRoomAvailability(){clearRoomButton.disabled=!currentSessionRunId}
-function syncSessionActions(){exportCurrentSnapshotButton.dataset.runId=currentSessionRunId;exportCurrentSnapshotButton.disabled=!currentSessionRunId;clearRoomButton.dataset.runId=currentSessionRunId;syncClearRoomAvailability()}
+function syncSessionActions(){exportCurrentSnapshotButton.dataset.runId=currentSessionRunId;exportCurrentSnapshotButton.disabled=!currentSessionRunId;}
 
 async function createRoom() {
   const payload = baseTeacherPayload();
@@ -117,15 +118,27 @@ async function createRoom() {
   try {
     await runButtonAction(createRoomButton,teacherStatus,async()=>{
       await rpc("s1_create_room", {...payload,p_gitte_join_code:codeGitteInput.value.trim(),p_anna_join_code:codeAnnaInput.value.trim(),p_linda_join_code:codeLindaInput.value.trim()});
-      teacherStatus.textContent="Room ready. Share the three join codes with assigned students.";await watchRoom(false);
+      teacherStatus.textContent="Room ready. Share the three join codes with assigned students.";rememberRoom(payload);await watchRoom(false);
     });
   } catch {}
 }
 
+function rememberRoom(payload){try{localStorage.setItem(LAST_ROOM_KEY,JSON.stringify({room_code:payload.p_room_code,teacher_token:payload.p_teacher_token}))}catch{}}
+function restoreLastRoom(){try{const last=JSON.parse(localStorage.getItem(LAST_ROOM_KEY)||"null");if(last?.room_code&&!roomCodeInput.value)roomCodeInput.value=last.room_code;if(last?.teacher_token&&!teacherTokenInput.value)teacherTokenInput.value=last.teacher_token}catch{}}
+// CA386: one "Reuse this room" action. It reconnects to the room and, when the latest game there has
+// finished, prepares the room for a new game (previous run preserved, Players rejoin). It never stops a
+// running game without an explicit confirmation, and pressing it again does not expel rejoined Players.
+async function reuseRoom(payload){
+  let result=await rpc("s11_reuse_room",{...payload,p_interrupt_active:false});
+  if(result?.action==="active_run"&&confirm(`A game is still running in room ${payload.p_room_code}.\n\nOK = stop it and prepare the room for a new game (the old run is preserved; all three Players must join again).\nCancel = keep the running game and just reconnect.`))result=await rpc("s11_reuse_room",{...payload,p_interrupt_active:true});
+  if(result?.action==="prepared"){formalRunActive=false;currentSessionRunId="";joinedPlayerCount=0;syncStartAvailability();syncSessionActions();reuseNote="Room prepared for a new game. The previous run is preserved; all three Players must join again."}
+  else if(result?.action==="already_prepared")reuseNote="Room is ready for a new game. Players who have not joined yet can join now.";
+  else reuseNote="";
+}
 async function watchRoom(withFeedback=true) {
   const payload = baseTeacherPayload();
   if (!payload) return;
-  const action=async()=>{teacherStatus.textContent="Watching room...";await loadState();if(pollTimer)clearInterval(pollTimer);pollTimer=setInterval(loadState,1200)};
+  const action=async()=>{teacherStatus.textContent="Opening room...";if(withFeedback){try{await reuseRoom(payload)}catch(error){reuseNote=`Connected, but the room could not be prepared for a new game: ${actionError(error)}`}rememberRoom(payload)}await loadState();if(pollTimer)clearInterval(pollTimer);pollTimer=setInterval(loadState,1200)};
   if(!withFeedback)return action();
   try{await runButtonAction(watchButton,teacherStatus,action)}catch{}
 }
@@ -139,7 +152,7 @@ async function loadState() {
     renderTeacherState(state);
     await Promise.all([loadDiscussionState(),loadOperationsState()]);
     performanceTrace.record("refresh_committed");
-    teacherStatus.textContent = `Watching room ${state.room_code}`;
+    teacherStatus.textContent = `Watching room ${state.room_code}${reuseNote&&!formalRunActive?` · ${reuseNote}`:""}`;
   } catch (error) {
     performanceTrace.record("refresh_error", { error_category: error.name || "Error" });
     roomState.innerHTML = `<p class="bad">${escapeHtml(error.message)}</p>`;
@@ -318,7 +331,7 @@ function renderOperationsState(state){
   const exp=state.export||{};
   const completedRuns=exp.completed_runs||[];
   syncExportRunSelection(exportRunSelect,exportSessionButton,completedRuns,exp.run_id||"",Boolean(exp.export_ready||exp.enabled));
-  if(!state.active){formalRunActive=false;currentSessionRunId=exp.run_id||completedRuns[0]?.run_id||"";syncStartAvailability();syncSessionActions();operationsBadge.textContent=exp.export_ready?"Completed · export ready":"No active run";operationsState.innerHTML=exp.export_ready?`<p><b>Completed run:</b> ${escapeHtml(exp.run_id||"-")}</p><p><b>Export:</b> ${escapeHtml(exp.json_filename||"ready")}</p><p class="notice"><b>Run this room again:</b> use “Prepare next run” below. The completed run is preserved; all three Players must then rejoin.</p>`:"<p class='muted'>Start a formal run to observe live operations.</p>";return;}
+  if(!state.active){formalRunActive=false;currentSessionRunId=exp.run_id||completedRuns[0]?.run_id||"";syncStartAvailability();syncSessionActions();operationsBadge.textContent=exp.export_ready?"Completed · export ready":"No active run";operationsState.innerHTML=exp.export_ready?`<p><b>Completed run:</b> ${escapeHtml(exp.run_id||"-")}</p><p><b>Export:</b> ${escapeHtml(exp.json_filename||"ready")}</p><p class="notice"><b>Run this room again:</b> press “Reuse this room”. The completed run is preserved; all three Players must then rejoin.</p>`:"<p class='muted'>Start a formal run to observe live operations.</p>";return;}
   const current=state.current||{},players=state.players||[],discussion=state.discussion||{},operationsByPlayer=new Map((state.operations_v1||[]).map(operation=>[operation.player_id,operation]));
   formalRunActive=true;currentSessionRunId=state.run.run_id;syncStartAvailability();syncSessionActions();
   operationsBadge.textContent=`${state.run.run_mode.toUpperCase()} · ACT ${current.act_no||"?"}`;
@@ -341,7 +354,6 @@ function syncExportRunSelection(select,button,completedRuns,fallbackRunId,fallba
 function downloadExport(filename,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const anchor=document.createElement("a");anchor.href=url;anchor.download=filename;document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 async function exportSprint8Session(){const payload=baseTeacherPayload();if(!payload)return;const runId=exportSessionButton.dataset.runId;try{await runButtonAction(exportSessionButton,operationsStatus,async()=>{const result=await rpc("s8_export_session",runId?{...payload,p_run_id:runId}:payload);downloadExport(result.json_filename,JSON.stringify(result.json,null,2),"application/json");downloadExport(result.csv_filename,result.csv,"text/csv;charset=utf-8");operationsStatus.textContent=`Exported ${result.json_filename} and ${result.csv_filename}.`;await loadOperationsState()},"Accepted",()=>{void loadOperationsState()})}catch{}}
 async function exportCurrentSnapshot(){const payload=baseTeacherPayload();const runId=exportCurrentSnapshotButton.dataset.runId;if(!payload||!runId)return;try{await runButtonAction(exportCurrentSnapshotButton,currentExportStatus,async()=>{const result=await rpc("s10_export_session_snapshot",{...payload,p_run_id:runId});downloadExport(result.json_filename,JSON.stringify(result.json,null,2),"application/json");downloadExport(result.csv_filename,result.csv,"text/csv;charset=utf-8");currentExportStatus.textContent=`Exported ${result.json_filename}`},"Accepted",syncSessionActions)}catch{}}
-async function clearRoomForNextSession(){const payload=baseTeacherPayload();const runId=clearRoomButton.dataset.runId;if(!payload||!runId)return;if(!confirm(`Prepare room ${payload.p_room_code} for another run and expire all three Player sessions? The selected active or completed run will be preserved.`))return;try{await runButtonAction(clearRoomButton,clearRoomStatus,async()=>{await rpc("s10_prepare_room_for_next_run",{...payload,p_expected_run_id:runId});formalRunActive=false;currentSessionRunId="";joinedPlayerCount=0;clearRoomStatus.textContent="Previous run preserved and room prepared. All three Players must rejoin before starting the next run.";syncStartAvailability();syncSessionActions();await loadState()},"Accepted",syncSessionActions)}catch{}}
 async function initializeSprint5(){const payload=baseTeacherPayload();if(!payload)return;try{await runButtonAction(initializeSprint5Button,discussionTeacherStatus,async()=>{const result=await rpc("s5_initialize",payload);discussionTeacherStatus.textContent=`ACT 6–8 flow initialized: ${result.run_id}`;await loadDiscussionState()})}catch{}}
 async function initializeSprint6(){const payload=baseTeacherPayload();if(!payload)return;try{await runButtonAction(initializeSprint6Button,discussionTeacherStatus,async()=>{const result=await rpc("s6_initialize",payload);discussionTeacherStatus.textContent=`ACT 9–13 flow initialized: ${result.run_id}`;await loadDiscussionState()})}catch{}}
 
@@ -475,3 +487,6 @@ anchorStage.addEventListener('pointerdown',e=>{const r=anchorStage.getBoundingCl
 anchorStage.addEventListener('pointermove',e=>{if(!anchorStart)return;const r=anchorStage.getBoundingClientRect(),x=Math.max(0,Math.min(anchorStart.x,e.clientX-r.left)),y=Math.max(0,Math.min(anchorStart.y,e.clientY-r.top)),w=Math.abs(e.clientX-r.left-anchorStart.x),h=Math.abs(e.clientY-r.top-anchorStart.y);Object.assign(anchorBox.style,{left:`${x}px`,top:`${y}px`,width:`${w}px`,height:`${h}px`});anchorDraft={anchor_name:anchorNameSelect.value,x_percent:x/r.width*100,y_percent:y/r.height*100,width_percent:w/r.width*100,height_percent:h/r.height*100}});
 anchorStage.addEventListener('pointerup',()=>anchorStart=null);
 saveAnchorButton.addEventListener('click',async()=>{if(!anchorDraft){anchorStatus.textContent='Draw an anchor first.';return}try{await runButtonAction(saveAnchorButton,anchorStatus,async()=>{const anchors=[...anchorCandidate.anchors.filter(a=>a.anchor_name!==anchorDraft.anchor_name),anchorDraft];await rpc('asset_manager_save_anchors',{p_teacher_token:teacherTokenInput.value.trim(),p_asset_id:anchorCandidate.id,p_ui_anchors:anchors});anchorCandidate.anchors=anchors;anchorStatus.textContent='Anchor saved.';await loadAssets()})}catch{}});
+
+// CA386: a pressed button stays down while its instruction is in flight and springs back once it has been executed.
+document.addEventListener("click",event=>{const button=event.target instanceof Element?event.target.closest("button"):null;if(!button)return;button.classList.add("is-pressed");const started=Date.now(),release=()=>{if(button.isConnected&&button.disabled&&Date.now()-started<15000){setTimeout(release,120);return}button.classList.remove("is-pressed")};setTimeout(release,220)},true);

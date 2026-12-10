@@ -45,7 +45,7 @@ for(const token of[
 
 for(const token of[
   'scene.phase_key==="route_consequence"&&scene.current_route_target==="main_gate"',
-  'localizedKeys(["act02.043","act02.044","act02.045"])',
+  'localizedKeys(["act02.043","act02.044","act02.045","runtime.act2.main_gate_signpost"])',
   'payload.castle_voice_intro_acknowledged',
   'data-s5-rpc="s10_ack_castle_voice_intro"',
   'payload.p_expected_run_id=button.dataset.s5Run'

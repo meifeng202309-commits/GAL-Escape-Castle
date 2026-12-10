@@ -46,8 +46,9 @@ begin
   update public.s3b_run_state set party_physically_reunited=true,puzzle_hint_stage=7,puzzle_deadline=now()-interval'61 seconds'where s3b_run_state.run_id=run_id;
   perform public.s3b_set_scene(run_id,'act3_library','library_box','enter_code','ACTION_SCREEN','act03.009');
   perform public.s3b_refresh_puzzle(run_id);
-  if not exists(select 1 from public.s3_runtime_scene_state where s3_runtime_scene_state.run_id=run_id and phase_key='library_discovery')then raise exception'Fallback did not enter discovery';end if;
-  if (select count(*) from public.s3_group_items where s3_group_items.run_id=run_id and item_key in('library_photo_1897','library_torn_note'))<>2 then raise exception'Fallback discoveries missing';end if;
+  -- CA386 (migration 082): elapsed time alone no longer resolves the box for the players.
+  if exists(select 1 from public.s3_runtime_scene_state where s3_runtime_scene_state.run_id=run_id and phase_key='library_discovery')then raise exception'Expired deadline still entered discovery';end if;
+  if (select puzzle_resolved_at is not null or puzzle_hint_stage<>7 from public.s3b_run_state where s3b_run_state.run_id=run_id) then raise exception'Expired deadline still changed the puzzle';end if;
 end$$;
 
 select 'ACT3_LIBRARY_DISCOVERY_TRANSACTION_PASS' result;

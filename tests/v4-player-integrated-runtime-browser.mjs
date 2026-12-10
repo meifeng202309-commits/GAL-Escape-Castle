@@ -55,12 +55,13 @@ async function dec03Act9ControlsGate(browser,base){const state=createPilotState(
 async function annaAct6VoiceAckGate(browser,base){
   const state=createPilotState("page"),s3b=pageS3b({scene_id:"act6_portrait",phase_key:"act6_vote",text_key:"act06.001"},{act6_entered_at:"2026-11-27T00:00:00Z"});
   state.s3bOverride=s3b;
-  state.s5Override={...pageS5({act_no:6,phase_key:"act6_vote"}),run_id:"page-run",castle_voice_intro_acknowledged:false,castle_voice_intro_key:"runtime.castle_voice.first_audible"};
+  // CA386 slide 12: the acknowledgement is offered only once all three have entered (canonical discussion exists); the waiting frame is covered in ca386Dec10Gate.
+  state.s5Override={...pageS5({act_no:6,phase_key:"act6_vote"}),run_id:"page-run",castle_voice_intro_acknowledged:false,castle_voice_intro_key:"runtime.castle_voice.first_audible",canonical_discussion:{discussion_session_id:"page-discussion"}};
   state.s5DiscussionOverride={active:false};
   const {page,context}=await openPlayer(browser,base,state,1);
   try{
     await page.route("**/rest/v1/rpc/s10_ack_castle_voice_intro",route=>{const body=route.request().postDataJSON();assert(body.p_expected_run_id==="page-run","Anna ACK sent wrong run identity");state.s5Override.castle_voice_intro_acknowledged=true;state.s5Override.canonical_discussion={discussion_session_id:"page-discussion"};state.s5DiscussionOverride={active:true,discussion:{discussion_session_id:"page-discussion",vote_round:1,status:"voting",phase_deadline:"2099-01-01T00:00:00Z",topic:"act06.001",require_final_vote:true,vote_options:[{id:"escape",label:"act06.007"}]},messages:[],initial_choices:[],revealed_votes:[],vote_history:[],submitted_vote_count:0,my_vote:null};return route.fulfill({status:200,contentType:"application/json",body:'{"acknowledged":true}'})});
-    const ack=page.locator('[data-s5-rpc="s10_ack_castle_voice_intro"]');await ack.waitFor();assert(await ack.isVisible()&&await ack.isEnabled(),"Anna ACT6 voice ACK unavailable before ballot");await ack.click();await page.locator('[data-vote-id="escape"]').waitFor();assert(await page.locator('[data-vote-id="escape"]').isEnabled(),"Anna ACT6 ballot unavailable after voice ACK");assert((await page.locator('#sprint3bText').innerText()).includes("Het grote portret kijkt jullie aan."),"Shared portrait introduction disappeared after ACK");assert((await page.locator('#sprint3bText').innerText()).includes("Stem nu in de Discussion Room"),"Open ballot guidance is missing from Runtime");assert(!(await page.locator('#discussionPanel').innerText()).includes("Stem nu in de Discussion Room"),"Open ballot guidance leaked into Discussion");
+    const ack=page.locator('[data-s5-rpc="s10_ack_castle_voice_intro"]');await ack.waitFor();assert(await ack.isVisible()&&await ack.isEnabled(),"Anna ACT6 voice ACK unavailable before ballot");await ack.click();await page.locator('[data-vote-id="escape"]').waitFor();assert(await page.locator('[data-vote-id="escape"]').isEnabled(),"Anna ACT6 ballot unavailable after voice ACK");assert((await page.locator('#sprint3bText').innerText()).includes("Het grote portret kijkt jullie aan."),"Shared portrait introduction disappeared after ACK");assert((await page.locator('#sprint3bText').innerText()).includes("Stem nu bij Action"),"Open ballot guidance is missing from Runtime");assert(!(await page.locator('#discussionPanel').innerText()).includes("Stem nu bij Action"),"Open ballot guidance leaked into Discussion");assert(await page.locator('[data-vote-id="escape"]').evaluate(node=>Boolean(node.closest(".v4-action-region"))),"ACT6 ballot is not in the Action region");
     return{role:"GAL-B",ack:"visible_and_accepted",vote:"eligible"};
   }finally{await context.close()}
 }
@@ -159,19 +160,7 @@ async function ca380Dec08Gate(browser,base){
     await refresh(page);await refresh(page);assert(await page.locator("[data-library-discovery-waiting]").count()===1,"ACT3 discovery waiting notice duplicated across refresh");
     result.slide1={waitingAboveDiscoveries:true};
   }finally{await context.close()}}
-  // Slide 2: generic blocked-route copy only in wayfinding when the agreed place was not the Library.
-  {const state=createPilotState("page"),away={player_location:"corridor",route_update_ack_at:"ack"},blocked=catalog["runtime.act3.wayfinding_blocked_route"],sign=catalog["act03.001"];
-    state.s5Override={active:false};state.s6Override={active:false};state.pocketOverride={active:false};
-    state.s3bOverride=pageS3b({scene_id:"act3_library",phase_key:"wayfinding",step_key:"follow_sign",text_key:"act03.001",current_route_target:"library"},away,{final_meeting_result:"great_hall"});
-    const {page,context}=await openPlayer(browser,base,state,2);try{
-      await page.locator('[data-s3b-rpc="s3b_follow_sign"]').waitFor();
-      let shown=await runtime(page);assert(shown.nl.includes(blocked.nl)&&shown.zh.includes(blocked.zh)&&!shown.nl.includes(sign.nl),"Non-Library wayfinding did not show the Teacher-approved blocked-route copy");
-      state.s3bOverride=pageS3b({scene_id:"act3_library",phase_key:"wayfinding",step_key:"follow_sign",text_key:"act03.001",current_route_target:"library"},away,{final_meeting_result:"library"});await refresh(page);
-      shown=await runtime(page);assert(shown.nl.includes(sign.nl)&&shown.zh.includes(sign.zh)&&!shown.nl.includes(blocked.nl),"Direct Library wayfinding lost its existing copy");
-      state.s3bOverride=pageS3b({scene_id:"act2_rendezvous",phase_key:"route_consequence",step_key:"great_hall",text_key:"act02.038",current_route_target:"great_hall"},away,{final_meeting_result:"great_hall"});await refresh(page);
-      shown=await runtime(page);assert(shown.nl.includes(catalog["act02.038"].nl)&&!shown.nl.includes(blocked.nl),"Route-specific non-Library message was replaced by the generic copy");
-      result.slide2={genericNonLibrary:true,directLibrary:true,routeSpecificKept:true};
-    }finally{await context.close()}}
+  // Slide 2 was superseded by CA386 slides 3-5 (the wayfinding page is no longer shown); see ca386Dec10Gate.
   // Slide 3: ACT7 solved shows only the current narrative, first, as one bilingual block; animation kept.
   {const state=createPilotState("page");state.s3bOverride=pageS3b({scene_id:"act7_clock_room",phase_key:"act7_vote",text_key:"act07.001"},{act6_entered_at:"2026-12-06T00:00:00Z"});state.s5Override=pageS5({act_no:7,phase_key:"act7_solved",act7_wrong_attempts:0});state.s6Override={active:false};state.pocketOverride={active:false};
     const {page,context}=await openPlayer(browser,base,state,1);try{
@@ -216,5 +205,173 @@ async function ca380Dec08Gate(browser,base){
     }finally{await context.close()}}
   return result;
 }
-async function main(){const local=await server(),browser=await chromium.launch({headless:true,...(chrome?{executablePath:chrome}:{})}),base=process.env.GAL_PUBLIC_BASE_URL?.replace(/\/$/,"")||local.url;try{const ca380Dec08=await ca380Dec08Gate(browser,base),runtimePages=await runtimePageCoverageGate(browser,base),annaVoiceAck=await annaAct6VoiceAckGate(browser,base),dec03Act9Controls=await dec03Act9ControlsGate(browser,base),ca372AudioWarning=await ca372PassiveAudioWarning(browser,base),ca376NoticeUniqueness=await ca376NoticeUniquenessGate(browser,base),ca376Clock=await ca376ClockGate(browser,base),ca376SharedMap=await ca376SharedMapGate(browser,base),act6ImageCycle=await act6ImageCycleGate(browser,base),act10=await act10Gate(browser,base),act3=await act3AndViewportGate(browser,base),act9RuntimeScroll=await act9RuntimeScrollProbe(browser,base);console.log(JSON.stringify({actualRuntime:"index.html + src/game/app.js",base,players:3,ca380Dec08,runtimePages,annaVoiceAck,dec03Act9Controls,ca372AudioWarning,ca376NoticeUniqueness,ca376Clock,ca376SharedMap,act6ImageCycle,act10,act3,act9RuntimeScroll,screenshots:6},null,2));console.log("V4 integrated Player real-runtime browser gate passed; representative GA-152 Runtime pages matched the exact manifest.")}finally{await browser.close();await new Promise(resolve=>local.instance.close(resolve))}}
+// CA386 Dec10 report checks (Teacher PPTX of 2026-12-10).
+async function ca386Dec10Gate(browser,base){
+  const refresh=page=>page.evaluate(()=>globalThis.__GAL_A1_TEST_HOOKS__.refreshState());
+  const runtime=page=>page.locator("#sprint3bText").evaluate(node=>({text:node.textContent,nl:[...node.querySelectorAll('[lang="nl"]')].map(x=>x.textContent),zh:[...node.querySelectorAll('[lang="zh"]')].map(x=>x.textContent)}));
+  const record=async(page,names,calls)=>{for(const name of names)await page.route(`**/rest/v1/rpc/${name}`,route=>{calls.push({name,body:route.request().postDataJSON()});return route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({ok:true})})})};
+  const {LOCALIZATION_CATALOG:catalog}=await import("../src/content/localization.generated.js");
+  const quiet=state=>{state.s5Override={active:false};state.s6Override={active:false};state.pocketOverride={active:false}};
+  const result={};
+  // Slides 3, 4, 5: main-gate consequence has the signpost line; one Continue goes straight to the Library; no wayfinding page.
+  {const state=createPilotState("page"),away={player_location:"corridor",route_update_ack_at:"ack"},calls=[];quiet(state);
+    const consequence=pageS3b({scene_id:"act2_rendezvous",phase_key:"route_consequence",step_key:"main_gate",text_key:"act02.043",current_route_target:"main_gate"},away,{final_meeting_result:"main_gate"});
+    const wayfinding=(me,result)=>pageS3b({scene_id:"act3_library",phase_key:"wayfinding",step_key:"follow_sign",text_key:"act03.001",current_route_target:"library"},me,{final_meeting_result:result});
+    state.s3bOverride=consequence;
+    const {page,context}=await openPlayer(browser,base,state,2);try{
+      await record(page,["s3b_complete_foldback","s3b_follow_sign"],calls);
+      const button=page.locator('#sprint3bActions [data-s3b-rpc="s3b_complete_foldback"]');await button.waitFor();
+      const mainGate=["act02.043","act02.044","act02.045","runtime.act2.main_gate_signpost"].map(key=>catalog[key]);
+      let shown=await runtime(page);
+      const fourLines=view=>mainGate.every(line=>view.nl.includes(line.nl)&&view.zh.includes(line.zh))&&view.zh.indexOf(mainGate[3].zh)===view.zh.indexOf(mainGate[0].zh)+3;
+      assert(fourLines(shown),"Main-gate consequence does not show the four Teacher lines in order");
+      assert(catalog["act02.045"].zh==="看来你无法到达汇合地点。"&&catalog["runtime.act2.main_gate_signpost"].zh==="但是你看到路边有一块路牌，指向图书馆。","Main-gate consequence wording differs from the Teacher text");
+      await button.click();await page.waitForFunction(()=>true);await page.waitForTimeout(300);
+      assert(calls.map(x=>x.name).join(",")==="s3b_complete_foldback,s3b_follow_sign","Continue did not go from the consequence straight to the Library");
+      // Another player pressed first: this player still sees the consequence (not a wayfinding page) and one Continue.
+      state.s3bOverride=wayfinding(away,"main_gate");await refresh(page);
+      const follow=page.locator('#sprint3bActions [data-s3b-rpc="s3b_follow_sign"]');await follow.waitFor();
+      shown=await runtime(page);
+      assert(fourLines(shown),"Pending fold-back lost the main-gate consequence");
+      assert(!shown.text.includes(catalog["act03.001"].nl)&&!shown.text.includes(catalog["runtime.act3.wayfinding_blocked_route"].nl),"Wayfinding page copy is still shown");
+      assert((await follow.textContent()).includes(catalog["act02.042"].nl)&&!(await follow.textContent()).includes(catalog["act03.003"].nl),"Follow-sign button is still shown");
+      state.s3bOverride=wayfinding(away,"great_hall");await refresh(page);
+      shown=await runtime(page);assert(shown.nl.includes(catalog["act02.038"].nl)&&!shown.text.includes(catalog["act03.001"].nl),"Pending fold-back lost the route-specific consequence");
+      // Slide 5: in the Library, waiting for the others.
+      state.s3bOverride=wayfinding({player_location:"library",route_update_ack_at:"ack"},"main_gate");await refresh(page);
+      await page.locator("#sprint3bActions .accepted-waiting, #sprint3bText .accepted-waiting").first().waitFor();
+      shown=await runtime(page);
+      assert(shown.nl.includes(catalog["runtime.act3.entered_library"].nl)&&shown.zh.includes("你们跟随指示牌进入图书馆。"),"Library arrival text is missing");
+      assert(await page.locator("#sprint3bActions button").count()===0,"Library waiting state still has an action");
+      result.slides3to5={mainGateFourLines:true,singleContinue:true,noWayfindingPage:true,libraryArrival:true};
+    }finally{await context.close()}}
+  // Slides 7 and 9: discovery text once, without the old duplicate; the ★ overlay only for Linda, frame for everyone.
+  {for(const role of [1,2]){const state=createPilotState("page");quiet(state);
+    state.s3bOverride=pageS3b({scene_id:"act3_library",phase_key:"library_discovery",step_key:"box_opened",text_key:"act03.015"},{library_discovery_ack_at:null},{puzzle_resolved_at:"2026-12-10T00:00:00Z"});
+    const {page,context}=await openPlayer(browser,base,state,role);try{
+      await page.locator('[data-s3b-rpc="s3b_ack_library_discovery"]').waitFor();
+      const shown=await runtime(page),line=catalog["act03.015"];
+      assert(line.zh==="锁发出一声干涩的“卡塔”，打开了。\n你们把里面的东西拿出来看。","Discovery wording differs from the Teacher text");
+      assert(shown.zh.filter(x=>x===line.zh).length===1&&shown.text.split(line.nl.split("\n")[0]).length===2,"Discovery text is missing or repeated");
+      state.s3bOverride=pageS3b({scene_id:"act4_known_unknown",phase_key:"private_route_choice",step_key:"choice",text_key:"act04-05.001"},{act4_locked_at:null});await refresh(page);
+      const marker=page.locator(".act4-door-marker");await marker.waitFor({state:"attached"});
+      assert((await marker.textContent()).trim()===(role===2?"★":""),`Door star overlay is wrong for role ${role}`);
+    }finally{await context.close()}}
+    result.slides7and9={discoveryOnce:true,starOnlyLinda:true};}
+  // Slide 12: while the others are still entering ACT6 there is a waiting notice, never a Continue that cannot succeed.
+  {const state=createPilotState("page");state.s3bOverride=pageS3b({scene_id:"act6_portrait",phase_key:"act6_vote",text_key:"act06.001"},{act6_entered_at:"2026-12-10T00:00:00Z"});
+    state.s5Override={...pageS5({act_no:6,phase_key:"act6_vote"}),run_id:"page-run",castle_voice_intro_acknowledged:false,canonical_discussion:null};state.s6Override={active:false};state.pocketOverride={active:false};
+    const {page,context}=await openPlayer(browser,base,state,1);try{
+      await page.locator("#sprint3bActions [data-act6-entry-waiting], #sprint3bText [data-act6-entry-waiting]").first().waitFor();
+      assert(await page.locator('[data-s5-rpc="s10_ack_castle_voice_intro"]').count()===0&&await page.locator("#sprint3bActions button").count()===0,"ACT6 entry wait still offers a Continue that the server rejects");
+      result.slide12={waitingInsteadOfFailingContinue:true};
+    }finally{await context.close()}}
+  // Slides 2 and 13: independent scrolling with a discussion open; the final vote sits in Action; buttons press and release.
+  {const state=createPilotState("page");quiet(state);
+    state.s3bOverride=pageS3b({scene_id:"act2_first_contact",phase_key:"meeting_discussion",step_key:"discussion",text_key:"act02.023"},{player_location:"corridor"});
+    state.s3bOverride.queued_first_messages=Array.from({length:12},(_,i)=>({display_name:["Gitte","Anna","Linda"][i%3],template_text_key:"act02.029",location_text_key:null}));
+    const {page,context}=await openPlayer(browser,base,state,2,{width:1366,height:700});try{
+      let discussion={discussion_session_id:"d386",vote_round:1,status:"discussion",phase_deadline:new Date(Date.now()+9e5).toISOString(),require_final_vote:true,vote_options:[{id:"library",label:"Bibliotheek"},{id:"main_gate",label:"Hoofdpoort"}]};
+      await page.route("**/rest/v1/rpc/s2_get_player_state",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({active:true,discussion,messages:[{display_name:"Anna",created_at:new Date().toISOString(),message_text:"hallo"}],vote_history:[],revealed_votes:[],submitted_vote_count:0,my_vote:null})}));
+      await refresh(page);await page.locator("#transcript .message").first().waitFor();
+      const before=await page.evaluate(()=>{const story=document.getElementById("sprint3bPanel");story.scrollTop=story.scrollHeight;window.scrollTo(0,document.documentElement.scrollHeight);return{story:story.scrollTop,page:scrollY}});
+      assert(before.story>100&&before.page>100,`Scroll fixture is not scrollable: ${JSON.stringify(before)}`);
+      for(let i=0;i<3;i++)await refresh(page);await page.waitForTimeout(2600);
+      const after=await page.evaluate(()=>({story:document.getElementById("sprint3bPanel").scrollTop,page:scrollY}));
+      assert(Math.abs(after.page-before.page)<=2&&Math.abs(after.story-before.story)<=2,`Page scroll moved while Runtime was at the bottom: ${JSON.stringify({before,after})}`);
+      discussion={...discussion,status:"voting"};await refresh(page);
+      const vote=page.locator("#voteArea [data-vote-id]").first();await vote.waitFor();
+      assert(await page.locator("#voteArea").evaluate(node=>Boolean(node.closest(".v4-action-region"))&&!node.closest(".v4-discussion-region")),"Final vote is not in the Action region");
+      const style=await vote.evaluate(node=>getComputedStyle(node).boxShadow);assert(style&&style!=="none","Buttons have no raised 3D edge");
+      result.slides2and13={scrollIndependent:true,voteInAction:true,raisedButtons:true};
+    }finally{await context.close()}}
+  // Slide 2b: a pressed button stays down while its request is in flight and springs back when it has been executed.
+  {const state=createPilotState("page");quiet(state);state.s3bOverride=pageS3b({scene_id:"act2_rendezvous",phase_key:"route_consequence",step_key:"main_gate",text_key:"act02.043",current_route_target:"main_gate"},{player_location:"corridor",route_update_ack_at:"ack"},{final_meeting_result:"main_gate"});
+    const {page,context}=await openPlayer(browser,base,state,0);try{
+      let release;const held=new Promise(resolve=>{release=resolve});
+      await page.route("**/rest/v1/rpc/s3b_complete_foldback",async route=>{await held;return route.fulfill({status:400,contentType:"application/json",body:JSON.stringify({message:"Synthetic failure"})})});
+      const button=page.locator('#sprint3bActions [data-s3b-rpc="s3b_complete_foldback"]');await button.waitFor();await button.click();
+      await page.waitForTimeout(500);
+      assert(await button.evaluate(node=>node.classList.contains("is-pressed")&&getComputedStyle(node).transform!=="none"&&getComputedStyle(node).transform!=="matrix(1, 0, 0, 1, 0, 0)"),"Button did not stay pressed while the instruction was in flight");
+      release();await page.waitForFunction(()=>!document.querySelector('#sprint3bActions [data-s3b-rpc="s3b_complete_foldback"]')?.classList.contains("is-pressed"),null,{timeout:4000});
+      result.slide2b={pressedWhileInFlight:true,releasedWhenExecuted:true};
+    }finally{await context.close()}}
+  // Slide 16: wrong red-door decision shows the mysterious voice in Runtime.
+  {const state=createPilotState("page");state.s3bOverride=pageS3b({scene_id:"act9_great_hall",phase_key:"act9_discussion",text_key:"act09.004"},{act6_entered_at:"2026-12-10T00:00:00Z"});state.s5Override={active:false};state.pocketOverride={active:false};
+    state.s6Override=pageS6({act_no:9,phase_key:"act9_discussion",act9_step:1,round_no:2,feedback_text_keys:["act09.023","act09.024","act09.006"]},{private_clue:{text_key:"act09.005"}});
+    const {page,context}=await openPlayer(browser,base,state,1);try{
+      const voice=page.locator("#sprint3bText [data-red-door-voice]");await voice.waitFor();
+      assert((await voice.textContent()).includes("愚蠢的人类，已经告诉你们不能进入红门。让我勉强救你们一次。")&&(await voice.textContent()).includes("重新做决定"),"Red-door voice message differs from the Teacher text");
+      state.s6Override=pageS6({act_no:9,phase_key:"act9_discussion",act9_step:1,round_no:2,feedback_text_keys:["act09.022"]},{private_clue:{text_key:"act09.005"}});await refresh(page);
+      await page.waitForFunction(()=>!document.querySelector("#sprint3bText [data-red-door-voice]"));
+      result.slide16={voiceAfterWrongRedDoor:true,notAfterOtherMistakes:true};
+    }finally{await context.close()}}
+  // Slide 17: station A has no code entry; one activation press completes and engages the station.
+  {const state=createPilotState("page"),calls=[];state.s3bOverride=pageS3b({scene_id:"act12_main_gate",phase_key:"act12_tasks",text_key:"act11.001"},{act6_entered_at:"2026-12-10T00:00:00Z"});state.s5Override={active:false};state.pocketOverride={active:false};
+    state.s6Override=pageS6({act_no:12,phase_key:"act12_tasks",act9_step:4,gold_key:false},{allocation:"A",station_task:null});
+    const {page,context}=await openPlayer(browser,base,state,0);try{
+      await record(page,["s6_complete_station_v2","s6_engage_v2"],calls);
+      const activate=page.locator('#sprint3bActions [data-s6-rpc="s6_complete_station_v2"]');await activate.waitFor();
+      assert(await page.locator("#s6StationValue, #s6StationForm, #sprint3bActions input").count()===0,"Station A still asks for a code");
+      assert(!(await page.locator("#sprint3bText").textContent()).includes(catalog["act11.005"].nl)&&!(await page.locator("#sprint3bActions").textContent()).includes(catalog["act11.005"].nl),"Station A still tells the player to set the year");
+      assert((await activate.textContent()).includes(catalog["act12.001"].nl),"Station A control is not the activation button");
+      assert((await page.locator("#sprint3bText").textContent()).includes(catalog["act11.002"].nl),"Station label routed to Runtime was dropped by the second presentation pass");
+      state.s6Override=pageS6({act_no:12,phase_key:"act12_tasks",act9_step:4,gold_key:false},{allocation:"C",station_task:null});await refresh(page);
+      await page.locator('#sprint3bActions [data-s6-value="silver_key_inserted"]').waitFor();
+      assert((await page.locator("#sprint3bText").textContent()).includes(catalog["act11.008"].nl),"Station C instruction is missing from Runtime");
+      state.s6Override=pageS6({act_no:12,phase_key:"act12_tasks",act9_step:4,gold_key:false},{allocation:"A",station_task:null});await refresh(page);await activate.waitFor();
+      await activate.click();await page.waitForTimeout(400);
+      assert(calls.map(x=>x.name).join(",")==="s6_complete_station_v2,s6_engage_v2"&&calls[0].body.p_task_value==="1897"&&calls[1].body.p_role_key==="A","Station A activation did not complete and engage in one press");
+      result.slide17={noCodeEntry:true,singleActivation:true};
+    }finally{await context.close()}}
+  // Slides 11 and 14: one share button, no per-recipient buttons; received items open like own items.
+  {const state=createPilotState("page"),calls=[];state.s3bOverride=pageS3b({scene_id:"act5_route_discussion",phase_key:"discussion",step_key:"discussion",text_key:"act04-05.009"},{},{party_physically_reunited:true});state.s5Override={active:false};state.s6Override={active:false};
+    state.pocketOverride={active:true,run_id:"page-run",scene:{allow_share_photo:false},items:[{item_key:"linda_star_key",name_text_key:"item.silver_star_key",current_view:"front"}],inspected_item_keys:["linda_star_key"],observations:[{observation_key:"warm_vent_movement",display_text_key:"act02.021"}],group_items:[],knowledge:[],
+      shared_photos:[{photo_copy_id:"copy-1",shared_by_role:"GAL-B",source_item_key:"anna_servant_diary",source_view:"open",label_text_key:"item.servant_diary"},{photo_copy_id:"copy-2",shared_by_role:"GAL-A",source_item_key:"gitte_number_note",source_view:"back",label_text_key:"item.number_note"}],
+      shared_observations:[{shared_by_role:"GAL-B",observation_key:"chapel_warning",display_text_key:"act02.019"}]};
+    const {page,context}=await openPlayer(browser,base,state,2,{width:1366,height:768},true);try{
+      await record(page,["s11_share_pocket_with_team"],calls);
+      const share=page.locator("#pocketMount [data-share-all]");await share.waitFor();
+      assert(await page.locator("#pocketMount [data-share-all]").count()===1&&await page.locator("[data-share-role]").count()===0,"Pocket does not have exactly one general share button");
+      assert((await share.textContent()).includes("把我搜集的信息/物品分享给同伴"),"Share button wording differs from the Teacher text");
+      await refresh(page);await refresh(page);await share.click();await page.locator("#pocketMount [data-share-all-done]").waitFor();
+      assert(calls.length===1&&calls[0].name==="s11_share_pocket_with_team"&&!("p_recipient_role"in calls[0].body),`Share-all did not send exactly one team share: ${calls.length}`);
+      assert(await page.locator("#pocketMount [data-select-pocket-item]").count()===3,"Received items are not listed with own items");
+      await page.locator('#pocketMount [data-select-pocket-item="shared:copy-1"]').click();
+      const diary=page.locator('#pocketMount .pocket-item-detail[data-pocket-item="anna_servant_diary"]');await diary.waitFor();
+      assert(await diary.locator('img[data-pocket-asset="prop_anna_diary_open"]').count()===1&&(await diary.textContent()).includes(catalog["act01-a.010"].nl)&&(await diary.textContent()).includes("Anna"),"Received diary is not shown like the owner's diary");
+      await page.locator('#pocketMount [data-select-pocket-item="shared:copy-2"]').click();
+      const note=page.locator('#pocketMount .pocket-item-detail[data-pocket-item="gitte_number_note"]');await note.waitFor();
+      assert(await note.locator('img[data-pocket-asset="prop_gitte_number_note_back"]').count()===1&&await note.locator("[data-flip-item]").count()===0,"Received note copy is not the shared view or can be flipped by the recipient");
+      assert((await page.locator('#pocketMount [data-shared-observation="chapel_warning"]').textContent()).includes(catalog["act02.019"].nl),"Received observation text is missing");
+      result.slides11and14={singleShareButton:true,noDiscussionNeeded:true,receivedLikeOwn:true,receivedObservation:true};
+    }finally{await context.close()}}
+  // Slide 18: one "Reuse this room" button; no separate prepare-next-run button; a running game is never stopped silently.
+  {const state=createPilotState("act10"),context=await browser.newContext({viewport:{width:1366,height:768}}),teacher=await context.newPage(),calls=[];try{
+      await installTeacherRoutes(teacher,state);
+      let next={ok:true,action:"prepared"};
+      await teacher.route("**/rest/v1/rpc/s11_reuse_room",route=>{calls.push(route.request().postDataJSON());return route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(next)})});
+      teacher.on("dialog",dialog=>dialog.dismiss());
+      await teacher.goto(`${base}/teacher.html`,{waitUntil:"networkidle"});
+      assert((await teacher.locator("#watchButton").textContent()).trim()==="Reuse this room"&&await teacher.locator("#clearRoomButton").count()===0&&!(await teacher.content()).includes("准备下一场"),"Teacher console does not have the single Reuse this room button");
+      await teacher.fill("#roomCode","V4PILOT");await teacher.fill("#teacherToken","PILOT-TEACHER");await teacher.click("#watchButton");
+      await teacher.waitForFunction(()=>document.getElementById("teacherStatus").textContent.includes("Room prepared for a new game"));
+      assert(calls.length===1&&calls[0].p_room_code==="V4PILOT"&&calls[0].p_interrupt_active===false,"Reuse did not send one non-interrupting reuse request");
+      next={ok:true,action:"active_run"};await teacher.locator("#watchButton.accepted").waitFor();await teacher.locator("#watchButton").dispatchEvent("pointerleave");await teacher.locator("#watchButton:not([disabled])").waitFor();await teacher.click("#watchButton");
+      await teacher.waitForFunction(()=>/^Watching room V4PILOT$/.test(document.getElementById("teacherStatus").textContent));
+      assert(calls.length===2&&calls.every(call=>call.p_interrupt_active===false),"A running game was interrupted without the Teacher confirming");
+      await teacher.reload({waitUntil:"networkidle"});
+      assert(await teacher.inputValue("#roomCode")==="V4PILOT"&&await teacher.inputValue("#teacherToken")==="PILOT-TEACHER","The most recently used room is not offered for reuse");
+      result.slide18={singleReuseButton:true,prepareButtonRemoved:true,noSilentInterrupt:true,lastRoomRemembered:true};
+    }finally{await context.close()}}
+  // Slides 1, 8, 10, 15: Teacher wording present in the shipped catalogue and page bundle.
+  {const bundle=JSON.stringify(await import("../src/content/runtime-page-text.generated.js"));
+    assert(bundle.includes("在另一页上写着")&&bundle.includes("幸亏逃进了图书馆，否则我今天必然会")&&!/ANNA-002[^}]*这是日记中留下的线索/.test(bundle),"Anna diary page wording differs from the Teacher text");
+    assert(catalog["act04-05.003"].zh==="你发现这个新发现的门上的钥匙孔旁边有一个★，和你钥匙和怀表上的标记一致。","Linda recognition wording differs from the Teacher text");
+    assert(catalog["act04-05.009"].zh.includes("请到随身物品区分享你已经搜集到的信息/物品给同伴。然后讨论下一步怎么走")&&!catalog["act04-05.009"].zh.includes("Discussion"),"ACT5 instruction wording differs from the Teacher text");
+    assert(catalog["act07.017"].zh==="一行字出现在石墙里的石头上：西塔出路","ACT7 solved wording differs from the Teacher text");
+    result.wording={slide1:true,slide8:true,slide10:true,slide15:true}}
+  return result;
+}
+async function main(){const local=await server(),browser=await chromium.launch({headless:true,...(chrome?{executablePath:chrome}:{})}),base=process.env.GAL_PUBLIC_BASE_URL?.replace(/\/$/,"")||local.url;try{const ca386Dec10=await ca386Dec10Gate(browser,base),ca380Dec08=await ca380Dec08Gate(browser,base),runtimePages=await runtimePageCoverageGate(browser,base),annaVoiceAck=await annaAct6VoiceAckGate(browser,base),dec03Act9Controls=await dec03Act9ControlsGate(browser,base),ca372AudioWarning=await ca372PassiveAudioWarning(browser,base),ca376NoticeUniqueness=await ca376NoticeUniquenessGate(browser,base),ca376Clock=await ca376ClockGate(browser,base),ca376SharedMap=await ca376SharedMapGate(browser,base),act6ImageCycle=await act6ImageCycleGate(browser,base),act10=await act10Gate(browser,base),act3=await act3AndViewportGate(browser,base),act9RuntimeScroll=await act9RuntimeScrollProbe(browser,base);console.log(JSON.stringify({actualRuntime:"index.html + src/game/app.js",base,players:3,ca386Dec10,ca380Dec08,runtimePages,annaVoiceAck,dec03Act9Controls,ca372AudioWarning,ca376NoticeUniqueness,ca376Clock,ca376SharedMap,act6ImageCycle,act10,act3,act9RuntimeScroll,screenshots:6},null,2));console.log("V4 integrated Player real-runtime browser gate passed; representative GA-152 Runtime pages matched the exact manifest.")}finally{await browser.close();await new Promise(resolve=>local.instance.close(resolve))}}
 main().catch(error=>{console.error(error.stack||error);process.exitCode=1});

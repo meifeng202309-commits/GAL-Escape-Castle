@@ -844,9 +844,9 @@ export const LOCALIZATION_CATALOG = {
   "act02.045": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "You cannot reach the common entrance.",
-    "nl": "Je kunt de gezamenlijke ingang niet bereiken.",
-    "zh": "你们无法到达公共入口。"
+    "englishMaster": "It seems you cannot reach the meeting place.",
+    "nl": "Het lijkt erop dat je de afgesproken ontmoetingsplek niet kunt bereiken.",
+    "zh": "看来你无法到达汇合地点。"
   },
   "act02.046": {
     "textType": "static",
@@ -1005,9 +1005,9 @@ export const LOCALIZATION_CATALOG = {
   "act03.015": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "The lock releases with a dry click.",
-    "nl": "Het slot springt met een droge klik open.",
-    "zh": "锁发出一声干涩的咔哒声，打开了。"
+    "englishMaster": "The lock springs open with a dry click. You take out what is inside and look at it.",
+    "nl": "Het slot springt met een droge ‘klik’ open.\nJullie halen eruit wat erin zit en bekijken het.",
+    "zh": "锁发出一声干涩的“卡塔”，打开了。\n你们把里面的东西拿出来看。"
   },
   "act03.016": {
     "textType": "static",
@@ -1033,9 +1033,9 @@ export const LOCALIZATION_CATALOG = {
   "act04-05.003": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "The ★ matches the mark on your Silver Key.",
-    "nl": "De ★ komt overeen met het teken op je zilveren sleutel.",
-    "zh": "这个★和你银钥匙上的标记一致。"
+    "englishMaster": "You notice a ★ beside the keyhole of this newly discovered door, the same mark as on your key and your pocket watch.",
+    "nl": "Je ziet dat er naast het sleutelgat van deze pas ontdekte deur een ★ staat, hetzelfde teken als op je sleutel en je zakhorloge.",
+    "zh": "你发现这个新发现的门上的钥匙孔旁边有一个★，和你钥匙和怀表上的标记一致。"
   },
   "act04-05.004": {
     "textType": "static",
@@ -1076,8 +1076,8 @@ export const LOCALIZATION_CATALOG = {
     "textType": "static",
     "displayPolicy": "bilingual",
     "englishMaster": "Compare what you know before the route vote.",
-    "nl": "Jullie denken niet allemaal hetzelfde over de route en hebben mogelijk verschillende aanwijzingen gevonden.\nDeel eerst bij Discussion wat je zelf weet. Stem daarna over de route.",
-    "zh": "你们对于应该走哪条路的想法不同，每个人掌握的线索也可能不同。\n请先在 Discussion 区分享各自已知的信息，再进行路线投票。"
+    "nl": "Jullie denken niet allemaal hetzelfde over de route en hebben mogelijk verschillende aanwijzingen gevonden.\nDeel eerst bij Pocket de informatie en voorwerpen die je hebt verzameld met je teamgenoten. Bespreek daarna hoe jullie verdergaan en stem dan over de route.",
+    "zh": "你们对于应该走哪条路的想法不同，每个人掌握的线索也可能不同。\n请到随身物品区分享你已经搜集到的信息/物品给同伴。然后讨论下一步怎么走，再进行路线投票。"
   },
   "act04-05.010": {
     "textType": "static",
@@ -1411,9 +1411,9 @@ export const LOCALIZATION_CATALOG = {
   "act07.017": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "WEST TOWER → WAY OUT",
-    "nl": "WESTTOREN → UITWEG",
-    "zh": "西塔 → 出路"
+    "englishMaster": "A line of text appears on a stone in the wall: West Tower, way out.",
+    "nl": "Op een steen in de muur verschijnt een regel tekst: WESTTOREN → UITWEG",
+    "zh": "一行字出现在石墙里的石头上：西塔出路"
   },
   "act07.018": {
     "textType": "static",
@@ -2405,9 +2405,9 @@ export const LOCALIZATION_CATALOG = {
   "act04-05.runtime.group_ballot_open": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "Voting starts now. Vote in Discussion Room. Everyone follows the majority.",
-    "nl": "De stemming begint nu. Breng je stem uit in de Discussion Room. Iedereen volgt de keuze die de meerderheid van de stemmen krijgt.",
-    "zh": "现在开始投票。请在 Discussion Room 投票，所有人按照获得多数票的选择行动。"
+    "englishMaster": "Voting starts now. Vote in Action. Everyone follows the majority.",
+    "nl": "De stemming begint nu. Breng je stem uit bij Action. Iedereen volgt de keuze die de meerderheid van de stemmen krijgt.",
+    "zh": "现在开始投票。请在 Action 区投票，所有人按照获得多数票的选择行动。"
   },
   "act04-05.runtime.no_majority": {
     "textType": "static",
@@ -2441,8 +2441,8 @@ export const LOCALIZATION_CATALOG = {
     "textType": "static",
     "displayPolicy": "bilingual",
     "englishMaster": "Vote for the question.",
-    "nl": "Stem nu in de Discussion Room op de vraag die jullie willen stellen.",
-    "zh": "请现在在 Discussion Room 投票，选择你们想问的问题。"
+    "nl": "Stem nu bij Action op de vraag die jullie willen stellen.",
+    "zh": "请现在在 Action 区投票，选择你们想问的问题。"
   },
   "runtime.act11.wrong_key_voice": {
     "textType": "static",
@@ -2520,6 +2520,41 @@ export const LOCALIZATION_CATALOG = {
     "englishMaster": "While following the chosen route, you find that the road is blocked. An old brass signpost stands beside the road. Continue in the direction the signpost indicates.",
     "nl": "Terwijl je de gekozen route volgt, merk je dat de weg geblokkeerd is. Langs de weg staat een oude messing wegwijzer. Volg de richting die de wegwijzer aangeeft.",
     "zh": "沿着选定路线前进时，你发现道路被堵死了。道路旁边立着一块旧黄铜路牌。请按路牌指示的方向继续前进。"
+  },
+  "runtime.act2.main_gate_signpost": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "But you see a signpost beside the road, pointing to the Library.",
+    "nl": "Maar langs de weg zie je een wegwijzer die naar de bibliotheek wijst.",
+    "zh": "但是你看到路边有一块路牌，指向图书馆。"
+  },
+  "runtime.act3.entered_library": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "You follow the signs and enter the Library.",
+    "nl": "Jullie volgen de wegwijzers en komen de bibliotheek binnen.",
+    "zh": "你们跟随指示牌进入图书馆。"
+  },
+  "runtime.act9.red_door_voice": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "The mysterious voice sounds again: \"Foolish humans, you were already told not to enter the red door. I will grudgingly save you this once.\" Then decide again.",
+    "nl": "De geheimzinnige stem klinkt opnieuw: ‘Dwaze mensen, er is jullie al gezegd dat jullie de rode deur niet mogen binnengaan. Vooruit, deze ene keer red ik jullie.’\nNeem daarna opnieuw een beslissing.",
+    "zh": "那个神秘的声音又响起来：“愚蠢的人类，已经告诉你们不能进入红门。让我勉强救你们一次。”\n然后重新做决定。"
+  },
+  "pocket.share_all": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "Share the information and items I have collected with my teammates",
+    "nl": "Deel mijn verzamelde informatie en voorwerpen met mijn teamgenoten",
+    "zh": "把我搜集的信息/物品分享给同伴"
+  },
+  "pocket.share_done": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "Shared with your team-mates.",
+    "nl": "Gedeeld met je teamgenoten.",
+    "zh": "已分享给同伴。"
   }
 };
 

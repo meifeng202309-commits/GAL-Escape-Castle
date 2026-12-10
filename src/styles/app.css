@@ -35,9 +35,12 @@ h1,h2{margin:0 0 12px}
 label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:14px}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:6px;border:1px solid var(--line);background:#0f172a;color:var(--text)}
 textarea{resize:vertical;min-height:100px}
-button{font-size:16px;padding:11px 14px;border:1px solid #7db7d5;border-radius:6px;background:#dff5ff;color:#0f172a;cursor:pointer}
+button{font-size:16px;padding:11px 14px;border:1px solid #7db7d5;border-radius:6px;background:#dff5ff;color:#0f172a;cursor:pointer;box-shadow:0 4px 0 rgba(8,15,30,.55),0 6px 10px rgba(0,0,0,.28);transform:translateY(0);transition:transform .09s ease-out,box-shadow .09s ease-out}
+button:active:not(:disabled),button.is-pressed{transform:translateY(4px);box-shadow:0 0 0 rgba(8,15,30,.55),inset 0 2px 5px rgba(0,0,0,.35)}
+html,body,.v4-region{overflow-anchor:none}
 button.small{font-size:14px;padding:10px 12px}
 button:disabled{opacity:.55;cursor:not-allowed}
+button:disabled:not(.is-pressed){box-shadow:0 2px 0 rgba(8,15,30,.4)}
 button.secondary{background:var(--panel-soft);color:var(--text);border-color:var(--line)}
 button.danger{background:#ffe4e6;color:#7f1d1d;border-color:#fda4af}
 .button-row{display:flex;gap:10px;flex-wrap:wrap}
