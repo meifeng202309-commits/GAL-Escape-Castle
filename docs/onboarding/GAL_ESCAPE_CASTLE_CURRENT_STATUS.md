@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-10T14:45:09Z
+> Last refreshed: 2026-12-10T15:11:43Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-388 — Dec10 focused closures accepted
-CURRENT_GATE          = CA388_SOURCE_ACCEPTED / WAIT_TEACHER_DB082_AND_PAGES_GO
-CURRENT_OWNER         = Teacher — bounded DB082 and Pages release decision
-NEXT_REQUIRED_ACTION  = Teacher decide DB082 then six exact d22d460f Pages files. CA coordinate authorized DB phase (CD lacks hosted access), verify no active human play and recovery/baseline, then CD publish. No further debug gate; actual live acceptance pending.
+CURRENT_SPRINT        = CA-389 — Teacher approved release; DB082 tool blocked
+CURRENT_GATE          = CA389_DB082_NOT_APPLIED / HOLD_PAGES / MANUAL_DB_OPERATION_REQUIRED
+CURRENT_OWNER         = Teacher — authorized database operation; then CA verification
+NEXT_REQUIRED_ACTION  = Authorized operator apply exact reviewed DB082 via normal administration interface; CA verify actual schema/history/ACL/data preservation then hand CD six-file Pages release. Teacher already approved, no new debug/approval; do not republish or rerun migration solely on history.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
