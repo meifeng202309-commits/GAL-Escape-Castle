@@ -1,11 +1,12 @@
-import { getScene } from "../content/scenes.js";
-import { loadSession, saveSession, clearSession } from "../state/session.js";
-import { rpc as baseRpc } from "../supabase/client.js";
-import { installPerformanceTrace } from "../trace/performance-trace.js";
-import { escapeHtml } from "../utils/html.js";
-import { resolveLocalizedText } from "../content/localization.generated.js";
-import { resolveApprovedRuntimePage } from "../content/runtime-page-text.generated.js";
-import { createAssetResolver } from "./asset-runtime.js";
+// CD288: every file this page loads carries the same release tag, so a browser never mixes old and new files after a release. Change the tag in index.html, teacher.html and both entry modules together.
+import { getScene } from "../content/scenes.js?v=20261210-cd288";
+import { loadSession, saveSession, clearSession } from "../state/session.js?v=20261210-cd288";
+import { rpc as baseRpc } from "../supabase/client.js?v=20261210-cd288";
+import { installPerformanceTrace } from "../trace/performance-trace.js?v=20261210-cd288";
+import { escapeHtml } from "../utils/html.js?v=20261210-cd288";
+import { resolveLocalizedText } from "../content/localization.generated.js?v=20261210-cd288";
+import { resolveApprovedRuntimePage } from "../content/runtime-page-text.generated.js?v=20261210-cd288";
+import { createAssetResolver } from "./asset-runtime.js?v=20261210-cd288";
 
 const joinPanel = document.getElementById("joinPanel");
 const gamePanel = document.getElementById("gamePanel");
@@ -1182,4 +1183,4 @@ function stopPolling() {
 }
 
 // CA386: a pressed button stays down while its instruction is in flight and springs back once it has been executed.
-document.addEventListener("click",event=>{const button=event.target instanceof Element?event.target.closest("button"):null;if(!button)return;button.classList.add("is-pressed");const started=Date.now(),release=()=>{if(button.isConnected&&button.disabled&&Date.now()-started<15000){setTimeout(release,120);return}button.classList.remove("is-pressed")};setTimeout(release,220)},true);
+document.addEventListener("click",event=>{const button=event.target instanceof Element?event.target.closest("button"):null;if(!button)return;button.classList.add("is-pressed");const started=Date.now(),release=()=>{if(button.isConnected&&button.disabled&&Date.now()-started<15000){setTimeout(release,120);return}button.classList.remove("is-pressed");button.classList.add("is-released");setTimeout(()=>button.classList.remove("is-released"),500)};setTimeout(release,220)},true);
