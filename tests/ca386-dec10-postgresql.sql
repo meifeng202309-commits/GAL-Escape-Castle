@@ -61,6 +61,21 @@ begin
   if jsonb_array_length(state->'shared_photos')<>0 or jsonb_array_length(state->'shared_observations')<>0 then raise exception'Sender received her own copies';end if;
   if jsonb_array_length(state->'items')<>1 or jsonb_array_length(state->'observations')<1 then raise exception'Sender lost her own Pocket';end if;
   if (select count(*) from public.runtime_events where run_id=run_a and event_type='photo_shared')<>2 then raise exception'photo_shared evidence missing';end if;
+  if (select count(*) from public.runtime_events e where e.run_id=run_a and e.event_type='observation_shared' and e.actor_player_id=anna
+        and e.details->>'observation_key'='chapel_warning' and e.details->>'display_text_key'='act02.019'
+        and (e.details->>'received_by')::uuid in((g->>'player_id')::uuid,(l->>'player_id')::uuid))<>2
+    then raise exception'Per-recipient observation_shared evidence missing';end if;
+  -- CA387: the existing Teacher snapshot export carries the two actual rows, not only an aggregate.
+  state:=public.s10_export_session_snapshot('CA386DB','teacher-386',run_a);
+  if jsonb_array_length(state#>'{json,evidence,shared_observations}')<>2
+     or (select count(*) from jsonb_array_elements(state#>'{json,evidence,shared_observations}') x
+         where (x->>'shared_by')::uuid=anna and x->>'observation_key'='chapel_warning' and x->>'display_text_key'='act02.019'
+           and x->>'shared_at' is not null and (x->>'run_id')::uuid=run_a
+           and (x->>'received_by')::uuid in((g->>'player_id')::uuid,(l->>'player_id')::uuid))<>2
+     or (select count(distinct x->>'received_by') from jsonb_array_elements(state#>'{json,evidence,shared_observations}') x)<>2 then
+    raise exception'Snapshot export lost the shared observation rows: %',state#>'{json,evidence,shared_observations}';end if;
+  if jsonb_array_length(state#>'{json,evidence,shared_photos}')<>2 or jsonb_array_length(state#>'{json,evidence,observations}')<1 then raise exception'Snapshot export lost existing evidence';end if;
+  if (length(state->>'csv')-length(replace(state->>'csv','observation_shared','')))/length('observation_shared')<>2 then raise exception'Snapshot CSV does not carry the two observation_shared rows';end if;
 
   -- Slide 18: reuse while a game is running only interrupts on explicit request.
   receipt:=public.s11_reuse_room('CA386DB','teacher-386');
@@ -90,6 +105,8 @@ begin
   state:=public.s3_get_player_state('CA386DB',l->>'session_token');
   if (state->>'run_id')::uuid<>run_b or jsonb_array_length(state->'shared_photos')<>0 or jsonb_array_length(state->'shared_observations')<>0 then
     raise exception'Run A sharing leaked into Run B: %',state;end if;
+  if jsonb_array_length(public.s10_export_session_snapshot('CA386DB','teacher-386',run_b)#>'{json,evidence,shared_observations}')<>0 then raise exception'Run A shared observations leaked into the Run B snapshot';end if;
+  if jsonb_array_length(public.s10_export_session_snapshot('CA386DB','teacher-386',run_a)#>'{json,evidence,shared_observations}')<>2 then raise exception'Run A snapshot lost its shared observations after Run B started';end if;
 
   receipt:=public.s11_reuse_room('CA386DB','teacher-386',true);
   if receipt->>'action'<>'prepared' or (select status from public.game_runs where run_id=run_b)<>'interrupted' then raise exception'Explicit interrupt-and-reuse failed: %',receipt;end if;

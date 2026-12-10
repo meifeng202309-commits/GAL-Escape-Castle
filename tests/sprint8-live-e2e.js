@@ -6,6 +6,8 @@ async function completeSprint5(f){
  await sprint8Vote(f,['clock_a','clock_a','clock_c']);await sprint8Vote(f,['clock_c','clock_c','clock_b']);await rpc('s5_advance',auth(f,0));
  for(const [i,p_choice_id]of [[0,'main_gate'],[1,'west_tower'],[2,'compare']])await rpc('s5_submit_private_choice',{...auth(f,i),p_client_request_id:crypto.randomUUID(),p_choice_id});
  await rpc('s3_share_photo',{...auth(f,2),p_recipient_role:'GAL-B',p_source_item_key:'linda_closure_order',p_source_view:'front'});
+ f.sharedObservationCopies=0;for(const i of [0,1,2]){const shared=await rpc('s11_share_pocket_with_team',auth(f,i));f.sharedObservationCopies+=shared.new_observation_copies;const repeat=await rpc('s11_share_pocket_with_team',auth(f,i));assert(repeat.ok&&repeat.new_observation_copies===0&&repeat.new_photo_copies===0,'repeat team share created copies')}
+ assert(f.sharedObservationCopies>=2&&f.sharedObservationCopies%2===0,'fixture shared no real observation with both teammates');
  await sprint8Vote(f,['west_tower','west_tower','main_gate']);await rpc('s5_advance',auth(f,0));
  const s=await state(f);assert(s.state.phase_key==='complete','Sprint5 setup did not complete');
 }
@@ -33,6 +35,11 @@ async function main(){
  const finalState=await rpc('s8_get_finalization_state',{p_room_code:f.room,p_teacher_token:f.teacher});
  assert(result.json.header.export_schema_version==='1.1'&&finalState.export_schema_version===result.json.header.export_schema_version&&finalized.export_schema_version===result.json.header.export_schema_version,'schema-version authorities diverged');
  assert(result.json.header.session_integrity_verified,'canonical header invalid');
+ const ids=new Set(f.players.map(p=>p.player_id)),sharedRows=result.json.evidence.shared_observations,rowsOk=rows=>Array.isArray(rows)&&rows.length===f.sharedObservationCopies&&rows.every(x=>ids.has(x.shared_by)&&ids.has(x.received_by)&&x.shared_by!==x.received_by&&x.observation_key&&/^act\d/.test(x.display_text_key)&&x.shared_at)&&new Set(rows.map(x=>`${x.shared_by}.${x.observation_key}`)).size*2===rows.length;
+ assert(rowsOk(sharedRows),'completed export lost the actual shared-observation rows');
+ assert(result.csv.split('\n').filter(line=>line.includes('"observation_shared"')).length===f.sharedObservationCopies,'completed CSV does not carry one row per shared observation');
+ const snapshot=await rpc('s10_export_session_snapshot',{p_room_code:f.room,p_teacher_token:f.teacher,p_run_id:finalized.run_id});
+ assert(snapshot.snapshot_type==='final_snapshot'&&rowsOk(snapshot.json.evidence.shared_observations)&&Array.isArray(snapshot.json.evidence.shared_photos),'snapshot export lost the actual shared-observation rows');
  for(const key of ['early_choices','knowledge_provenance','discussion_transcript','votes','pressure_choices','teacher_overrides','behavior_validity'])assert(Array.isArray(result.json[key]),`missing ${key}`);
  assert(result.json.early_choices.length===3&&result.json.early_choices.every(x=>x.act1.locked_at&&x.act2_first_meeting.locked_at&&x.act4.locked_at),'early behavior evidence incomplete');
  const serialized=JSON.stringify(result.json);for(const secret of ['teacher_token','join_code','session_token','service_role','supabase_key'])assert(!serialized.toLowerCase().includes(secret),'secret-like export field found');
@@ -43,6 +50,8 @@ async function main(){
  await Promise.all(f.joins.map(p_join_code=>rpc('s1_join_player',{p_room_code:f.room,p_join_code})));
  const next=await rpc('s9_start_formal_game',{p_room_code:f.room,p_teacher_token:f.teacher,p_run_mode:mode});assert(next.run_id!==finalized.run_id,'completed run still blocks a new run');
  const prior=await rpc('s8_export_session',{p_room_code:f.room,p_teacher_token:f.teacher,p_run_id:finalized.run_id});assert(prior.json.header.run_id===finalized.run_id,'completed export was lost after next run start');
+ assert(rowsOk(prior.json.evidence.shared_observations),'completed export lost shared observations after next run start');
+ const nextSnapshot=await rpc('s10_export_session_snapshot',{p_room_code:f.room,p_teacher_token:f.teacher,p_run_id:next.run_id});assert(nextSnapshot.json.evidence.shared_observations.length===0,'previous-run shared observations leaked into the next run snapshot');
  console.log(`Sprint 8 ${mode.toUpperCase()} live E2E passed.`);
 }
 main().catch(e=>{console.error(e.stack||e);process.exitCode=1});

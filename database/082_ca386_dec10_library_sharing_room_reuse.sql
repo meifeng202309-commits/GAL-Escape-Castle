@@ -105,19 +105,21 @@ begin
         'source_item_key',shared.source_item_key,'source_view',shared.source_view,'share_action','share_all'),
       'valid',true);
   end loop;
-  with inserted as (
+  for shared in
     insert into public.s11_shared_observations(run_id,received_by,shared_by,observation_key,display_text_key)
     select g.run_id,r.player_id,sender.player_id,o.observation_key,o.display_text_key
     from public.s3_player_observations o
     join public.s1_room_players r on r.room_code=room and r.player_id<>sender.player_id
     where o.run_id=g.run_id and o.player_id=sender.player_id
     on conflict do nothing
-    returning 1
-  ) select count(*) into observation_count from inserted;
-  if observation_count>0 then
-    perform public.s3b_log_formal_event(g.run_id,'observations_shared',sender.player_id,'player',
-      jsonb_build_object('shared_rows',observation_count,'share_action','share_all'),'valid',true);
-  end if;
+    returning received_by,observation_key,display_text_key
+  loop
+    observation_count:=observation_count+1;
+    perform public.s3b_log_formal_event(g.run_id,'observation_shared',sender.player_id,'player',
+      jsonb_build_object('received_by',shared.received_by,'observation_key',shared.observation_key,
+        'display_text_key',shared.display_text_key,'share_action','share_all'),
+      'valid',true);
+  end loop;
   return jsonb_build_object('ok',true,'new_photo_copies',photo_count,'new_observation_copies',observation_count);
 end;
 $$;
@@ -155,6 +157,39 @@ end;
 $$;
 revoke all on function public.s3_get_player_state(text,text) from public;
 grant execute on function public.s3_get_player_state(text,text) to anon,authenticated;
+
+-- Research evidence: the exact shared-observation rows (sender, recipient,
+-- observation and canonical text key, time) are part of both existing export
+-- paths. Older runs simply export an empty list.
+alter function public.s10_export_session_snapshot(text,text,uuid) rename to s10_export_session_snapshot_pre082;
+revoke all on function public.s10_export_session_snapshot_pre082(text,text,uuid) from public,anon,authenticated;
+create function public.s10_export_session_snapshot(p_room_code text,p_teacher_token text,p_run_id uuid default null)
+returns jsonb language plpgsql security definer set search_path=public as $$
+declare result jsonb:=public.s10_export_session_snapshot_pre082(p_room_code,p_teacher_token,p_run_id);
+begin
+  return jsonb_set(result,'{json,evidence,shared_observations}',
+    (select coalesce(jsonb_agg(to_jsonb(x)order by x.shared_at,x.shared_by,x.received_by,x.observation_key),'[]')
+     from public.s11_shared_observations x where x.run_id=(result->>'run_id')::uuid),true);
+end;
+$$;
+revoke all on function public.s10_export_session_snapshot(text,text,uuid) from public;
+grant execute on function public.s10_export_session_snapshot(text,text,uuid) to anon,authenticated;
+
+alter function public.s8_export_session(text,text) rename to s8_export_session_pre082;
+revoke all on function public.s8_export_session_pre082(text,text) from public,anon,authenticated;
+create function public.s8_export_session(p_room_code text,p_teacher_token text)
+returns jsonb language plpgsql security definer set search_path=public as $$
+declare result jsonb:=public.s8_export_session_pre082(p_room_code,p_teacher_token);
+begin
+  return jsonb_set(result,'{json,evidence,shared_observations}',
+    (select coalesce(jsonb_agg(jsonb_build_object('received_by',x.received_by,'shared_by',x.shared_by,
+        'observation_key',x.observation_key,'display_text_key',x.display_text_key,'shared_at',x.shared_at)
+        order by x.shared_at,x.shared_by,x.received_by,x.observation_key),'[]')
+     from public.s11_shared_observations x where x.run_id=(result#>>'{json,header,run_id}')::uuid),true);
+end;
+$$;
+revoke all on function public.s8_export_session(text,text) from public;
+grant execute on function public.s8_export_session(text,text) to anon,authenticated;
 
 -- 3. Room reuse --------------------------------------------------------------
 create function public.s11_reuse_room(p_room_code text,p_teacher_token text,p_interrupt_active boolean default false)

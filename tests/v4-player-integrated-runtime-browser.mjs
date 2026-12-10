@@ -336,6 +336,13 @@ async function ca386Dec10Gate(browser,base){
       assert((await share.textContent()).includes("把我搜集的信息/物品分享给同伴"),"Share button wording differs from the Teacher text");
       await refresh(page);await refresh(page);await share.click();await page.locator("#pocketMount [data-share-all-done]").waitFor();
       assert(calls.length===1&&calls[0].name==="s11_share_pocket_with_team"&&!("p_recipient_role"in calls[0].body),`Share-all did not send exactly one team share: ${calls.length}`);
+      // CA387: a repeat with unchanged Pocket markup must leave the same button usable, with one request per press.
+      const again=page.locator("#pocketMount [data-share-all]");assert(await again.isEnabled(),"Share-all button stayed disabled after the first share");
+      await refresh(page);const marked=await again.evaluate(node=>{node.dataset.ca387="same";return true});
+      await again.click();await page.waitForFunction(()=>{const node=document.querySelector("#pocketMount [data-share-all]");return node&&!node.disabled});
+      assert(calls.length===2&&marked&&await again.getAttribute("data-ca387")==="same","Repeat share did not send exactly one more request on the unchanged button");
+      await refresh(page);await again.click();await page.waitForFunction(()=>{const node=document.querySelector("#pocketMount [data-share-all]");return node&&!node.disabled});
+      assert(calls.length===3&&await page.locator("#pocketMount [data-share-all-done]").count()===1,"Share-all is not repeatable or duplicated its confirmation");
       assert(await page.locator("#pocketMount [data-select-pocket-item]").count()===3,"Received items are not listed with own items");
       await page.locator('#pocketMount [data-select-pocket-item="shared:copy-1"]').click();
       const diary=page.locator('#pocketMount .pocket-item-detail[data-pocket-item="anna_servant_diary"]');await diary.waitFor();
@@ -344,7 +351,7 @@ async function ca386Dec10Gate(browser,base){
       const note=page.locator('#pocketMount .pocket-item-detail[data-pocket-item="gitte_number_note"]');await note.waitFor();
       assert(await note.locator('img[data-pocket-asset="prop_gitte_number_note_back"]').count()===1&&await note.locator("[data-flip-item]").count()===0,"Received note copy is not the shared view or can be flipped by the recipient");
       assert((await page.locator('#pocketMount [data-shared-observation="chapel_warning"]').textContent()).includes(catalog["act02.019"].nl),"Received observation text is missing");
-      result.slides11and14={singleShareButton:true,noDiscussionNeeded:true,receivedLikeOwn:true,receivedObservation:true};
+      result.slides11and14={singleShareButton:true,repeatShareUsable:true,noDiscussionNeeded:true,receivedLikeOwn:true,receivedObservation:true};
     }finally{await context.close()}}
   // Slide 18: one "Reuse this room" button; no separate prepare-next-run button; a running game is never stopped silently.
   {const state=createPilotState("act10"),context=await browser.newContext({viewport:{width:1366,height:768}}),teacher=await context.newPage(),calls=[];try{
