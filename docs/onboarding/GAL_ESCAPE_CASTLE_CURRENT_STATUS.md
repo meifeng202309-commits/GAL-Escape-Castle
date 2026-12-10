@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-10T14:29:06Z
+> Last refreshed: 2026-12-10T14:45:09Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-387 — Dec10 concentrated review, two focused sharing residuals
-CURRENT_GATE          = CA387_CD_SHARE_REPEAT_AND_EXPORT_CLOSURE / NO_PRODUCTION_GO
-CURRENT_OWNER         = CD — two bounded sharing corrections
-NEXT_REQUIRED_ACTION  = CD restore repeated share button availability and include actual shared observation rows in existing snapshot/completed exports; focused tests and one handoff to CA. Other Dec10 changes accepted for bounded source scope. No GA or production authorization; DB082 first then Pages after separate Teacher go.
+CURRENT_SPRINT        = CA-388 — Dec10 focused closures accepted
+CURRENT_GATE          = CA388_SOURCE_ACCEPTED / WAIT_TEACHER_DB082_AND_PAGES_GO
+CURRENT_OWNER         = Teacher — bounded DB082 and Pages release decision
+NEXT_REQUIRED_ACTION  = Teacher decide DB082 then six exact d22d460f Pages files. CA coordinate authorized DB phase (CD lacks hosted access), verify no active human play and recovery/baseline, then CD publish. No further debug gate; actual live acceptance pending.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
