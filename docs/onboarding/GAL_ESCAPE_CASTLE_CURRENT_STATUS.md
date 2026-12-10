@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-10T16:44:04Z
+> Last refreshed: 2026-12-10T16:56:29Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-393 — Teacher approves CD288 Pages release
-CURRENT_GATE          = CA393_TEACHER_PAGES_GO / CD_EXECUTION
-CURRENT_OWNER         = CD — five-file Pages release
-NEXT_REQUIRED_ACTION  = CD confirm no live human game, baseline/recovery, publish five exact 9c4e7a64 files together and return release receipt to CA. No DB or other changes.
+CURRENT_SPRINT        = CA-394 — CD288 five-file Pages release verified
+CURRENT_GATE          = CA394_PRODUCTION_RELEASE_VERIFIED / WAIT_TEACHER_LIVE_ACCEPTANCE
+CURRENT_OWNER         = Teacher — next human trial
+NEXT_REQUIRED_ACTION  = Teacher force-refresh four windows and test key appearance/Anna diary plus remaining Dec10 trial. Pages 37ce42e five exact reviewed files and Actions verified; CD public HTTP/mock browser PASS; human/real backend acceptance pending. DB082 unchanged; no further CD/GA work.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
