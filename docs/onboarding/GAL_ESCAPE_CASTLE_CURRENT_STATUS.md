@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-10T15:35:59Z
+> Last refreshed: 2026-12-10T16:42:46Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-391 — Dec10 DB082 and Pages release verified
-CURRENT_GATE          = CA391_PRODUCTION_RELEASE_VERIFIED / WAIT_TEACHER_LIVE_ACCEPTANCE
-CURRENT_OWNER         = Teacher — next human trial
-NEXT_REQUIRED_ACTION  = Teacher may start normal human trial. Pages a38e8b71 six exact reviewed files and Actions verified; DB082 manually applied and structurally verified (history 081, never rerun). CD public HTTP/mock smoke PASS; real production game/RPC/export acceptance pending. No further CD or GA task.
+CURRENT_SPRINT        = CA-392 — CD288 strong keys and cache tag accepted
+CURRENT_GATE          = CA392_SOURCE_ACCEPTED / WAIT_TEACHER_PAGES_GO
+CURRENT_OWNER         = Teacher — five-file Pages release decision
+NEXT_REQUIRED_ACTION  = Teacher decide five-file Pages release from 9c4e7a64; CD preflight no live game/baseline/recovery then publish if authorized. No DB change or further source work. Production a38e8b71; actual visual/cache acceptance pending.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
