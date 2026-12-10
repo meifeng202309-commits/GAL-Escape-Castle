@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-10T13:31:33Z
+> Last refreshed: 2026-12-10T14:29:06Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-386 — Dec10 Teacher bug report assigned to CD
-CURRENT_GATE          = CA386_CD_DEBUG_SOURCE_WORK / NO_PRODUCTION_GO
-CURRENT_OWNER         = CD — Dec10 report
-NEXT_REQUIRED_ACTION  = CD read original Dec10 PPTX including screenshots; diagnose, implement and test one consolidated package, return to CA. Upload verified at aa0925fb; CA has not inspected slides. No production authorization.
+CURRENT_SPRINT        = CA-387 — Dec10 concentrated review, two focused sharing residuals
+CURRENT_GATE          = CA387_CD_SHARE_REPEAT_AND_EXPORT_CLOSURE / NO_PRODUCTION_GO
+CURRENT_OWNER         = CD — two bounded sharing corrections
+NEXT_REQUIRED_ACTION  = CD restore repeated share button availability and include actual shared observation rows in existing snapshot/completed exports; focused tests and one handoff to CA. Other Dec10 changes accepted for bounded source scope. No GA or production authorization; DB082 first then Pages after separate Teacher go.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
