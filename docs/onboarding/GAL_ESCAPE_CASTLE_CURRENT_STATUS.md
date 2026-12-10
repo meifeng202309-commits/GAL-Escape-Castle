@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-09T13:40:14Z
+> Last refreshed: 2026-12-10T13:31:33Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-385 — Dec08 Pages release verified
-CURRENT_GATE          = CA385_PAGES_RELEASE_VERIFIED / WAIT_TEACHER_LIVE_ACCEPTANCE
-CURRENT_OWNER         = Teacher — next human trial
-NEXT_REQUIRED_ACTION  = Teacher may start next normal human trial; check Dec08 six-slide package and deferred discovery waiting. Production 6b514c74 verified exact three reviewed blobs and Pages workflow; CD public HTTP/mock checks PASS, actual interactive game/Teacher console/audio NOT_RUN. No further CD or GA task.
+CURRENT_SPRINT        = CA-386 — Dec10 Teacher bug report assigned to CD
+CURRENT_GATE          = CA386_CD_DEBUG_SOURCE_WORK / NO_PRODUCTION_GO
+CURRENT_OWNER         = CD — Dec10 report
+NEXT_REQUIRED_ACTION  = CD read original Dec10 PPTX including screenshots; diagnose, implement and test one consolidated package, return to CA. Upload verified at aa0925fb; CA has not inspected slides. No production authorization.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
