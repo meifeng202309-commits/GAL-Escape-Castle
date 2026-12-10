@@ -1,6 +1,6 @@
-import { rpc as baseRpc } from "../supabase/client.js";
-import { installPerformanceTrace } from "../trace/performance-trace.js";
-import { escapeHtml } from "../utils/html.js";
+import { rpc as baseRpc } from "../supabase/client.js?v=20261210-cd288";
+import { installPerformanceTrace } from "../trace/performance-trace.js?v=20261210-cd288";
+import { escapeHtml } from "../utils/html.js?v=20261210-cd288";
 
 const roomCodeInput = document.getElementById("roomCode");
 const teacherTokenInput = document.getElementById("teacherToken");
@@ -489,4 +489,4 @@ anchorStage.addEventListener('pointerup',()=>anchorStart=null);
 saveAnchorButton.addEventListener('click',async()=>{if(!anchorDraft){anchorStatus.textContent='Draw an anchor first.';return}try{await runButtonAction(saveAnchorButton,anchorStatus,async()=>{const anchors=[...anchorCandidate.anchors.filter(a=>a.anchor_name!==anchorDraft.anchor_name),anchorDraft];await rpc('asset_manager_save_anchors',{p_teacher_token:teacherTokenInput.value.trim(),p_asset_id:anchorCandidate.id,p_ui_anchors:anchors});anchorCandidate.anchors=anchors;anchorStatus.textContent='Anchor saved.';await loadAssets()})}catch{}});
 
 // CA386: a pressed button stays down while its instruction is in flight and springs back once it has been executed.
-document.addEventListener("click",event=>{const button=event.target instanceof Element?event.target.closest("button"):null;if(!button)return;button.classList.add("is-pressed");const started=Date.now(),release=()=>{if(button.isConnected&&button.disabled&&Date.now()-started<15000){setTimeout(release,120);return}button.classList.remove("is-pressed")};setTimeout(release,220)},true);
+document.addEventListener("click",event=>{const button=event.target instanceof Element?event.target.closest("button"):null;if(!button)return;button.classList.add("is-pressed");const started=Date.now(),release=()=>{if(button.isConnected&&button.disabled&&Date.now()-started<15000){setTimeout(release,120);return}button.classList.remove("is-pressed");button.classList.add("is-released");setTimeout(()=>button.classList.remove("is-released"),500)};setTimeout(release,220)},true);

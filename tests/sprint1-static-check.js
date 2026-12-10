@@ -47,11 +47,11 @@ for (const fn of requiredFunctions) {
 const student = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const teacher = fs.readFileSync(path.join(root, "teacher.html"), "utf8");
 
-if (!student.includes('type="module" src="./src/game/app.js"')) {
+if (!/type="module" src="\.\/src\/game\/app\.js(\?v=[\w-]+)?"/.test(student)) {
   throw new Error("Student page is not wired to src/game/app.js");
 }
 
-if (!teacher.includes('type="module" src="./src/teacher/teacher-console.js"')) {
+if (!/type="module" src="\.\/src\/teacher\/teacher-console\.js(\?v=[\w-]+)?"/.test(teacher)) {
   throw new Error("Teacher page is not wired to src/teacher/teacher-console.js");
 }
 

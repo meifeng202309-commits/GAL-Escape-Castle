@@ -283,6 +283,7 @@ async function ca386Dec10Gate(browser,base){
       const vote=page.locator("#voteArea [data-vote-id]").first();await vote.waitFor();
       assert(await page.locator("#voteArea").evaluate(node=>Boolean(node.closest(".v4-action-region"))&&!node.closest(".v4-discussion-region")),"Final vote is not in the Action region");
       const style=await vote.evaluate(node=>getComputedStyle(node).boxShadow);assert(style&&style!=="none","Buttons have no raised 3D edge");
+      assert(/0px 8px 0px 0px/.test(style)&&await vote.evaluate(node=>getComputedStyle(node).marginBottom)==="8px","Buttons do not show the strong 8px key edge");
       result.slides2and13={scrollIndependent:true,voteInAction:true,raisedButtons:true};
     }finally{await context.close()}}
   // Slide 2b: a pressed button stays down while its request is in flight and springs back when it has been executed.
@@ -292,7 +293,7 @@ async function ca386Dec10Gate(browser,base){
       await page.route("**/rest/v1/rpc/s3b_complete_foldback",async route=>{await held;return route.fulfill({status:400,contentType:"application/json",body:JSON.stringify({message:"Synthetic failure"})})});
       const button=page.locator('#sprint3bActions [data-s3b-rpc="s3b_complete_foldback"]');await button.waitFor();await button.click();
       await page.waitForTimeout(500);
-      assert(await button.evaluate(node=>node.classList.contains("is-pressed")&&getComputedStyle(node).transform!=="none"&&getComputedStyle(node).transform!=="matrix(1, 0, 0, 1, 0, 0)"),"Button did not stay pressed while the instruction was in flight");
+      assert(await button.evaluate(node=>node.classList.contains("is-pressed")&&getComputedStyle(node).transform!=="none"&&getComputedStyle(node).transform==="matrix(1, 0, 0, 1, 0, 8)"),"Button did not stay pressed while the instruction was in flight");
       release();await page.waitForFunction(()=>!document.querySelector('#sprint3bActions [data-s3b-rpc="s3b_complete_foldback"]')?.classList.contains("is-pressed"),null,{timeout:4000});
       result.slide2b={pressedWhileInFlight:true,releasedWhenExecuted:true};
     }finally{await context.close()}}

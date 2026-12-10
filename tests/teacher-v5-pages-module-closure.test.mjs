@@ -21,7 +21,7 @@ function moduleImports(source) {
 }
 
 function resolveImport(importer, specifier) {
-  const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(importer), specifier));
+  const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(importer), specifier.replace(/\?.*$/, "")));
   return path.posix.extname(resolved) ? resolved : `${resolved}.js`;
 }
 
