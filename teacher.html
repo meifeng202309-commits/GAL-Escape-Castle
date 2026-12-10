@@ -40,10 +40,6 @@
         <h2>课程结束 / 导出与重置 · SESSIE AFRONDEN / EXPORT EN HERSTEL</h2>
         <div class="button-row teacher-export-row"><button id="exportCurrentSnapshotButton" type="button" disabled>导出当前快照 / Huidige snapshot exporteren</button><span id="currentExportStatus" class="status muted" aria-live="polite">Last export: —</span></div>
         <div class="button-row teacher-final-export-row"><select id="exportRunSelect" aria-label="Completed run to export" hidden></select><button id="exportSessionButton" class="secondary" type="button" disabled>Export final session</button></div>
-        <hr>
-        <p class="muted teacher-run-isolation-note">Preparing the next run preserves prior test rows, closes an active run if needed, and expires all Player sessions. For an existing room, Watch/Reconnect first, then use this action.</p>
-        <div class="button-row"><button id="clearRoomButton" class="danger" type="button" disabled>准备下一场 / Volgende run voorbereiden</button></div>
-        <p id="clearRoomStatus" class="status muted" aria-live="polite"></p>
       </section>
 
       <details class="panel collapsed teacher-recovery-panel">
@@ -97,7 +93,7 @@ inspect|Inspect before deciding</textarea></label>
         <label>Gitte join code <input id="codeGitte" autocomplete="off" placeholder="Give to GAL-A"></label><label>Anna join code <input id="codeAnna" autocomplete="off" placeholder="Give to GAL-B"></label><label>Linda join code <input id="codeLinda" autocomplete="off" placeholder="Give to GAL-C"></label>
         <label>Run mode<select id="runMode"><option value="normal">NORMAL</option><option value="audit">AUDIT</option></select></label>
       </div>
-      <div class="button-row"><button id="createRoomButton">Create room</button><button id="watchButton" class="secondary">Watch / Reconnect room</button></div>
+      <div class="button-row"><button id="createRoomButton">Create room</button><button id="watchButton" class="secondary">Reuse this room</button></div>
       <p id="teacherStatus" class="status muted" aria-live="polite"></p>
       <div class="teacher-start-dock"><button id="startRunButton" type="button" disabled>开始正式游戏 / Formeel spel starten</button><p id="startRunStatus" class="status muted" aria-live="polite"></p></div>
     </section>

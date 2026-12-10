@@ -7,8 +7,8 @@ export const APPROVED_RUNTIME_PAGE_TEXT = {
     "zh": "你在冰冷的地板上醒来，发现自己身处一间破旧的房间。\n现在是23:47，手机显示没有信号。\n桌上的旧日记封面写着“M. DE WIT — 1897”。\n门旁铜牌写着“东侧客房区”，牌下还有一句警告：“夜钟响过后，大厅的外部入口会从内部封闭。”\n请先观察房间，再在 Action 区选择你想检查的东西。"
   },
   "runtime.page.v1.002": {
-    "nl": "Je opent het oude dagboek van een bediende op tafel en leest:\n‘Rond middernacht worden de oude verwarmingsgangen weer warm. De slangen verlaten de lagere tunnels.’\nDit is een aanwijzing uit het dagboek. Onthoud ze.\nKlik op Doorgaan bij Action om verder te gaan.",
-    "zh": "你打开桌上的旧仆人日记，看到其中写着：\n“接近午夜时，旧暖气通道会再次变暖。蛇会离开地下通道。”\n这是日记中留下的线索，请记住它。\n请点击 Action 区的“继续”，进入下一步。"
+    "nl": "Je opent het oude dagboek van een bediende op tafel en leest:\n‘Rond middernacht worden de oude verwarmingsgangen weer warm. De slangen verlaten de lagere tunnels.’\nOp een andere bladzijde staat: ‘Gelukkig kon ik de bibliotheek in vluchten, anders was ik vandaag zeker…’\nKlik op Doorgaan bij Action om verder te gaan.",
+    "zh": "你打开桌上的旧仆人日记，看到其中写着：\n“接近午夜时，旧暖气通道会再次变暖。蛇会离开地下通道。”\n在另一页上写着：“幸亏逃进了图书馆，否则我今天必然会…”\n请点击 Action 区的“继续”，进入下一步。"
   },
   "runtime.page.v1.003": {
     "nl": "Je onderzoekt de houten deur en ontdekt dat je het slot van binnenuit kunt openen.\nOp de achterkant van het slot staan oude krassen. Naast de deur wijst een bordje ‘Bibliotheek — centrale gang’ aan.\nOnthoud deze aanwijzing over de weg naar de bibliotheek.\nKlik op Doorgaan bij Action om verder te gaan.",
