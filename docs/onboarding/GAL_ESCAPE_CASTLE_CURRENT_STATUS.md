@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-11T16:28:32Z
+> Last refreshed: 2026-12-11T16:37:05Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-397 — CD292 concentrated review; one alarm lifecycle residual
-CURRENT_GATE          = CA397_FAIL / BOUNDED_CD_CORRECTION / NO_PRODUCTION_RELEASE
-CURRENT_OWNER         = CD — close CA397-01 alarm session-exit residual
-NEXT_REQUIRED_ACTION  = CD correct alarm exit/expired-session and pending-start lifecycle only; return exact-head focused evidence to CA. Migration083 and Pages HOLD. CA+CD only, no GA.
+CURRENT_SPRINT        = CA-398 — CD292 source accepted with Teacher residual waiver
+CURRENT_GATE          = CA398_SOURCE_ACCEPTED_WITH_TEACHER_WAIVER / WAIT_TEACHER_RELEASE_APPROVAL
+CURRENT_OWNER         = Teacher — decide coordinated DB083 and Pages production release
+NEXT_REQUIRED_ACTION  = CA397-01 accepted residual, no fix required. CD stop correction; Teacher decide DB083 first and six reviewed Pages files afterward. No production authorization yet. CA+CD only, no GA.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
