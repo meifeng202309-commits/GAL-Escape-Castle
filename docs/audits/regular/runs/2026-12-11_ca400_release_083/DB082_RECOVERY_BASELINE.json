@@ -1,0 +1,32 @@
+[
+  {
+    "signature": "s10_export_session_snapshot(text,text,uuid)",
+    "definition": "CREATE OR REPLACE FUNCTION public.s10_export_session_snapshot(p_room_code text, p_teacher_token text, p_run_id uuid DEFAULT NULL::uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\r\ndeclare result jsonb:=public.s10_export_session_snapshot_pre082(p_room_code,p_teacher_token,p_run_id);\r\nbegin\r\n  return jsonb_set(result,'{json,evidence,shared_observations}',\r\n    (select coalesce(jsonb_agg(to_jsonb(x)order by x.shared_at,x.shared_by,x.received_by,x.observation_key),'[]')\r\n     from public.s11_shared_observations x where x.run_id=(result->>'run_id')::uuid),true);\r\nend;\r\n$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+  },
+  {
+    "signature": "s3b_get_player_state(text,text)",
+    "definition": "CREATE OR REPLACE FUNCTION public.s3b_get_player_state(p_room_code text, p_session_token text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\r\ndeclare result jsonb;\r\nbegin\r\n  result:=public.s3b_get_player_state_pre081(p_room_code,p_session_token);\r\n  return jsonb_set(result,'{act4_revealed}','[]'::jsonb,true);\r\nend$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+  },
+  {
+    "signature": "s5_get_discussion_state(text,text)",
+    "definition": "CREATE OR REPLACE FUNCTION public.s5_get_discussion_state(p_room_code text, p_session_token text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\r\ndeclare result jsonb;\r\nbegin\r\n  result:=public.s5_get_discussion_state_pre081(p_room_code,p_session_token);\r\n  return jsonb_set(result,'{initial_choices}','[]'::jsonb,true);\r\nend$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+  },
+  {
+    "signature": "s5_get_player_state(text,text)",
+    "definition": "CREATE OR REPLACE FUNCTION public.s5_get_player_state(p_room_code text, p_session_token text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\r\nbegin\r\n  return jsonb_set(public.s5_get_player_state_pre081(p_room_code,p_session_token),'{private_choices_revealed}','[]'::jsonb,true);\r\nend$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+  },
+  {
+    "signature": "s8_export_session(text,text)",
+    "definition": "CREATE OR REPLACE FUNCTION public.s8_export_session(p_room_code text, p_teacher_token text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\r\ndeclare result jsonb:=public.s8_export_session_pre082(p_room_code,p_teacher_token);\r\nbegin\r\n  return jsonb_set(result,'{json,evidence,shared_observations}',\r\n    (select coalesce(jsonb_agg(jsonb_build_object('received_by',x.received_by,'shared_by',x.shared_by,\r\n        'observation_key',x.observation_key,'display_text_key',x.display_text_key,'shared_at',x.shared_at)\r\n        order by x.shared_at,x.shared_by,x.received_by,x.observation_key),'[]')\r\n     from public.s11_shared_observations x where x.run_id=(result#>>'{json,header,run_id}')::uuid),true);\r\nend;\r\n$function$\n",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+  }
+]
