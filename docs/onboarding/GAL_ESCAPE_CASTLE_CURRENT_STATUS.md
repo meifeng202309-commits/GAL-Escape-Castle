@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-11T16:38:30Z
+> Last refreshed: 2026-12-11T16:46:00Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-399 — production release approved; live-player preflight pending
-CURRENT_GATE          = CA399_RELEASE_APPROVED / WAIT_NO_HUMAN_PLAY_CONFIRMATION
-CURRENT_OWNER         = Teacher — confirm ROOM-2 heartbeat is not ongoing human play
-NEXT_REQUIRED_ACTION  = Teacher approved DB083 + six reviewed Pages files. One recent ROOM-2 player heartbeat; confirm no ongoing human play, then CA resumes DB phase and hands CD Pages after verification. No production mutation yet. No GA.
+CURRENT_SPRINT        = CA-401 — DB083 deployed and verified; approved Pages handoff
+CURRENT_GATE          = CA401_DB083_PASS / PAGES_RELEASE_GO
+CURRENT_OWNER         = CD — publish six exact approved Pages files
+NEXT_REQUIRED_ACTION  = DB083 applied and verified, history 20261211164553; Teacher confirms no human play. CD publish six exact files from e853c794 and return release evidence to CA; no DB re-run or GA.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
@@ -38,11 +38,11 @@ VA art/provenance work on Teacher-approved Option C (2026-11-25) complete locall
 
 ## 2. Action Log checkpoints
 
-GA has completed its latest checkpoint through GA-100. CA's latest newer actions remain discoverable through its Action Log / agent-comms; the pointers below are checkpoint markers, not a claim that later actions do not exist.
+GA checkpoint GA-100 retained. CA checkpoint CA-400 reconciles CA391–400: Dec10 releases closed, Dec11 source accepted with Teacher waiver, DB release approved and recovery baseline captured; current CA401 DB verified, Pages handoff CD. Earlier stale checkpoint pointer superseded; details in Action Logs.
 
 ```text
 GA_CHECKPOINT = GA-100
-CA_CHECKPOINT = CA-350
+CA_CHECKPOINT = CA-400
 CD_CHECKPOINT = CD-280
 VA_CHECKPOINT = NONE
 ISA_CHECKPOINT = NONE
