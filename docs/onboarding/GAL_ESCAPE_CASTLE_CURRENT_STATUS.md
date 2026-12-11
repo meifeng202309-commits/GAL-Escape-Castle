@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-11T16:46:00Z
+> Last refreshed: 2026-12-11T16:56:32Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-401 — DB083 deployed and verified; approved Pages handoff
-CURRENT_GATE          = CA401_DB083_PASS / PAGES_RELEASE_GO
-CURRENT_OWNER         = CD — publish six exact approved Pages files
-NEXT_REQUIRED_ACTION  = DB083 applied and verified, history 20261211164553; Teacher confirms no human play. CD publish six exact files from e853c794 and return release evidence to CA; no DB re-run or GA.
+CURRENT_SPRINT        = CA-402 — CD292 production release reconciled; human trial GO
+CURRENT_GATE          = CA402_RELEASE_COMPLETE / HUMAN_TRIAL_GO
+CURRENT_OWNER         = Teacher — next normal human trial
+NEXT_REQUIRED_ACTION  = DB083 verified; Pages 3bac9830 exact six files and Actions 48829348230 success. Teacher refresh all clients and start next normal human trial; report concrete defects. Real game and audio NOT_RUN. No GA.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
@@ -38,7 +38,7 @@ VA art/provenance work on Teacher-approved Option C (2026-11-25) complete locall
 
 ## 2. Action Log checkpoints
 
-GA checkpoint GA-100 retained. CA checkpoint CA-400 reconciles CA391–400: Dec10 releases closed, Dec11 source accepted with Teacher waiver, DB release approved and recovery baseline captured; current CA401 DB verified, Pages handoff CD. Earlier stale checkpoint pointer superseded; details in Action Logs.
+GA checkpoint GA-100 retained. CA checkpoint CA-400 reconciles CA391–400: Dec10 releases closed, Dec11 source accepted with Teacher waiver, DB release approved and recovery baseline captured; CA402 DB and Pages verified, human trial Teacher. Earlier stale checkpoint pointer superseded; details in Action Logs.
 
 ```text
 GA_CHECKPOINT = GA-100
