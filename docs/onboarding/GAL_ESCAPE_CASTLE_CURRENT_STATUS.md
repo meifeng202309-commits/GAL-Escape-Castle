@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-11T14:23:23Z
+> Last refreshed: 2026-12-11T14:34:54Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-395 — Dec11 original report intake and render-first analysis
-CURRENT_GATE          = CA395_ORIGINAL_PPTX_UPLOAD_PENDING / ANALYSIS_ONLY / NO_IMPLEMENTATION_GO
-CURRENT_OWNER         = Teacher — original PPTX upload; then CD read-only analysis
-NEXT_REQUIRED_ACTION  = Upload unchanged 11 Dec bugs report.pptx to docs/reports/remediation/ui/; CD verify/render all 8 slides, answer questions and propose bilingual Runtime and flow changes. Teacher approves before any debugging. CA+CD only, no GA.
+CURRENT_SPRINT        = CA-396 — Dec11 original PPTX verified; render-first analysis assigned
+CURRENT_GATE          = CA396_ORIGINAL_VERIFIED / CD_ANALYSIS_ONLY / NO_IMPLEMENTATION_GO
+CURRENT_OWNER         = CD — render all eight slides and respond to Teacher
+NEXT_REQUIRED_ACTION  = CD follow CA395/396: render verified original, analyze and answer all questions, propose flow and bilingual Runtime; return consolidated response for Teacher approval before Debug. CA+CD only, no GA.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
