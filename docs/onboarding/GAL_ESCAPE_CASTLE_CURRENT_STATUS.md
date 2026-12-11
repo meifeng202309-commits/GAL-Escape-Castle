@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-11T14:34:54Z
+> Last refreshed: 2026-12-11T16:28:32Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-396 — Dec11 original PPTX verified; render-first analysis assigned
-CURRENT_GATE          = CA396_ORIGINAL_VERIFIED / CD_ANALYSIS_ONLY / NO_IMPLEMENTATION_GO
-CURRENT_OWNER         = CD — render all eight slides and respond to Teacher
-NEXT_REQUIRED_ACTION  = CD follow CA395/396: render verified original, analyze and answer all questions, propose flow and bilingual Runtime; return consolidated response for Teacher approval before Debug. CA+CD only, no GA.
+CURRENT_SPRINT        = CA-397 — CD292 concentrated review; one alarm lifecycle residual
+CURRENT_GATE          = CA397_FAIL / BOUNDED_CD_CORRECTION / NO_PRODUCTION_RELEASE
+CURRENT_OWNER         = CD — close CA397-01 alarm session-exit residual
+NEXT_REQUIRED_ACTION  = CD correct alarm exit/expired-session and pending-start lifecycle only; return exact-head focused evidence to CA. Migration083 and Pages HOLD. CA+CD only, no GA.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
