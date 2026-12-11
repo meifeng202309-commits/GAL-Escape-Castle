@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-11T16:37:05Z
+> Last refreshed: 2026-12-11T16:38:30Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-398 — CD292 source accepted with Teacher residual waiver
-CURRENT_GATE          = CA398_SOURCE_ACCEPTED_WITH_TEACHER_WAIVER / WAIT_TEACHER_RELEASE_APPROVAL
-CURRENT_OWNER         = Teacher — decide coordinated DB083 and Pages production release
-NEXT_REQUIRED_ACTION  = CA397-01 accepted residual, no fix required. CD stop correction; Teacher decide DB083 first and six reviewed Pages files afterward. No production authorization yet. CA+CD only, no GA.
+CURRENT_SPRINT        = CA-399 — production release approved; live-player preflight pending
+CURRENT_GATE          = CA399_RELEASE_APPROVED / WAIT_NO_HUMAN_PLAY_CONFIRMATION
+CURRENT_OWNER         = Teacher — confirm ROOM-2 heartbeat is not ongoing human play
+NEXT_REQUIRED_ACTION  = Teacher approved DB083 + six reviewed Pages files. One recent ROOM-2 player heartbeat; confirm no ongoing human play, then CA resumes DB phase and hands CD Pages after verification. No production mutation yet. No GA.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
