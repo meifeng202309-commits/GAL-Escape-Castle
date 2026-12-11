@@ -1413,7 +1413,7 @@ export const LOCALIZATION_CATALOG = {
     "displayPolicy": "bilingual",
     "englishMaster": "A line of text appears on a stone in the wall: West Tower, way out.",
     "nl": "Op een steen in de muur verschijnt een regel tekst: WESTTOREN → UITWEG",
-    "zh": "一行字出现在石墙里的石头上：西塔出路"
+    "zh": "一行字出现在石墙里的石头上：西塔 → 出路"
   },
   "act07.018": {
     "textType": "static",
@@ -2555,6 +2555,97 @@ export const LOCALIZATION_CATALOG = {
     "englishMaster": "Shared with your team-mates.",
     "nl": "Gedeeld met je teamgenoten.",
     "zh": "已分享给同伴。"
+  },
+  "runtime.act1.explore_more_or_continue": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "Examine another clue, or click Continue in Action to go on.",
+    "nl": "Onderzoek nog een aanwijzing of klik op Doorgaan bij Action om verder te gaan.",
+    "zh": "研究其他线索或者点击 Action 区的“继续”，进入下一步。"
+  },
+  "runtime.act6.first_tie_voice": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "A cold voice mocks: 'Three girls, three questions. I said: one question.'",
+    "nl": "Een koude stem spot: ‘Drie meisjes, drie vragen. Ik zei: één vraag.’",
+    "zh": "一个冰冷的声音嘲笑道：“三个女孩，三个问题。我说过，只能问一个。”"
+  },
+  "runtime.act6.second_tie_warning": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "If you cannot decide again, the portrait will not wait any longer.",
+    "nl": "Als jullie weer niet kunnen kiezen, wacht het portret niet langer.",
+    "zh": "如果你们再次无法决定，肖像将不再等待。"
+  },
+  "runtime.act6.second_tie_fallback": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "Twice there was no majority. The portrait no longer waits and decides for you:",
+    "nl": "Twee keer kwam er geen meerderheid. Het portret wacht niet langer en beslist voor jullie:",
+    "zh": "你们两次都没有形成多数票。肖像不再等待，替你们做了决定："
+  },
+  "runtime.act7.tie_no_clock_touched": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "Three players, three clocks. You touch none of the clocks.",
+    "nl": "Drie spelers, drie klokken. Jullie raken geen enkele klok aan.",
+    "zh": "三个人，三只钟。你们没有触碰任何一只钟。"
+  },
+  "runtime.act8.first_choices_differ": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "Your first choices differ; the route has not been decided yet. Discuss in Discussion: head for the Main Gate, or try the West Tower route? After the discussion you vote in Action. Everyone follows the choice of the majority.",
+    "nl": "Jullie eerste keuzes zijn niet gelijk; de route is nog niet beslist. Overleg bij Discussion: naar de Hoofdpoort, of de route via de Westtoren? Na de bespreking stemmen jullie bij Action. Iedereen volgt de keuze van de meerderheid.",
+    "zh": "你们的初步选择不一致，路线还没有决定。请在 Discussion 区讨论：前往主门，还是尝试西塔路线？讨论结束后在 Action 区投票，所有人按照多数票的选择行动。"
+  },
+  "runtime.act8.unanimous_main_gate": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "All three of you chose the same: the Main Gate. No vote is needed.",
+    "nl": "Jullie drie kozen hetzelfde: naar de Hoofdpoort. Stemmen is niet nodig.",
+    "zh": "你们三人的初步选择一致：前往主门。不需要投票。"
+  },
+  "runtime.act8.unanimous_west_tower": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "All three of you chose the same: the West Tower route. No vote is needed.",
+    "nl": "Jullie drie kozen hetzelfde: de route via de Westtoren. Stemmen is niet nodig.",
+    "zh": "你们三人的初步选择一致：尝试西塔路线。不需要投票。"
+  },
+  "runtime.act8.majority_main_gate": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "Result of the vote: the majority chooses the Main Gate.",
+    "nl": "Uitslag van de stemming: de meerderheid kiest de Hoofdpoort.",
+    "zh": "投票结果：多数人决定前往主门。"
+  },
+  "runtime.act8.majority_west_tower": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "Result of the vote: the majority chooses the West Tower route.",
+    "nl": "Uitslag van de stemming: de meerderheid kiest de route via de Westtoren.",
+    "zh": "投票结果：多数人决定尝试西塔路线。"
+  },
+  "runtime.act11.inscription_a": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "You take a quick look at station A and find one line written on it: 'Only nimble fingers can turn the dial.'",
+    "nl": "Je bekijkt snel station A en ziet dat er één regel op staat: ‘Alleen behendige vingers kunnen het wiel draaien.’",
+    "zh": "你快速地查看了A站，发现上面写着一行字：“灵巧的手指才能拨动转盘。”"
+  },
+  "runtime.act11.inscription_b": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "You take a quick look at station B and find one line written on it: 'Those with little strength should stay away.'",
+    "nl": "Je bekijkt snel station B en ziet dat er één regel op staat: ‘Wie weinig kracht heeft, blijft hier beter weg.’",
+    "zh": "你快速地查看了B站，发现上面写着一行字：“力气小的不要靠近。”"
+  },
+  "runtime.act11.inscription_c": {
+    "textType": "static",
+    "displayPolicy": "bilingual",
+    "englishMaster": "You take a quick look at station C and find one line written on it: 'I obey only the ★ silver key and its owner. When I see the golden key I open by myself.'",
+    "nl": "Je bekijkt snel station C en ziet dat er één regel op staat: ‘Ik gehoorzaam alleen de ★ zilveren sleutel en haar eigenaar. Zie ik de gouden sleutel, dan ga ik vanzelf open.’",
+    "zh": "你快速地查看了C站，发现上面写着一行字：“我只听从带★的银钥匙和它的主人。见到金钥匙我会自动打开。”"
   }
 };
 

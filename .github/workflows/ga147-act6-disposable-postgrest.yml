@@ -11,9 +11,11 @@ on:
       - database/080_ca359_library_reunion_share_gate.sql
       - database/081_ca376_private_player_projection_redaction.sql
       - database/082_ca386_dec10_library_sharing_room_reuse.sql
+      - database/083_cd292_dec11_act1_explorations_vote_outcomes.sql
       - tests/ga147-canonical-copy-integration-live-e2e.js
       - tests/ca376-private-fallback-postgresql.sql
       - tests/ca386-dec10-postgresql.sql
+      - tests/cd292-dec11-postgresql.sql
       - tests/sprint5-live-e2e.js
       - tests/sprint8-live-e2e.js
       - tests/act9-asset-variants-postgresql.sql
@@ -56,7 +58,7 @@ jobs:
           set -euo pipefail
           psql -X -v ON_ERROR_STOP=1 -c "do \$\$ begin if not exists(select 1 from pg_roles where rolname='anon')then create role anon nologin;end if;if not exists(select 1 from pg_roles where rolname='authenticated')then create role authenticated nologin;end if;if not exists(select 1 from pg_roles where rolname='service_role')then create role service_role nologin;end if;end \$\$;"
           psql -X -v ON_ERROR_STOP=1 -c "create schema if not exists storage;create table if not exists storage.buckets(id text primary key,name text not null,public boolean not null default false,file_size_limit bigint,allowed_mime_types text[]);"
-      - name: Apply migration history through 082
+      - name: Apply migration history through 083
         shell: bash
         run: |
           set -euo pipefail
@@ -64,7 +66,7 @@ jobs:
             name="${file##*/}"
             if [[ "$name" =~ ^([0-9]{3})([^0-9].*)?\.sql$ ]];then
               n=$((10#${BASH_REMATCH[1]}))
-              if ((n>=1&&n<=82));then echo "MIGRATION_APPLY: $name";psql -X -v ON_ERROR_STOP=1 -q -f "$file";fi
+              if ((n>=1&&n<=83));then echo "MIGRATION_APPLY: $name";psql -X -v ON_ERROR_STOP=1 -q -f "$file";fi
             fi
           done < <(find database -maxdepth 1 -type f -name '*.sql'|LC_ALL=C sort)
       - name: Start disposable PostgREST
@@ -133,6 +135,8 @@ jobs:
         run: psql -X -v ON_ERROR_STOP=1 -f tests/ca376-private-fallback-postgresql.sql
       - name: Verify CA386 library box, team sharing and room reuse
         run: psql -X -v ON_ERROR_STOP=1 -f tests/ca386-dec10-postgresql.sql
+      - name: CD292 Dec11 ACT1 examinations and vote outcomes
+        run: psql -X -v ON_ERROR_STOP=1 -f tests/cd292-dec11-postgresql.sql
       - name: Verify three-player ACT10 discussion and ACT14 completion
         shell: bash
         run: |

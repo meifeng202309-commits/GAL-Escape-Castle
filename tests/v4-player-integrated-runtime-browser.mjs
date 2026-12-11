@@ -377,9 +377,141 @@ async function ca386Dec10Gate(browser,base){
     assert(bundle.includes("在另一页上写着")&&bundle.includes("幸亏逃进了图书馆，否则我今天必然会")&&!/ANNA-002[^}]*这是日记中留下的线索/.test(bundle),"Anna diary page wording differs from the Teacher text");
     assert(catalog["act04-05.003"].zh==="你发现这个新发现的门上的钥匙孔旁边有一个★，和你钥匙和怀表上的标记一致。","Linda recognition wording differs from the Teacher text");
     assert(catalog["act04-05.009"].zh.includes("请到随身物品区分享你已经搜集到的信息/物品给同伴。然后讨论下一步怎么走")&&!catalog["act04-05.009"].zh.includes("Discussion"),"ACT5 instruction wording differs from the Teacher text");
-    assert(catalog["act07.017"].zh==="一行字出现在石墙里的石头上：西塔出路","ACT7 solved wording differs from the Teacher text");
+    assert(catalog["act07.017"].zh==="一行字出现在石墙里的石头上：西塔 → 出路","ACT7 solved wording differs from the Teacher text");
     result.wording={slide1:true,slide8:true,slide10:true,slide15:true}}
   return result;
 }
-async function main(){const local=await server(),browser=await chromium.launch({headless:true,...(chrome?{executablePath:chrome}:{})}),base=process.env.GAL_PUBLIC_BASE_URL?.replace(/\/$/,"")||local.url;try{const ca386Dec10=await ca386Dec10Gate(browser,base),ca380Dec08=await ca380Dec08Gate(browser,base),runtimePages=await runtimePageCoverageGate(browser,base),annaVoiceAck=await annaAct6VoiceAckGate(browser,base),dec03Act9Controls=await dec03Act9ControlsGate(browser,base),ca372AudioWarning=await ca372PassiveAudioWarning(browser,base),ca376NoticeUniqueness=await ca376NoticeUniquenessGate(browser,base),ca376Clock=await ca376ClockGate(browser,base),ca376SharedMap=await ca376SharedMapGate(browser,base),act6ImageCycle=await act6ImageCycleGate(browser,base),act10=await act10Gate(browser,base),act3=await act3AndViewportGate(browser,base),act9RuntimeScroll=await act9RuntimeScrollProbe(browser,base);console.log(JSON.stringify({actualRuntime:"index.html + src/game/app.js",base,players:3,ca386Dec10,ca380Dec08,runtimePages,annaVoiceAck,dec03Act9Controls,ca372AudioWarning,ca376NoticeUniqueness,ca376Clock,ca376SharedMap,act6ImageCycle,act10,act3,act9RuntimeScroll,screenshots:6},null,2));console.log("V4 integrated Player real-runtime browser gate passed; representative GA-152 Runtime pages matched the exact manifest.")}finally{await browser.close();await new Promise(resolve=>local.instance.close(resolve))}}
+// CD292 — Teacher report of 2026-12-11 (eight slides), decisions recorded in CD-291.
+async function cd292Dec11Gate(browser,base){
+  const refresh=page=>page.evaluate(()=>globalThis.__GAL_A1_TEST_HOOKS__.refreshState()),result={};
+  const quiet=state=>{state.s5Override={active:false};state.s6Override={active:false};state.pocketOverride={active:false}};
+  const runtime=page=>page.locator("#sprint3bText").innerText(),action=page=>page.locator(".v4-action-region").innerText();
+  const questions=[{id:"escape",label:"act06.002"},{id:"1897",label:"act06.003"},{id:"time_stopped",label:"act06.004"},{id:"trapped",label:"act06.005"}];
+  const talk=(extra={},view={})=>({active:true,discussion:{discussion_session_id:"d292",status:"discussion",vote_round:1,round_no:1,phase_deadline:null,require_final_vote:true,show_initial_choices:false,silent_texting_mode:true,vote_options:questions,...extra},initial_choices:[],messages:[],submitted_vote_count:0,my_vote:null,revealed_votes:[],vote_history:[],...view});
+  // Slide 1: after the first choice the other clues stay available; the last line changes until all four are examined.
+  {const state=createPilotState("page");quiet(state);
+    const act1=examined=>pageS3b({scene_id:"act1_wake_up",phase_key:"private_first_action",text_key:"act01-l.001"},{first_meeting_locked_at:null,grab_complete:false,left_start_room:false,player_location:"start_room",act1_stage:"consequence",act1_choice_id:"try_star_key",act1_text_keys:["act01-l.018","act01-l.019"],...(examined?{act1_examined:examined}:{})});
+    state.s3bOverride=act1(["try_star_key"]);
+    const {page,context}=await openPlayer(browser,base,state,2);try{
+      await page.locator('#sprint3bActions [data-s3b-rpc="s3b_explore_act1_more"]').first().waitFor();
+      assert(await page.locator('#sprint3bActions [data-s3b-rpc="s3b_explore_act1_more"]').count()===3&&await page.locator('#sprint3bActions [data-s3b-choice="try_star_key"]').count()===0&&await page.locator('#sprint3bActions [data-s3b-rpc="s3b_complete_act1"]').count()===1,"ACT1 does not offer exactly the three unexamined clues plus Continue");
+      let text=await runtime(page);assert(text.includes("研究其他线索或者点击 Action 区的“继续”，进入下一步。")&&text.includes("Onderzoek nog een aanwijzing of klik op Doorgaan bij Action om verder te gaan.")&&!text.includes("请点击 Action 区的“继续”，进入下一步。")&&text.includes("你把带五角星（★）标记的银钥匙插进房门锁孔。"),"ACT1 result page does not invite further examination");
+      state.s3bOverride=act1(["try_star_key","check_mirror"]);await refresh(page);await page.waitForFunction(()=>document.querySelectorAll('#sprint3bActions [data-s3b-rpc="s3b_explore_act1_more"]').length===2);
+      text=await runtime(page);assert(!text.includes("你把带五角星（★）标记的银钥匙插进房门锁孔。")&&text.includes("研究其他线索或者点击"),"ACT1 does not show the page of the clue examined last");
+      state.s3bOverride=act1(["try_star_key","check_mirror","read_notice","study_watch"]);await refresh(page);await page.waitForFunction(()=>document.querySelectorAll('#sprint3bActions [data-s3b-rpc="s3b_explore_act1_more"]').length===0);
+      text=await runtime(page);assert(text.includes("请点击 Action 区的“继续”，进入下一步。")&&!text.includes("研究其他线索或者点击")&&await page.locator('#sprint3bActions [data-s3b-rpc="s3b_complete_act1"]').count()===1,"ACT1 does not return to the plain Continue line when every clue is examined");
+      state.s3bOverride=act1(null);await refresh(page);await page.waitForTimeout(300);
+      assert(await page.locator('#sprint3bActions [data-s3b-rpc="s3b_explore_act1_more"]').count()===0&&(await runtime(page)).includes("请点击 Action 区的“继续”，进入下一步。"),"ACT1 offers further clues although the server does not support them yet");
+      result.slide1={remainingCluesOffered:true,lastLineSwitches:true,degradesWithoutServerSupport:true};
+    }finally{await context.close()}}
+  // Slides 2 and 3: ACT6 tie text, locked vote by its label, Castle Voice confirmation never beside the vote keys, fallback explained.
+  {const state=createPilotState("page");state.s6Override={active:false};state.pocketOverride={active:false};
+    state.s3bOverride=pageS3b({scene_id:"act6_portrait",phase_key:"act6_vote",text_key:"act06.001"},{act6_entered_at:"2026-12-11T00:00:00Z"});
+    state.s5Override={...pageS5({act_no:6,phase_key:"act6_vote",vote_round:2}),run_id:"page-run",canonical_discussion:{discussion_session_id:"d292"}};
+    state.s5DiscussionOverride=talk({topic:"act06.001",vote_round:2,round_no:2},{vote_history:[{vote_round:1,outcome:{type:"no_consensus",resolution_source:"tie"}}]});
+    const {page,context}=await openPlayer(browser,base,state,1);try{
+      await page.locator("#sprint3bText .tie-retry-instruction").waitFor();
+      let text=await runtime(page);assert(text.includes("一个冰冷的声音嘲笑道：“三个女孩，三个问题。我说过，只能问一个。”")&&text.includes("没有形成多数票，请在 Discussion 区重新讨论，然后再次投票。")&&text.includes("如果你们再次无法决定，肖像将不再等待。")&&text.includes("Een koude stem spot")&&!text.includes("讨论结束后开放投票。"),"ACT6 first tie is not explained in Runtime: "+text);
+      state.s5DiscussionOverride=talk({topic:"act06.001",vote_round:2,round_no:2,status:"voting"},{vote_history:[{vote_round:1,outcome:{type:"no_consensus"}}],submitted_vote_count:1,my_vote:{choice_id:"trapped",choice_label:"trapped",locked_at:"x"}});
+      await refresh(page);await page.locator('#voteArea [data-my-vote="trapped"]').waitFor();
+      text=await action(page);assert(text.includes("是谁把我们困在这里")&&!/\btrapped\b|time_stopped/.test(text),"Locked ACT6 vote is shown by its internal id: "+text);
+      state.s5Override={...state.s5Override,castle_voice_intro_acknowledged:false};state.s5DiscussionOverride=talk({topic:"act06.001",status:"voting"});
+      await refresh(page);await page.locator('#sprint3bActions [data-s5-rpc="s10_ack_castle_voice_intro"]').waitFor();
+      assert(await page.locator("#voteArea [data-vote-id]").count()===0,"Vote keys are offered before the Castle Voice is confirmed");
+      await page.locator('#sprint3bActions [data-s5-rpc="s10_ack_castle_voice_intro"]').evaluate(node=>{node.dataset.sameNode="1"});
+      for(let i=0;i<3;i++)await refresh(page);
+      assert(await page.locator('#sprint3bActions [data-s5-rpc="s10_ack_castle_voice_intro"][data-same-node="1"]').count()===1,"The Castle Voice key is rebuilt on every refresh");
+      state.s5Override={...state.s5Override,castle_voice_intro_acknowledged:true};await refresh(page);await page.locator("#voteArea [data-vote-id]").first().waitFor();
+      assert(await page.locator("#voteArea [data-vote-id]").count()===4&&await page.locator('[data-s5-rpc="s10_ack_castle_voice_intro"]').count()===0,"Vote keys do not appear after the Castle Voice confirmation");
+      state.s5Override={...pageS5({act_no:6,phase_key:"act6_answer",act6_resolution:"portrait_fixed_fallback"},"act06.006"),run_id:"page-run"};state.s5DiscussionOverride={active:true,discussion:null};
+      await refresh(page);await page.waitForFunction(()=>document.getElementById("sprint3bText").innerText.includes("太慢了"));
+      text=await runtime(page);assert(text.indexOf("你们两次都没有形成多数票。肖像不再等待，替你们做了决定：")>=0&&text.indexOf("你们两次都没有形成多数票")<text.indexOf("太慢了。去找时间停止的房间。"),"ACT6 fallback is not explained before the portrait's answer");
+      result.slides2and3={tieVoice:true,voteByLabel:true,confirmationBeforeVote:true,stableKey:true,fallbackExplained:true};
+    }finally{await context.close()}}
+  // Slide 4: ACT7 tie.
+  {const state=createPilotState("page");state.s6Override={active:false};state.pocketOverride={active:false};
+    state.s3bOverride=pageS3b({scene_id:"act7_clock_room",phase_key:"act7_vote",text_key:"act07.001"},{act6_entered_at:"2026-12-11T00:00:00Z"});
+    state.s5Override=pageS5({act_no:7,phase_key:"act7_vote",act7_wrong_attempts:0,vote_round:2});
+    const clocks=[{id:"clock_a",label:"act07.008"},{id:"clock_b",label:"act07.009"},{id:"clock_c",label:"act07.010"}];
+    state.s5DiscussionOverride=talk({topic:"act07.001",vote_round:2,round_no:2,vote_options:clocks},{vote_history:[{vote_round:1,outcome:{type:"no_consensus"}}]});
+    const {page,context}=await openPlayer(browser,base,state,0);try{
+      await page.locator("#sprint3bText .tie-retry-instruction").waitFor();
+      let text=await runtime(page);assert(text.includes("三个人，三只钟。你们没有触碰任何一只钟。")&&text.includes("没有形成多数票，请在 Discussion 区重新讨论，然后再次投票。")&&!text.includes("讨论结束后开放投票。"),"ACT7 tie is not explained in Runtime");
+      state.s5Override=pageS5({act_no:7,phase_key:"act7_vote",act7_wrong_attempts:1,vote_round:2});
+      state.s5DiscussionOverride=talk({topic:"act07.001",vote_round:2,round_no:2,vote_options:clocks},{vote_history:[{vote_round:1,outcome:{type:"wrong_majority"}}]});
+      await refresh(page);await page.waitForFunction(()=>!document.querySelector("#sprint3bText .tie-retry-instruction"));
+      assert(!(await runtime(page)).includes("三个人，三只钟"),"ACT7 shows the tie text after a wrong majority");
+      result.slide4={tieText:true,notAfterWrongMajority:true};
+    }finally{await context.close()}}
+  // Slide 5: ACT8 never shows the bare option text as if it were a result.
+  {const state=createPilotState("page");state.s6Override={active:false};state.pocketOverride={active:false};
+    state.s3bOverride=pageS3b({scene_id:"act8_route",phase_key:"act8_final_vote",text_key:"act08.001"},{act6_entered_at:"2026-12-11T00:00:00Z"});
+    state.s5Override=pageS5({act_no:8,phase_key:"act8_final_vote"},"act08.001");
+    state.s5DiscussionOverride=talk({topic:"act08.001",vote_options:[{id:"main_gate",label:"act08.001"},{id:"west_tower",label:"act08.002"}]});
+    const {page,context}=await openPlayer(browser,base,state,0);try{
+      await page.waitForFunction(()=>document.getElementById("sprint3bText").innerText.includes("路线还没有决定"));
+      let text=await runtime(page);assert(text.includes("你们的初步选择不一致，路线还没有决定。")&&text.includes("Jullie eerste keuzes zijn niet gelijk")&&!/(^|\n)\s*前往主门。\s*(\n|$)/.test(text)&&!/(^|\n)\s*Ga naar de Hoofdpoort\.\s*(\n|$)/.test(text),"ACT8 discussion still shows the bare Main Gate line: "+text);
+      state.s5DiscussionOverride={active:true,discussion:null};
+      state.s5Override={...pageS5({act_no:8,phase_key:"act8_route",route_taken_act8:"main_gate"},"act08.005"),act8_resolution_source:"private_unanimous"};await refresh(page);
+      await page.waitForFunction(()=>document.getElementById("sprint3bText").innerText.includes("不需要投票"));
+      assert((await runtime(page)).includes("你们三人的初步选择一致：前往主门。不需要投票。"),"ACT8 unanimous first choice is not explained");
+      state.s5Override={...pageS5({act_no:8,phase_key:"act8_route",route_taken_act8:"west_tower"},"act08.010"),act8_resolution_source:"player_majority"};await refresh(page);
+      await page.waitForFunction(()=>document.getElementById("sprint3bText").innerText.includes("多数人决定尝试西塔路线"));
+      result.slide5={discussionExplained:true,unanimous:true,majority:true};
+    }finally{await context.close()}}
+  // Slide 8 and the ACT2/ACT5 fallbacks: star key on the inspection page; a system decision is not shown as the players' decision.
+  {const state=createPilotState("page");quiet(state);
+    state.s3bOverride=pageS3b({scene_id:"act5_inspect_first",phase_key:"post_inspection_route",text_key:"act04-05.016"});
+    const {page,context}=await openPlayer(browser,base,state,0);try{
+      await page.waitForFunction(()=>document.getElementById("sprint3bText").innerText.includes("带★标记的银钥匙打开门"));
+      let text=await runtime(page);assert(text.includes("投票结果：多数人决定先初步查看一下")&&text.includes("你们用带★标记的银钥匙打开门，向里张望")&&text.includes("Jullie openen de deur met de zilveren sleutel met het ★-teken en kijken naar binnen."),"Inspection page does not mention the star key");
+      state.s3bOverride=pageS3b({scene_id:"act5_inspect_first",phase_key:"post_inspection_route",text_key:"act04-05.016"},{},{route_ballot_resolution_source:"system_fallback"});await refresh(page);
+      await page.waitForFunction(()=>document.getElementById("sprint3bText").innerText.includes("还没决定？很好"));
+      text=await runtime(page);assert(!text.includes("多数人决定")&&!text.includes("de meerderheid heeft besloten")&&text.includes("还没决定？很好。先看看门后有什么，再做选择。你们用带★标记的银钥匙打开门")&&text.includes("Nog steeds niet beslist? Prima."),"ACT5 fallback is still shown as a majority decision: "+text);
+      state.s3bOverride=pageS3b({scene_id:"act2_first_meeting",phase_key:"route_update",current_route_target:"library",text_key:"act02.032"},{player_location:"corridor"},{final_meeting_result:"library",meeting_resolution_source:"system_fallback"});await refresh(page);
+      await page.waitForFunction(()=>document.getElementById("sprint3bText").innerText.includes("真令人失望"));
+      text=await runtime(page);assert(text.includes("三个女孩。三个答案。真令人失望。")&&text.includes("去图书馆。路上尽量别死。")&&!text.includes("你们已经决定在图书馆会合。")&&text.includes("你的目标地点已更新为图书馆。"),"ACT2 fallback is still shown as a team decision: "+text);
+      state.s3bOverride=pageS3b({scene_id:"act2_first_meeting",phase_key:"route_update",current_route_target:"library",text_key:"act02.032"},{player_location:"corridor"},{final_meeting_result:"library",meeting_resolution_source:"player_majority"});await refresh(page);
+      await page.waitForFunction(()=>document.getElementById("sprint3bText").innerText.includes("你们已经决定在图书馆会合。"));
+      result.slide8AndFallbacks={starKeyOnInspection:true,act5Fallback:true,act2Fallback:true,majorityUnchanged:true};
+    }finally{await context.close()}}
+  // Slide 6: the alarm loops from the golden-key result until the gate opens; the volume keys act on it.
+  {const state=createPilotState("page");state.s3bOverride=pageS3b({scene_id:"act10_golden_key",phase_key:"act10_result",text_key:"act10.008"},{act6_entered_at:"2026-12-11T00:00:00Z"});state.s5Override={active:false};state.pocketOverride={active:false};
+    const alarm=(patch,extra={})=>pageS6({act_no:10,phase_key:"act10_result",gold_key:true,feedback_text_keys:["act10.008"],feedback_audio_key:"audio.old_alarm_bell",...patch},{audio_occurrence_id:"occ-292",audio_consumed:false,...extra});
+    state.s6Override=alarm({});
+    const {page,context}=await openPlayer(browser,base,state,0);try{
+      await page.route("**/rest/v1/rpc/asset_resolve",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({ok:true,storage_path:"game-assets/audio/alarm.mp3"})}));
+      await page.route("**/rest/v1/rpc/s6_mark_audio_consumed",route=>route.fulfill({status:200,contentType:"application/json",body:"{}"}));
+      await page.evaluate(()=>{const Native=window.Audio;window.__galAudios=[];window.Audio=function(url){const audio=new Native();audio.__url=url;audio.__plays=0;audio.__paused=false;audio.play=()=>{audio.__plays++;audio.__paused=false;return Promise.resolve()};audio.pause=()=>{audio.__paused=true};audio.load=()=>{};window.__galAudios.push(audio);return audio}});
+      await page.locator("#sprint3bText").click({position:{x:5,y:5}});await refresh(page);await refresh(page);
+      await page.waitForFunction(()=>document.body.dataset.s6Alarm==="ringing",null,{timeout:8000});
+      const ringing=()=>page.evaluate(()=>window.__galAudios.filter(audio=>audio.loop&&!audio.__paused&&audio.__plays>0).map(audio=>({url:audio.__url,volume:audio.volume})));
+      let loops=await ringing();assert(loops.length===1&&loops[0].url.includes("alarm.mp3"),"Alarm is not exactly one looping sound: "+JSON.stringify(loops));
+      for(const patch of[{act_no:11,phase_key:"act11_discussion",feedback_audio_key:null},{act_no:11,phase_key:"act11_allocation",feedback_audio_key:null},{act_no:12,phase_key:"act12_tasks",feedback_audio_key:null},{act_no:12,phase_key:"act12_cinematic",cinematic_stage:10,feedback_audio_key:null}]){state.s6Override=alarm(patch,{audio_occurrence_id:null});await refresh(page);await page.waitForTimeout(150);loops=await ringing();assert(loops.length===1,"Alarm stopped or doubled in "+patch.phase_key+" stage "+(patch.cinematic_stage||"")+": "+JSON.stringify(loops))}
+      await page.locator('[data-s6-volume="mute"]').first().dispatchEvent("click");assert((await ringing())[0].volume===0,"Mute does not silence the alarm");
+      await page.locator('[data-s6-volume="reduced"]').first().dispatchEvent("click");assert(Math.abs((await ringing())[0].volume-.35)<.001,"Lower volume does not apply to the alarm");
+      state.s6Override=alarm({act_no:12,phase_key:"act12_cinematic",cinematic_stage:12,feedback_audio_key:"audio.gate_opening"},{audio_occurrence_id:"occ-gate"});await refresh(page);
+      await page.waitForFunction(()=>!document.body.dataset.s6Alarm,null,{timeout:8000});
+      assert((await ringing()).length===0,"Alarm keeps ringing after the gate opens");
+      state.s6Override=pageS6({act_no:11,phase_key:"act11_discussion",gold_key:false});await refresh(page);await page.waitForTimeout(300);
+      assert((await ringing()).length===0&&!(await page.evaluate(()=>document.body.dataset.s6Alarm)),"Alarm rings although the golden key was left");
+      result.slide6={loops:true,throughStations:true,volumeKeys:true,stopsAtGateOpening:true,silentWhenKeyLeft:true};
+    }finally{await context.close()}}
+  // Slide 7: three different station inscriptions, one per player, stable for the run.
+  {const seen=[];
+    for(const index of[0,1,2]){const state=createPilotState("page");state.s3bOverride=pageS3b({scene_id:"act11_main_gate",phase_key:"act11_discussion",text_key:"act11.001"},{act6_entered_at:"2026-12-11T00:00:00Z"});state.s5Override={active:false};state.pocketOverride={active:false};
+      state.s6Override=pageS6({act_no:11,phase_key:"act11_discussion",gold_key:true});
+      const {page,context}=await openPlayer(browser,base,state,index);try{
+        const note=page.locator("#sprint3bText [data-station-inscription], .v4-runtime-region [data-station-inscription]");await note.first().waitFor();
+        assert(await note.count()===1,"Station inscription is missing or repeated");const station=await note.first().getAttribute("data-station-inscription"),text=await note.first().innerText();
+        assert(text.includes({a:"你快速地查看了A站，发现上面写着一行字：“灵巧的手指才能拨动转盘。”",b:"你快速地查看了B站，发现上面写着一行字：“力气小的不要靠近。”",c:"你快速地查看了C站，发现上面写着一行字：“我只听从带★的银钥匙和它的主人。见到金钥匙我会自动打开。”"}[station]),"Station inscription wording differs from the Teacher text: "+text);
+        state.s6Override=pageS6({act_no:11,phase_key:"act11_allocation",gold_key:true});await refresh(page);await page.waitForTimeout(200);
+        assert(await note.first().getAttribute("data-station-inscription")===station,"Station inscription changed within the run");seen.push(station);
+        state.s6Override=pageS6({act_no:12,phase_key:"act12_tasks",gold_key:true});await refresh(page);await page.waitForFunction(()=>!document.querySelector("[data-station-inscription]"));
+      }finally{await context.close()}}
+    assert([...seen].sort().join("")==="abc","The three players do not hold three different inscriptions: "+seen.join(""));
+    result.slide7={threeDifferent:true,stable:true,onlyBeforeTasks:true,assignment:seen.join("")};}
+  return result;
+}
+async function main(){const local=await server(),browser=await chromium.launch({headless:true,...(chrome?{executablePath:chrome}:{})}),base=process.env.GAL_PUBLIC_BASE_URL?.replace(/\/$/,"")||local.url;try{const cd292Dec11=await cd292Dec11Gate(browser,base),ca386Dec10=await ca386Dec10Gate(browser,base),ca380Dec08=await ca380Dec08Gate(browser,base),runtimePages=await runtimePageCoverageGate(browser,base),annaVoiceAck=await annaAct6VoiceAckGate(browser,base),dec03Act9Controls=await dec03Act9ControlsGate(browser,base),ca372AudioWarning=await ca372PassiveAudioWarning(browser,base),ca376NoticeUniqueness=await ca376NoticeUniquenessGate(browser,base),ca376Clock=await ca376ClockGate(browser,base),ca376SharedMap=await ca376SharedMapGate(browser,base),act6ImageCycle=await act6ImageCycleGate(browser,base),act10=await act10Gate(browser,base),act3=await act3AndViewportGate(browser,base),act9RuntimeScroll=await act9RuntimeScrollProbe(browser,base);console.log(JSON.stringify({actualRuntime:"index.html + src/game/app.js",base,players:3,cd292Dec11,ca386Dec10,ca380Dec08,runtimePages,annaVoiceAck,dec03Act9Controls,ca372AudioWarning,ca376NoticeUniqueness,ca376Clock,ca376SharedMap,act6ImageCycle,act10,act3,act9RuntimeScroll,screenshots:6},null,2));console.log("V4 integrated Player real-runtime browser gate passed; representative GA-152 Runtime pages matched the exact manifest.")}finally{await browser.close();await new Promise(resolve=>local.instance.close(resolve))}}
 main().catch(error=>{console.error(error.stack||error);process.exitCode=1});
