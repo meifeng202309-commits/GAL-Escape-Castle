@@ -488,6 +488,7 @@ async function cd292Dec11Gate(browser,base){
       const ringing=()=>page.evaluate(()=>window.__galAudios.filter(audio=>audio.loop&&!audio.__paused&&audio.__plays>0).map(audio=>({url:audio.__url,volume:audio.volume})));
       let loops=await ringing();assert(loops.length===1&&loops[0].url.includes("alarm.mp3"),"Alarm is not exactly one looping sound: "+JSON.stringify(loops));
       for(const patch of[{act_no:11,phase_key:"act11_discussion",feedback_audio_key:null},{act_no:11,phase_key:"act11_allocation",feedback_audio_key:null},{act_no:12,phase_key:"act12_tasks",feedback_audio_key:null}]){state.s6Override=alarm(patch,{audio_occurrence_id:null});await refresh(page);await page.waitForTimeout(150);loops=await ringing();assert(loops.length===1,"Alarm stopped or doubled in "+patch.phase_key+" stage "+(patch.cinematic_stage||"")+": "+JSON.stringify(loops))}
+      for(let sample=0;sample<7;sample++){assert(await page.locator("#sprint3bActions [data-s6-volume]").count()===3,"Volume keys disappeared from Action after the page was drawn (sample "+sample+")");await page.waitForTimeout(400)}
       await page.locator('[data-s6-volume="mute"]').first().dispatchEvent("click");assert((await ringing())[0].volume===0,"Mute does not silence the alarm");
       await page.locator('[data-s6-volume="reduced"]').first().dispatchEvent("click");assert(Math.abs((await ringing())[0].volume-.35)<.001,"Lower volume does not apply to the alarm");
       await page.locator('[data-s6-volume="full"]').first().dispatchEvent("click");
