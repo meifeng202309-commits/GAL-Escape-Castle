@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-10T16:56:29Z
+> Last refreshed: 2026-12-11T14:23:23Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-394 — CD288 five-file Pages release verified
-CURRENT_GATE          = CA394_PRODUCTION_RELEASE_VERIFIED / WAIT_TEACHER_LIVE_ACCEPTANCE
-CURRENT_OWNER         = Teacher — next human trial
-NEXT_REQUIRED_ACTION  = Teacher force-refresh four windows and test key appearance/Anna diary plus remaining Dec10 trial. Pages 37ce42e five exact reviewed files and Actions verified; CD public HTTP/mock browser PASS; human/real backend acceptance pending. DB082 unchanged; no further CD/GA work.
+CURRENT_SPRINT        = CA-395 — Dec11 original report intake and render-first analysis
+CURRENT_GATE          = CA395_ORIGINAL_PPTX_UPLOAD_PENDING / ANALYSIS_ONLY / NO_IMPLEMENTATION_GO
+CURRENT_OWNER         = Teacher — original PPTX upload; then CD read-only analysis
+NEXT_REQUIRED_ACTION  = Upload unchanged 11 Dec bugs report.pptx to docs/reports/remediation/ui/; CD verify/render all 8 slides, answer questions and propose bilingual Runtime and flow changes. Teacher approves before any debugging. CA+CD only, no GA.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
