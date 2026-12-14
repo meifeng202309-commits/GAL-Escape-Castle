@@ -114,9 +114,9 @@ act02.034,ACT 2 — First Contact,static,bilingual,No consensus. One final 30-se
 act02.035,ACT 2 — First Contact,static,bilingual,UNKNOWN SENDER:,ONBEKENDE AFZENDER:,未知发送者：,REUSED_REVIEWED,
 act02.036,ACT 2 — First Contact,static,bilingual,Three girls. Three answers. How disappointing.,Drie meisjes. Drie antwoorden. Wat teleurstellend.,三个女孩。三个答案。真令人失望。,REUSED_REVIEWED,
 act02.037,ACT 2 — First Contact,static,bilingual,Go to the Library. Try not to die on the way.,Ga naar de Bibliotheek. Probeer onderweg niet dood te gaan.,去图书馆。路上尽量别死。,REUSED_REVIEWED,
-act02.038,ACT 2 — First Contact,static,bilingual,You reach an iron access gate.,"Op de gekozen route komen jullie bij een ijzeren doorgangspoort.
-Bekijk de poort voor jullie en let op wat er vervolgens gebeurt.","沿着选定的路线，你们来到一道铁制通行门前。
-请观察眼前的门，留意后续提示。",GA_TEACHER_APPROVED_2026_11_23, | GA approved page(s) ANNA-013/GITTE-013/LINDA-013; NL/ZH newlines must be rendered as separate lines.
+act02.038,ACT 2 — First Contact,static,bilingual,"Along the chosen route, a locked iron gate blocks your way. A sign reads: 'For safety, this way is sealed. Please take the detour via the Library.'","Op de gekozen route verspert een afgesloten ijzeren poort jullie de weg.
+Op een bord staat: ‘Om veiligheidsredenen is deze doorgang afgesloten. Neem de omweg via de bibliotheek.’","沿着选定的路线，你们被一道锁着的铁门挡住了去路。
+一个指示牌写着：为了安全，此路已经封死，请从图书馆绕道。",TEACHER_APPROVED_2026_12_14, | GA approved page(s) ANNA-013/GITTE-013/LINDA-013; NL/ZH newlines must be rendered as separate lines.
 act02.039,ACT 2 — First Contact,static,bilingual,It is locked from the other side.,Ze is aan de andere kant vergrendeld.,门从另一侧锁住了。,REUSED_REVIEWED,
 act02.040,ACT 2 — First Contact,static,bilingual,"Beyond it, a worn brass sign points toward the Library.",Daarachter wijst een versleten koperen bord richting de Bibliotheek.,门后，一块磨损的黄铜指示牌指向图书馆。,REUSED_REVIEWED,
 act02.041,ACT 2 — First Contact,static,bilingual,RENDEZVOUS POINT UNREACHABLE,AFSPREEKPUNT ONBEREIKBAAR,无法到达会合地点,REUSED_REVIEWED,
@@ -124,16 +124,22 @@ act02.042,ACT 2 — First Contact,static,bilingual,FOLLOW THE LIBRARY SIGNS.,VOL
 act02.043,ACT 2 — First Contact,static,bilingual,The stone floor ahead seems to move.,De stenen vloer voor je lijkt te bewegen.,前方的石地面似乎在动。,REUSED_REVIEWED,
 act02.044,ACT 2 — First Contact,static,bilingual,Snakes slide out from cracks and block the corridor.,Slangen glijden uit de spleten en blokkeren de gang.,蛇从裂缝中滑出，堵住了走廊。,REUSED_REVIEWED,
 act02.045,ACT 2 — First Contact,static,bilingual,It seems you cannot reach the meeting place.,Het lijkt erop dat je de afgesproken ontmoetingsplek niet kunt bereiken.,看来你无法到达汇合地点。,TEACHER_DIRECTED_2026_12_10, | CA386: Teacher-directed wording of 2026-12-10; ZH Teacher wording; NL translated by CD; no GA review by Teacher instruction.
-act02.046,ACT 2 — First Contact,static,bilingual,A bricked stairway and an old municipal seal block the western access.,"De toegang tot de westtoren is afgesloten.
+act02.046,ACT 2 — First Contact,static,bilingual,A bricked stairway and an old municipal seal block the western access. A surviving brass sign beside it reads: 'Please take the detour via the Library.',"De toegang tot de westtoren is afgesloten.
 Jullie zien een trap die met bakstenen is dichtgemetseld. Ernaast hangt nog een oud gemeentelijk zegel.
-Langs deze weg kunnen jullie voorlopig niet verder.","通往西塔的入口被封住了。
+Langs deze weg kunnen jullie voorlopig niet verder.
+Op een overgebleven koperen bord ernaast staat: ‘Neem de omweg via de bibliotheek.’","通往西塔的入口被封住了。
 你们看见一道用砖堵死的楼梯，旁边还有旧市政封条。
-这条路目前无法直接通过。",GA_TEACHER_APPROVED_2026_11_23, | GA approved page(s) ANNA-015/GITTE-015/LINDA-015; NL/ZH newlines must be rendered as separate lines.
+这条路目前无法直接通过。
+旁边一块残存的黄铜指示牌写着：请从图书馆绕道。",TEACHER_APPROVED_2026_12_14, | GA approved page(s) ANNA-015/GITTE-015/LINDA-015; NL/ZH newlines must be rendered as separate lines.
 act02.047,ACT 2 — First Contact,static,bilingual,A surviving brass corridor sign points back toward the Library.,Een overgebleven koperen gangbord wijst terug naar de Bibliotheek.,一块残存的黄铜走廊指示牌指回图书馆。,REUSED_REVIEWED,
 act02.048,ACT 2 — First Contact,static,bilingual,MUNICIPALITY OF LAARNE — ACCESS CLOSED,GEMEENTE LAARNE — TOEGANG GESLOTEN,拉尔讷市政府 — 入口关闭,REUSED_REVIEWED,
-act02.049,ACT 2 — First Contact,static,bilingual,"A slow, wet scraping sound comes from behind the chapel doors.","Jullie staan voor de deur van de kapel.
-Achter de deur klinkt een langzaam, vochtig schurend geluid. Jullie kunnen nog niet onderscheiden waar het vandaan komt.","你们来到礼拜堂门外。
-从门后传来缓慢、湿黏的摩擦声，你们还辨不清声音的来源。",GA_TEACHER_APPROVED_2026_11_23, | GA approved page(s) ANNA-016/GITTE-016/LINDA-016; NL/ZH newlines must be rendered as separate lines.
+act02.049,ACT 2 — First Contact,static,bilingual,"A slow, wet scraping sound comes from behind the chapel doors. Venomous snakes are everywhere on the way; you dare not go any further. A sign beside the door points to the Library.","Jullie staan voor de deur van de kapel.
+Achter de deur klinkt een langzaam, vochtig schurend geluid. Jullie kunnen nog niet onderscheiden waar het vandaan komt.
+Overal op de weg liggen gifslangen; jullie durven niet verder te gaan.
+Een bord naast de deur wijst naar de bibliotheek.","你们来到礼拜堂门外。
+从门后传来缓慢、湿黏的摩擦声，你们还辨不清声音的来源。
+路上毒蛇遍地，你们不敢再往前走。
+门边的一块指示牌指向图书馆。",TEACHER_APPROVED_2026_12_14, | GA approved page(s) ANNA-016/GITTE-016/LINDA-016; NL/ZH newlines must be rendered as separate lines.
 act02.050,ACT 2 — First Contact,static,bilingual,The air smells damp and strangely sour.,De lucht ruikt vochtig en vreemd zuur.,空气潮湿，还带着一种奇怪的酸味。,REUSED_REVIEWED,
 act02.051,ACT 2 — First Contact,static,bilingual,Something heavy moves across stone.,Iets zwaars beweegt over de stenen vloer.,有什么沉重的东西正从石地面上移动。,REUSED_REVIEWED,
 act02.052,ACT 2 — First Contact,static,bilingual,Very angry...,Heel kwaad...,很生气……,REUSED_REVIEWED,

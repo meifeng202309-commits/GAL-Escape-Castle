@@ -246,10 +246,10 @@ Lees welke richting de wegwijzer aangeeft en ga dan verder.
 Volg de wegwijzer via de beschikbare vervolgknop bij Action.","沿着选定路线前进时，你看见一块旧黄铜路牌。
 请阅读路牌指示的方向，然后继续前进。
 请通过 Action 区当前显示的继续按钮，沿指示牌前进。",act03.001,GA-156 exact Runtime role/phase/trigger only; preserve separate voice intro and controls.
-runtime.page.v1.044,ANNA-013;GITTE-013;LINDA-013,"Op de gekozen route komen jullie bij een ijzeren doorgangspoort.
-Bekijk de poort voor jullie en let op wat er vervolgens gebeurt.
-Klik op de beschikbare vervolgknop bij Action.","沿着选定的路线，你们来到一道铁制通行门前。
-请观察眼前的门，留意后续提示。
+runtime.page.v1.044,ANNA-013;GITTE-013;LINDA-013,"Op de gekozen route verspert een afgesloten ijzeren poort jullie de weg.
+Op een bord staat: ‘Om veiligheidsredenen is deze doorgang afgesloten. Neem de omweg via de bibliotheek.’
+Klik op de beschikbare vervolgknop bij Action.","沿着选定的路线，你们被一道锁着的铁门挡住了去路。
+一个指示牌写着：为了安全，此路已经封死，请从图书馆绕道。
 请点击 Action 区当前显示的继续按钮。",act02.038,GA-156 exact Runtime role/phase/trigger only; preserve separate voice intro and controls.
 runtime.page.v1.045,ANNA-014;GITTE-014;LINDA-014,"Op weg naar de hoofdpoort lijkt de stenen vloer voor jullie te kronkelen.
 Plotseling kruipt een groep slangen uit de spleten tussen de stenen en verspert de gang.
@@ -261,14 +261,20 @@ Klik op de beschikbare vervolgknop bij Action.","在通往主门的路上，你�
 runtime.page.v1.046,ANNA-015;GITTE-015;LINDA-015,"De toegang tot de westtoren is afgesloten.
 Jullie zien een trap die met bakstenen is dichtgemetseld. Ernaast hangt nog een oud gemeentelijk zegel.
 Langs deze weg kunnen jullie voorlopig niet verder.
+Op een overgebleven koperen bord ernaast staat: ‘Neem de omweg via de bibliotheek.’
 Klik op de beschikbare vervolgknop bij Action.","通往西塔的入口被封住了。
 你们看见一道用砖堵死的楼梯，旁边还有旧市政封条。
 这条路目前无法直接通过。
+旁边一块残存的黄铜指示牌写着：请从图书馆绕道。
 请点击 Action 区当前显示的继续按钮。",act02.046,GA-156 exact Runtime role/phase/trigger only; preserve separate voice intro and controls.
 runtime.page.v1.047,ANNA-016;GITTE-016;LINDA-016,"Jullie staan voor de deur van de kapel.
 Achter de deur klinkt een langzaam, vochtig schurend geluid. Jullie kunnen nog niet onderscheiden waar het vandaan komt.
+Overal op de weg liggen gifslangen; jullie durven niet verder te gaan.
+Een bord naast de deur wijst naar de bibliotheek.
 Klik op de beschikbare vervolgknop bij Action.","你们来到礼拜堂门外。
 从门后传来缓慢、湿黏的摩擦声，你们还辨不清声音的来源。
+路上毒蛇遍地，你们不敢再往前走。
+门边的一块指示牌指向图书馆。
 请点击 Action 区当前显示的继续按钮。",act02.049,GA-156 exact Runtime role/phase/trigger only; preserve separate voice intro and controls.
 runtime.page.v1.048,ANNA-017;GITTE-017;LINDA-017,"In de bibliotheek ontdekken jullie een afgesloten kistje.
 Er staat een raadsel op gegraveerd:
