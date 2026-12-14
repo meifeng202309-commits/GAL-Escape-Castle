@@ -313,6 +313,14 @@ async function ca386Dec10Gate(browser,base){
       for(const[key,zh]of[["act09.009","这轮投票没有形成共识，所以系统没有执行开门或进入的动作。"],["act09.007","蓝门必须在红门之后才能启动。"]]){state.s6Override=pageS6({act_no:9,phase_key:"act9_discussion",act9_step:1,round_no:3,feedback_text_keys:[key]},{private_clue:{text_key:"act09.005"}});await refresh(page);await page.waitForFunction(text=>document.querySelector("#sprint3bText [data-act9-retry]")?.innerText.includes(text),zh);rt=await page.locator("#sprint3bText").innerText();assert(rt.indexOf(zh)<rt.indexOf("你得到一条只对你可见的线索"),"ACT9 retry message "+key+" is not above the clue")}
       state.s6Override=pageS6({act_no:9,phase_key:"act9_discussion",act9_step:1,round_no:1,feedback_text_keys:[]},{private_clue:{text_key:"act09.005"}});await refresh(page);await page.waitForFunction(()=>!document.querySelector("#sprint3bText [data-act9-retry]"));
       result.dec14slide8={act9RetryExplained:true};
+      // CA404-01: page 45 keeps the vote instruction only until this player's own vote is locked.
+      {const p45=()=>pageS6({act_no:9,phase_key:"act9_console",feedback_text_keys:["act09.017","act09.018"]}),waitRoute="**/rest/v1/rpc/s9_get_player_wait_state";
+        state.s6Override=p45();await refresh(page);await page.waitForFunction(()=>document.querySelector("#sprint3bText").innerText.includes("请投票决定下一步行动。"));
+        rt=await page.locator("#sprint3bText").innerText();assert(rt.includes("你们没有进入红门。")&&rt.includes("Stem over jullie volgende actie."),"Page 45 unlocked lost the approved text: "+rt);
+        await page.route(waitRoute,route=>route.fulfill({status:200,contentType:"application/json",body:'{"active":true,"my_choice_locked":true}'}));await refresh(page);await page.waitForFunction(()=>!document.querySelector("#sprint3bText").innerText.includes("请投票决定下一步行动。"));
+        rt=await page.locator("#sprint3bText").innerText();assert(rt.includes("你们没有进入红门。")&&rt.includes("Jullie zijn niet door de rode deur gegaan.")&&!rt.includes("Stem over jullie volgende actie.")&&!/指示灯|lampje/.test(rt),"Page 45 locked text is wrong: "+rt);
+        console.log("CA404-01 locked Runtime:",JSON.stringify(rt),"Action:",JSON.stringify(await page.locator("#sprint3bActions").innerText()));
+        await page.unroute(waitRoute);result.ca404={page45LockedHasNoVoteInstruction:true}}
       result.slide16={voiceAfterWrongRedDoor:true,notAfterOtherMistakes:true};
     }finally{await context.close()}}
   // Slide 17: station A has no code entry; one activation press completes and engages the station.
