@@ -79,8 +79,8 @@ export const APPROVED_RUNTIME_PAGE_TEXT = {
     "zh": "大厅里有几扇不同颜色的门。你得到一条只对你可见的线索：\n“红门后满地都爬着城堡的守护者。”\n请根据自己的判断，选择是否与伙伴分享这条信息。"
   },
   "runtime.page.v1.020": {
-    "nl": "Jullie zijn niet door de rode deur gegaan.\nEen zwak blauw controlelampje begint te knipperen: de blauwe deur kan nu worden geactiveerd.\nStem over jullie volgende actie.",
-    "zh": "你们没有进入红门。\n一盏暗蓝色指示灯开始闪烁，这表示蓝门现在可以启动。\n请投票决定下一步行动。"
+    "nl": "Jullie zijn niet door de rode deur gegaan.\nStem over jullie volgende actie.",
+    "zh": "你们没有进入红门。\n请投票决定下一步行动。"
   },
   "runtime.page.v1.021": {
     "nl": "Jullie besluiten voorlopig te blijven staan.\nWacht tot het spel de volgende toestand toont.\nJullie besluiten voorlopig niet naar binnen te gaan. Je hoeft nu niets aan te klikken; wacht tot het spel de volgende stap toont.",

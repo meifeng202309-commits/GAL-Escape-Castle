@@ -388,21 +388,20 @@ async function cd292Dec11Gate(browser,base){
   const runtime=page=>page.locator("#sprint3bText").innerText(),action=page=>page.locator(".v4-action-region").innerText();
   const questions=[{id:"escape",label:"act06.002"},{id:"1897",label:"act06.003"},{id:"time_stopped",label:"act06.004"},{id:"trapped",label:"act06.005"}];
   const talk=(extra={},view={})=>({active:true,discussion:{discussion_session_id:"d292",status:"discussion",vote_round:1,round_no:1,phase_deadline:null,require_final_vote:true,show_initial_choices:false,silent_texting_mode:true,vote_options:questions,...extra},initial_choices:[],messages:[],submitted_vote_count:0,my_vote:null,revealed_votes:[],vote_history:[],...view});
-  // Slide 1: after the first choice the other clues stay available; the last line changes until all four are examined.
+  // 14 Dec slide 2 (supersedes 11 Dec slide 1): one clue per player. Recorded further examinations of earlier runs change nothing on the page.
   {const state=createPilotState("page");quiet(state);
     const act1=examined=>pageS3b({scene_id:"act1_wake_up",phase_key:"private_first_action",text_key:"act01-l.001"},{first_meeting_locked_at:null,grab_complete:false,left_start_room:false,player_location:"start_room",act1_stage:"consequence",act1_choice_id:"try_star_key",act1_text_keys:["act01-l.018","act01-l.019"],...(examined?{act1_examined:examined}:{})});
-    state.s3bOverride=act1(["try_star_key"]);
+    state.s3bOverride=act1(["try_star_key","check_mirror"]);
     const {page,context}=await openPlayer(browser,base,state,2);try{
-      await page.locator('#sprint3bActions [data-s3b-rpc="s3b_explore_act1_more"]').first().waitFor();
-      assert(await page.locator('#sprint3bActions [data-s3b-rpc="s3b_explore_act1_more"]').count()===3&&await page.locator('#sprint3bActions [data-s3b-choice="try_star_key"]').count()===0&&await page.locator('#sprint3bActions [data-s3b-rpc="s3b_complete_act1"]').count()===1,"ACT1 does not offer exactly the three unexamined clues plus Continue");
-      let text=await runtime(page);assert(text.includes("研究其他线索或者点击 Action 区的“继续”，进入下一步。")&&text.includes("Onderzoek nog een aanwijzing of klik op Doorgaan bij Action om verder te gaan.")&&!text.includes("请点击 Action 区的“继续”，进入下一步。")&&text.includes("你把带五角星（★）标记的银钥匙插进房门锁孔。"),"ACT1 result page does not invite further examination");
-      state.s3bOverride=act1(["try_star_key","check_mirror"]);await refresh(page);await page.waitForFunction(()=>document.querySelectorAll('#sprint3bActions [data-s3b-rpc="s3b_explore_act1_more"]').length===2);
-      text=await runtime(page);assert(!text.includes("你把带五角星（★）标记的银钥匙插进房门锁孔。")&&text.includes("研究其他线索或者点击"),"ACT1 does not show the page of the clue examined last");
-      state.s3bOverride=act1(["try_star_key","check_mirror","read_notice","study_watch"]);await refresh(page);await page.waitForFunction(()=>document.querySelectorAll('#sprint3bActions [data-s3b-rpc="s3b_explore_act1_more"]').length===0);
-      text=await runtime(page);assert(text.includes("请点击 Action 区的“继续”，进入下一步。")&&!text.includes("研究其他线索或者点击")&&await page.locator('#sprint3bActions [data-s3b-rpc="s3b_complete_act1"]').count()===1,"ACT1 does not return to the plain Continue line when every clue is examined");
-      state.s3bOverride=act1(null);await refresh(page);await page.waitForTimeout(300);
-      assert(await page.locator('#sprint3bActions [data-s3b-rpc="s3b_explore_act1_more"]').count()===0&&(await runtime(page)).includes("请点击 Action 区的“继续”，进入下一步。"),"ACT1 offers further clues although the server does not support them yet");
-      result.slide1={remainingCluesOffered:true,lastLineSwitches:true,degradesWithoutServerSupport:true};
+      await page.locator('#sprint3bActions [data-s3b-rpc="s3b_complete_act1"]').waitFor();
+      assert(await page.locator('#sprint3bActions button').count()===1&&await page.locator('#sprint3bActions [data-s3b-choice]').count()===0,"ACT1 offers more than Continue after the one clue");
+      const text=await runtime(page);assert(text.includes("你把带五角星（★）标记的银钥匙插进房门锁孔。")&&text.includes("请点击 Action 区的“继续”，进入下一步。")&&text.includes("Klik op Doorgaan bij Action om verder te gaan.")&&!text.includes("研究其他线索")&&!text.includes("Onderzoek nog een aanwijzing"),"ACT1 result page is not the first clue with the plain Continue line");
+      // 14 Dec slide 4: the unchanged Action block survives refreshes; one press must send one request.
+      let calls=0;await page.route("**/rest/v1/rpc/s3b_complete_act1",route=>{calls+=1;return route.fulfill({status:200,contentType:"application/json",body:'{"ok":true}'})});
+      for(let i=0;i<4;i++)await refresh(page);
+      await page.locator('#sprint3bActions [data-s3b-rpc="s3b_complete_act1"]').click();await page.waitForTimeout(400);
+      assert(calls===1,`One press of an ACT1-5 key sent ${calls} requests`);
+      result.dec14slide2and4={oneClue:true,plainContinueLine:true,onePressOneRequest:true};
     }finally{await context.close()}}
   // Slides 2 and 3: ACT6 tie text, locked vote by its label, Castle Voice confirmation never beside the vote keys, fallback explained.
   {const state=createPilotState("page");state.s6Override={active:false};state.pocketOverride={active:false};
@@ -412,6 +411,7 @@ async function cd292Dec11Gate(browser,base){
     const {page,context}=await openPlayer(browser,base,state,1);try{
       await page.locator("#sprint3bText .tie-retry-instruction").waitFor();
       let text=await runtime(page);assert(text.includes("一个冰冷的声音嘲笑道：“三个女孩，三个问题。我说过，只能问一个。”")&&text.includes("没有形成多数票，请在 Discussion 区重新讨论，然后再次投票。")&&text.includes("如果你们再次无法决定，肖像将不再等待。")&&text.includes("Een koude stem spot")&&!text.includes("讨论结束后开放投票。"),"ACT6 first tie is not explained in Runtime: "+text);
+      assert(text.indexOf("Een koude stem spot")<text.indexOf("那幅巨大的肖像注视着你们")&&text.indexOf("那幅巨大的肖像注视着你们")>0,"ACT6 tie message is not above the earlier portrait introduction (14 Dec slide 6): "+text);
       state.s5DiscussionOverride=talk({topic:"act06.001",vote_round:2,round_no:2,status:"voting"},{vote_history:[{vote_round:1,outcome:{type:"no_consensus"}}],submitted_vote_count:1,my_vote:{choice_id:"trapped",choice_label:"trapped",locked_at:"x"}});
       await refresh(page);await page.locator('#voteArea [data-my-vote="trapped"]').waitFor();
       text=await action(page);assert(text.includes("是谁把我们困在这里")&&!/\btrapped\b|time_stopped/.test(text),"Locked ACT6 vote is shown by its internal id: "+text);
@@ -475,7 +475,7 @@ async function cd292Dec11Gate(browser,base){
       await page.waitForFunction(()=>document.getElementById("sprint3bText").innerText.includes("你们已经决定在图书馆会合。"));
       result.slide8AndFallbacks={starKeyOnInspection:true,act5Fallback:true,act2Fallback:true,majorityUnchanged:true};
     }finally{await context.close()}}
-  // Slide 6: the alarm loops from the golden-key result until the gate opens; the volume keys act on it.
+  // Alarm loops from the golden-key result until all players pressed ACTIVEREN (14 Dec slide 10); the volume keys act on it.
   {const state=createPilotState("page");state.s3bOverride=pageS3b({scene_id:"act10_golden_key",phase_key:"act10_result",text_key:"act10.008"},{act6_entered_at:"2026-12-11T00:00:00Z"});state.s5Override={active:false};state.pocketOverride={active:false};
     const alarm=(patch,extra={})=>pageS6({act_no:10,phase_key:"act10_result",gold_key:true,feedback_text_keys:["act10.008"],feedback_audio_key:"audio.old_alarm_bell",...patch},{audio_occurrence_id:"occ-292",audio_consumed:false,...extra});
     state.s6Override=alarm({});
@@ -492,10 +492,14 @@ async function cd292Dec11Gate(browser,base){
       await page.locator('[data-s6-volume="mute"]').first().dispatchEvent("click");assert((await ringing())[0].volume===0,"Mute does not silence the alarm");
       await page.locator('[data-s6-volume="reduced"]').first().dispatchEvent("click");assert(Math.abs((await ringing())[0].volume-.35)<.001,"Lower volume does not apply to the alarm");
       await page.locator('[data-s6-volume="full"]').first().dispatchEvent("click");
-      for(const stage of[1,10,11]){state.s6Override=alarm({act_no:12,phase_key:"act12_cinematic",cinematic_stage:stage,feedback_audio_key:null},{audio_occurrence_id:null});await refresh(page);await page.waitForTimeout(150);assert((await ringing()).length===1,"Alarm stopped or doubled in the ending sequence before the gate opens, stage "+stage)}
-      state.s6Override=alarm({act_no:12,phase_key:"act12_cinematic",cinematic_stage:12,feedback_audio_key:"audio.gate_opening"},{audio_occurrence_id:"occ-gate"});await refresh(page);
+      // Another window of the same browser mutes: this window follows.
+      await page.evaluate(()=>window.dispatchEvent(new StorageEvent("storage",{key:"gal.s6.audio-mode",newValue:"mute"})));assert((await ringing())[0].volume===0&&await page.locator('[data-s6-volume="mute"]').first().getAttribute("aria-pressed")==="true","Volume choice of another window is not followed");
+      await page.locator('[data-s6-volume="full"]').first().dispatchEvent("click");
+      // 14 Dec slide 10 (supersedes 11 Dec): the alarm stops as soon as all three have pressed ACTIVEREN, i.e. when the station tasks are over.
+      state.s6Override=alarm({act_no:12,phase_key:"act12_pressure",feedback_audio_key:null},{audio_occurrence_id:null});await refresh(page);
       await page.waitForFunction(()=>!document.body.dataset.s6Alarm,null,{timeout:8000});
-      assert((await ringing()).length===0,"Alarm keeps ringing after the gate opens");
+      assert((await ringing()).length===0,"Alarm keeps ringing after all players pressed ACTIVEREN");
+      for(const stage of[1,10,12]){state.s6Override=alarm({act_no:12,phase_key:"act12_cinematic",cinematic_stage:stage,feedback_audio_key:null},{audio_occurrence_id:null});await refresh(page);await page.waitForTimeout(150);assert((await ringing()).length===0,"Alarm rings again in the ending sequence, stage "+stage)}
       state.s6Override=pageS6({act_no:11,phase_key:"act11_discussion",gold_key:false});await refresh(page);await page.waitForTimeout(300);
       assert((await ringing()).length===0&&!(await page.evaluate(()=>document.body.dataset.s6Alarm)),"Alarm rings although the golden key was left");
       result.slide6={loops:true,throughStations:true,volumeKeys:true,stopsAtGateOpening:true,silentWhenKeyLeft:true};
