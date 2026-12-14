@@ -175,20 +175,20 @@ export const APPROVED_RUNTIME_PAGE_TEXT = {
     "zh": "沿着选定路线前进时，你看见一块旧黄铜路牌。\n请阅读路牌指示的方向，然后继续前进。\n请通过 Action 区当前显示的继续按钮，沿指示牌前进。"
   },
   "runtime.page.v1.044": {
-    "nl": "Op de gekozen route komen jullie bij een ijzeren doorgangspoort.\nBekijk de poort voor jullie en let op wat er vervolgens gebeurt.\nKlik op de beschikbare vervolgknop bij Action.",
-    "zh": "沿着选定的路线，你们来到一道铁制通行门前。\n请观察眼前的门，留意后续提示。\n请点击 Action 区当前显示的继续按钮。"
+    "nl": "Op de gekozen route verspert een afgesloten ijzeren poort jullie de weg.\nOp een bord staat: ‘Om veiligheidsredenen is deze doorgang afgesloten. Neem de omweg via de bibliotheek.’\nKlik op de beschikbare vervolgknop bij Action.",
+    "zh": "沿着选定的路线，你们被一道锁着的铁门挡住了去路。\n一个指示牌写着：为了安全，此路已经封死，请从图书馆绕道。\n请点击 Action 区当前显示的继续按钮。"
   },
   "runtime.page.v1.045": {
     "nl": "Op weg naar de hoofdpoort lijkt de stenen vloer voor jullie te kronkelen.\nPlotseling kruipt een groep slangen uit de spleten tussen de stenen en verspert de gang.\nJullie kunnen de afgesproken ontmoetingsplek niet bereiken. Zoek via de wegwijzers in het kasteel de weg naar de bibliotheek.\nKlik op de beschikbare vervolgknop bij Action.",
     "zh": "在通往主门的路上，你们发现前方的石地面似乎在蠕动。\n突然，一群蛇从石缝中钻出，堵住了走廊。\n你们无法到达原定的会合地点，只能沿着城堡里的方向牌寻找通往图书馆的路。\n请点击 Action 区当前显示的继续按钮。"
   },
   "runtime.page.v1.046": {
-    "nl": "De toegang tot de westtoren is afgesloten.\nJullie zien een trap die met bakstenen is dichtgemetseld. Ernaast hangt nog een oud gemeentelijk zegel.\nLangs deze weg kunnen jullie voorlopig niet verder.\nKlik op de beschikbare vervolgknop bij Action.",
-    "zh": "通往西塔的入口被封住了。\n你们看见一道用砖堵死的楼梯，旁边还有旧市政封条。\n这条路目前无法直接通过。\n请点击 Action 区当前显示的继续按钮。"
+    "nl": "De toegang tot de westtoren is afgesloten.\nJullie zien een trap die met bakstenen is dichtgemetseld. Ernaast hangt nog een oud gemeentelijk zegel.\nLangs deze weg kunnen jullie voorlopig niet verder.\nOp een overgebleven koperen bord ernaast staat: ‘Neem de omweg via de bibliotheek.’\nKlik op de beschikbare vervolgknop bij Action.",
+    "zh": "通往西塔的入口被封住了。\n你们看见一道用砖堵死的楼梯，旁边还有旧市政封条。\n这条路目前无法直接通过。\n旁边一块残存的黄铜指示牌写着：请从图书馆绕道。\n请点击 Action 区当前显示的继续按钮。"
   },
   "runtime.page.v1.047": {
-    "nl": "Jullie staan voor de deur van de kapel.\nAchter de deur klinkt een langzaam, vochtig schurend geluid. Jullie kunnen nog niet onderscheiden waar het vandaan komt.\nKlik op de beschikbare vervolgknop bij Action.",
-    "zh": "你们来到礼拜堂门外。\n从门后传来缓慢、湿黏的摩擦声，你们还辨不清声音的来源。\n请点击 Action 区当前显示的继续按钮。"
+    "nl": "Jullie staan voor de deur van de kapel.\nAchter de deur klinkt een langzaam, vochtig schurend geluid. Jullie kunnen nog niet onderscheiden waar het vandaan komt.\nOveral op de weg liggen gifslangen; jullie durven niet verder te gaan.\nEen bord naast de deur wijst naar de bibliotheek.\nKlik op de beschikbare vervolgknop bij Action.",
+    "zh": "你们来到礼拜堂门外。\n从门后传来缓慢、湿黏的摩擦声，你们还辨不清声音的来源。\n路上毒蛇遍地，你们不敢再往前走。\n门边的一块指示牌指向图书馆。\n请点击 Action 区当前显示的继续按钮。"
   },
   "runtime.page.v1.048": {
     "nl": "In de bibliotheek ontdekken jullie een afgesloten kistje.\nEr staat een raadsel op gegraveerd:\n‘Wat je als eerste kreeg, opent wat hierna komt.’\nProbeer met de aanwijzingen die jullie al hebben gevonden het kistje te openen.\nVoer bij Action de vijf cijfers in die volgens jou de juiste code vormen om het kistje te openen.",

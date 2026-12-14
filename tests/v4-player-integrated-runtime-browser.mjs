@@ -237,6 +237,8 @@ async function ca386Dec10Gate(browser,base){
       assert((await follow.textContent()).includes(catalog["act02.042"].nl)&&!(await follow.textContent()).includes(catalog["act03.003"].nl),"Follow-sign button is still shown");
       state.s3bOverride=wayfinding(away,"great_hall");await refresh(page);
       shown=await runtime(page);assert(shown.nl.includes(catalog["act02.038"].nl)&&!shown.text.includes(catalog["act03.001"].nl),"Pending fold-back lost the route-specific consequence");
+      // 14 Dec slide 3: every non-library destination says why the way is blocked and that the detour goes via the library.
+      for(const[route,zh]of[["great_hall","你们被一道锁着的铁门挡住了去路。\n一个指示牌写着：为了安全，此路已经封死，请从图书馆绕道。"],["west_tower","旁边一块残存的黄铜指示牌写着：请从图书馆绕道。"],["chapel","路上毒蛇遍地，你们不敢再往前走。\n门边的一块指示牌指向图书馆。"],["main_gate","但是你看到路边有一块路牌，指向图书馆。"]]){state.s3bOverride=wayfinding(away,route);await refresh(page);await page.waitForFunction(text=>document.getElementById("sprint3bText").innerText.includes(text.split("\n")[0]),zh);const rt=await page.locator("#sprint3bText").innerText();assert(zh.split("\n").every(line=>rt.includes(line))&&/bibliotheek/.test(rt),"Blocked route "+route+" does not explain the library detour: "+rt)}
       // Slide 5: in the Library, waiting for the others.
       state.s3bOverride=wayfinding({player_location:"library",route_update_ack_at:"ack"},"main_gate");await refresh(page);
       await page.locator("#sprint3bActions .accepted-waiting, #sprint3bText .accepted-waiting").first().waitFor();
@@ -305,6 +307,12 @@ async function ca386Dec10Gate(browser,base){
       assert((await voice.textContent()).includes("愚蠢的人类，已经告诉你们不能进入红门。让我勉强救你们一次。")&&(await voice.textContent()).includes("重新做决定"),"Red-door voice message differs from the Teacher text");
       state.s6Override=pageS6({act_no:9,phase_key:"act9_discussion",act9_step:1,round_no:2,feedback_text_keys:["act09.022"]},{private_clue:{text_key:"act09.005"}});await refresh(page);
       await page.waitForFunction(()=>!document.querySelector("#sprint3bText [data-red-door-voice]"));
+      // 14 Dec slide 8: every repeated ACT9 discussion says why, above the private clue.
+      const retry=page.locator("#sprint3bText [data-act9-retry]");await retry.waitFor();
+      let rt=await page.locator("#sprint3bText").innerText();assert(rt.includes("门没有反应。")&&rt.indexOf("门没有反应。")<rt.indexOf("你得到一条只对你可见的线索"),"ACT9 wrong-door message is missing or below the clue: "+rt);
+      for(const[key,zh]of[["act09.009","这轮投票没有形成共识，所以系统没有执行开门或进入的动作。"],["act09.007","蓝门必须在红门之后才能启动。"]]){state.s6Override=pageS6({act_no:9,phase_key:"act9_discussion",act9_step:1,round_no:3,feedback_text_keys:[key]},{private_clue:{text_key:"act09.005"}});await refresh(page);await page.waitForFunction(text=>document.querySelector("#sprint3bText [data-act9-retry]")?.innerText.includes(text),zh);rt=await page.locator("#sprint3bText").innerText();assert(rt.indexOf(zh)<rt.indexOf("你得到一条只对你可见的线索"),"ACT9 retry message "+key+" is not above the clue")}
+      state.s6Override=pageS6({act_no:9,phase_key:"act9_discussion",act9_step:1,round_no:1,feedback_text_keys:[]},{private_clue:{text_key:"act09.005"}});await refresh(page);await page.waitForFunction(()=>!document.querySelector("#sprint3bText [data-act9-retry]"));
+      result.dec14slide8={act9RetryExplained:true};
       result.slide16={voiceAfterWrongRedDoor:true,notAfterOtherMistakes:true};
     }finally{await context.close()}}
   // Slide 17: station A has no code entry; one activation press completes and engages the station.
