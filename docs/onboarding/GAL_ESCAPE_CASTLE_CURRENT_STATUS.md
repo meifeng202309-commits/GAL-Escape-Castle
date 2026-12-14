@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-11T16:56:32Z
+> Last refreshed: 2026-12-14T16:00:00Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-402 — CD292 production release reconciled; human trial GO
-CURRENT_GATE          = CA402_RELEASE_COMPLETE / HUMAN_TRIAL_GO
-CURRENT_OWNER         = Teacher — next normal human trial
-NEXT_REQUIRED_ACTION  = DB083 verified; Pages 3bac9830 exact six files and Actions 48829348230 success. Teacher refresh all clients and start next normal human trial; report concrete defects. Real game and audio NOT_RUN. No GA.
+CURRENT_SPRINT        = CA-403 — Dec14 report assigned; recurrence analysis first
+CURRENT_GATE          = CA403_ANALYSIS_FIRST / ORIGINAL_UPLOAD_PENDING / NO_PRODUCTION_GO
+CURRENT_OWNER         = CD — recurrence analysis; Teacher — original binary upload
+NEXT_REQUIRED_ACTION  = CD analyze repeated route detour and tie guidance failures before corresponding debug; return evidence/proposed copy to Teacher. Original Dec14 PPTX upload pending; render before slide-specific implementation. No production GO.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20

@@ -1,0 +1,20 @@
+# CA-403 — Teacher Dec14 ten-slide report: assignment and recurrence analysis gate
+Teacher direction received 2026-12-14T16:00:00Z (conversation time). Production baseline CD292 Pages 3bac983046d57e6f7a67cd11553a3fea322b664b, DB083.
+Original intended path: docs/reports/remediation/ui/14 Dec bugs report.pptx; 10 slides, 3575960 bytes, Git blob ef1b515393c7dea102863d0dec8683e081f72665, SHA256 6fc3f38cbb2f66a4ac62684a37e4bb08524f56be17778d53df8451ed3560e463. CA inspected supplied original slides and screenshots. Original binary transfer from attachment container to GitHub connector is unavailable; original is NOT yet uploaded. This assignment is a textual mirror, not a substitute for original. CD may begin read-only source/history diagnosis now and must render original after upload before implementing the slide-specific fixes.
+
+| Slide | Teacher direction |
+|---|---|
+| 1 | Move Switch Session to title level on all pages. |
+| 2 | Supersede Dec11 all-four-clue decision: one clue only per player in ACT1, reflecting genuine behavioral preference. Preserve historical first choices and any recorded additional exploration data; no historical deletion. Restore matching bilingual guidance. |
+| 3 | All non-library destination options must explicitly explain why route diverts to library. Enumerate each actual option/role/decision path and current copy, cause, missing explanation, proposed ZH/NL copy. Great Hall exact Teacher draft: 沿着选定的路线，你们被一道锁着的铁挡住了去路。一个指示牌写着：为了安全，此路已经封死，请从图书馆绕道。 Flag apparent missing character in 铁 only if needed for Teacher confirmation; do not silently amend. Answer recurrence root cause and submit proposals BEFORE implementation. |
+| 4 | Systematically remove obsolete or falsely triggered error messages throughout gameplay. Screenshot: The game state changed. Please try the available action again. Distinguish real recoverable failures from stale/normal transitions; do not blindly suppress meaningful genuine errors. |
+| 5 | Only pressed button has pressed visual effect, all pages; other buttons may be disabled but must not appear pressed. |
+| 6 | ACT6 later message A above earlier B, as screenshot; retain correct voice/tie narrative order. |
+| 7–8 | Missing tie instruction, screenshots ACT7 round3 and ACT9 opening. Verify actual phase/previous outcome; screenshot 8 alone does not prove tie state. All ACTs and all applicable retry rounds: no majority, discuss again, vote again in Runtime; if fallback instead, explain actual outcome. Root cause and prior coverage/test gap report before implementation of this recurring issue. |
+| 9 | Remove struck-through blue indicator light sentence in both NL/ZH; retain other lines. |
+| 10 | Fix mute at ACT12; supersede Dec11 alarm-until-gate-open decision: stop alarm immediately once all players press ACTIVEREN, so subsequent effects remain audible. Preserve other audio and volume controls. |
+
+## Required first response to Teacher
+A: all reachable pre-library non-library destinations and branches, role/phase/result, existing cause/text, proposed bilingual revision, prior requirement and why earlier work failed. Search prior source/approved page copy/history, distinguish actual reachable paths from speculative ones.
+B: all reachable no-majority retry paths across ACTs/rounds, actual next action, Runtime visibility and trigger, prior CA367/GA157 all-ACT rule and CD292 implementation/test evidence; why recurrence in human play, exact root cause(s), missing regression coverage. Do not infer ACT9 tie solely from screenshot. Check real state/trace if available, otherwise state uncertainty. No blanket rewriting voting mechanics.
+Both A and B: provide concise evidence-backed answer to Teacher for review before corresponding debug; A explicitly requires Teacher decision on proposed copy. CA will relay answer if needed. Other clear items may be prepared/implemented independently after original is rendered, without waiting on unrelated A/B decisions. No GA unless Teacher requests; no production release authorized. Avoid broad refactors or unnecessary process.
