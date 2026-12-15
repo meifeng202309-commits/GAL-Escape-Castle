@@ -1,6 +1,6 @@
-import { rpc as baseRpc } from "../supabase/client.js?v=20261211-cd292";
-import { installPerformanceTrace } from "../trace/performance-trace.js?v=20261211-cd292";
-import { escapeHtml } from "../utils/html.js?v=20261211-cd292";
+import { rpc as baseRpc } from "../supabase/client.js?v=20261214-cd295";
+import { installPerformanceTrace } from "../trace/performance-trace.js?v=20261214-cd295";
+import { escapeHtml } from "../utils/html.js?v=20261214-cd295";
 
 const roomCodeInput = document.getElementById("roomCode");
 const teacherTokenInput = document.getElementById("teacherToken");

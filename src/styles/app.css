@@ -24,7 +24,7 @@ body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text
 .shell:has(#gamePanel:not(.hidden)){max-width:1360px}
 .v4-discussion-region .transcript{gap:5px;margin:8px 0;max-height:260px;padding:8px}.v4-discussion-region .message{padding:6px 8px;font-size:11pt;line-height:1.28}.v4-discussion-region .message p{margin-top:3px}.v4-discussion-region .composer{gap:6px;margin-bottom:8px}.v4-discussion-region .composer input,.v4-discussion-region .composer button{font-size:11pt;padding:8px 10px}.v4-pocket-region{min-height:min(360px,52vh);max-height:clamp(360px,52vh,680px)}.v4-pocket-media{height:auto;max-height:min(300px,36vh);object-fit:contain;object-position:center}
 .panel{background:var(--panel);border:1px solid #2c394d;border-radius:8px;padding:22px;margin-bottom:16px}
-.title-panel{margin-top:8px}
+.title-panel{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.title-panel #leaveButton{flex:none}.shell:has(#gamePanel.hidden) #leaveButton{display:none}
 .eyebrow{margin:0 0 8px;color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
 .s8-ending{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:#000;color:#fff;text-align:center;text-transform:none;animation:s8Reveal .7s ease both}.s8-ending.s8-fade-stage{padding:0;background:transparent;animation:none}.s8-ending-frame{display:grid;place-items:center}.s8-exterior-stage{position:absolute;inset:0;overflow:hidden;background:#000}.s8-exterior-image{display:block;width:100%;height:100%;object-fit:cover}.s8-ending strong{display:block;max-width:720px;font-size:clamp(1.05rem,3vw,1.45rem);line-height:1.5}.s8-ending span{display:block}.s8-ending [lang="zh"]{margin-top:4px}.s8-switch-session{position:fixed;right:18px;top:18px;z-index:2;background:rgba(15,23,42,.9);color:#fff;border-color:#94a3b8}.s8-fade{position:absolute;inset:0;background:#000;animation:s8Blackout .9s ease both}.s8-separate-screen{display:grid!important;place-content:center}@keyframes s8Blackout{from{opacity:0}to{opacity:1}}@keyframes s8Reveal{from{opacity:0}to{opacity:1}}
 h1,h2{margin:0 0 12px}
@@ -44,7 +44,7 @@ button.is-released{animation:key-spring-back .45s cubic-bezier(.2,.9,.3,1)}
 html,body,.v4-region{overflow-anchor:none}
 button.small{--key-depth:6px;font-size:14px;padding:10px 12px}
 button:disabled{opacity:.55;cursor:not-allowed}
-button:disabled:not(.is-pressed){transform:translateY(calc(var(--key-depth) - 3px));box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 3px 0 var(--key-edge),0 5px 6px rgba(0,0,0,.4)}
+/* 14 Dec slide 5: a key that is only unavailable keeps its full height; only the pressed key is down. */
 button.secondary{--key-edge:#566a90;background:linear-gradient(180deg,#5b6f92 0%,#3a4a68 45%,#27344d 100%);color:var(--text);border-color:#8fa3c7;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.25),0 var(--key-depth) 0 var(--key-edge),0 calc(var(--key-depth) + 1px) 0 rgba(8,13,24,.9),0 calc(var(--key-depth) + 8px) 14px rgba(0,0,0,.6)}
 button.danger{--key-edge:#be123c;background:linear-gradient(180deg,#ffffff 0%,#ffe4e6 42%,#fda4af 100%);color:#7f1d1d}
 .button-row{display:flex;gap:10px;flex-wrap:wrap}

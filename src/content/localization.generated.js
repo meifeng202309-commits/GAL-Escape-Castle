@@ -795,9 +795,9 @@ export const LOCALIZATION_CATALOG = {
   "act02.038": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "You reach an iron access gate.",
-    "nl": "Op de gekozen route komen jullie bij een ijzeren doorgangspoort.\nBekijk de poort voor jullie en let op wat er vervolgens gebeurt.",
-    "zh": "沿着选定的路线，你们来到一道铁制通行门前。\n请观察眼前的门，留意后续提示。"
+    "englishMaster": "Along the chosen route, a locked iron gate blocks your way. A sign reads: 'For safety, this way is sealed. Please take the detour via the Library.'",
+    "nl": "Op de gekozen route verspert een afgesloten ijzeren poort jullie de weg.\nOp een bord staat: ‘Om veiligheidsredenen is deze doorgang afgesloten. Neem de omweg via de bibliotheek.’",
+    "zh": "沿着选定的路线，你们被一道锁着的铁门挡住了去路。\n一个指示牌写着：为了安全，此路已经封死，请从图书馆绕道。"
   },
   "act02.039": {
     "textType": "static",
@@ -851,9 +851,9 @@ export const LOCALIZATION_CATALOG = {
   "act02.046": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "A bricked stairway and an old municipal seal block the western access.",
-    "nl": "De toegang tot de westtoren is afgesloten.\nJullie zien een trap die met bakstenen is dichtgemetseld. Ernaast hangt nog een oud gemeentelijk zegel.\nLangs deze weg kunnen jullie voorlopig niet verder.",
-    "zh": "通往西塔的入口被封住了。\n你们看见一道用砖堵死的楼梯，旁边还有旧市政封条。\n这条路目前无法直接通过。"
+    "englishMaster": "A bricked stairway and an old municipal seal block the western access. A surviving brass sign beside it reads: 'Please take the detour via the Library.'",
+    "nl": "De toegang tot de westtoren is afgesloten.\nJullie zien een trap die met bakstenen is dichtgemetseld. Ernaast hangt nog een oud gemeentelijk zegel.\nLangs deze weg kunnen jullie voorlopig niet verder.\nOp een overgebleven koperen bord ernaast staat: ‘Neem de omweg via de bibliotheek.’",
+    "zh": "通往西塔的入口被封住了。\n你们看见一道用砖堵死的楼梯，旁边还有旧市政封条。\n这条路目前无法直接通过。\n旁边一块残存的黄铜指示牌写着：请从图书馆绕道。"
   },
   "act02.047": {
     "textType": "static",
@@ -872,9 +872,9 @@ export const LOCALIZATION_CATALOG = {
   "act02.049": {
     "textType": "static",
     "displayPolicy": "bilingual",
-    "englishMaster": "A slow, wet scraping sound comes from behind the chapel doors.",
-    "nl": "Jullie staan voor de deur van de kapel.\nAchter de deur klinkt een langzaam, vochtig schurend geluid. Jullie kunnen nog niet onderscheiden waar het vandaan komt.",
-    "zh": "你们来到礼拜堂门外。\n从门后传来缓慢、湿黏的摩擦声，你们还辨不清声音的来源。"
+    "englishMaster": "A slow, wet scraping sound comes from behind the chapel doors. Venomous snakes are everywhere on the way; you dare not go any further. A sign beside the door points to the Library.",
+    "nl": "Jullie staan voor de deur van de kapel.\nAchter de deur klinkt een langzaam, vochtig schurend geluid. Jullie kunnen nog niet onderscheiden waar het vandaan komt.\nOveral op de weg liggen gifslangen; jullie durven niet verder te gaan.\nEen bord naast de deur wijst naar de bibliotheek.",
+    "zh": "你们来到礼拜堂门外。\n从门后传来缓慢、湿黏的摩擦声，你们还辨不清声音的来源。\n路上毒蛇遍地，你们不敢再往前走。\n门边的一块指示牌指向图书馆。"
   },
   "act02.050": {
     "textType": "static",
