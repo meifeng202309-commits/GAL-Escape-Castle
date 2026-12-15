@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-15T16:46:00Z
+> Last refreshed: 2026-12-15T17:31:07Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-411 — CD301 design aligned; bounded visual implementation
-CURRENT_GATE          = CA411_READY_FOR_IMPLEMENTATION / SOURCE_ONLY / NO_PRODUCTION_GO
-CURRENT_OWNER         = CD — implement CA410/CD301 agreed scope
-NEXT_REQUIRED_ACTION  = CD implement Page028 passage, discovery ajar door with anchor-aware marker, Gitte flashlight on departure, 10s video with existing stage3 hold 2s and fade/blackout; return exact source SHA, migration085 and focused evidence. CA independent audit next. No GA or production writes.
+CURRENT_SPRINT        = CA-412 — CD302 focused visual amendment audit
+CURRENT_GATE          = CA412_FAIL_ONE_BOUNDED_VIDEO_LIFECYCLE_RESIDUAL / NO_PRODUCTION_GO
+CURRENT_OWNER         = CD — CA412-01 bounded source correction
+NEXT_REQUIRED_ACTION  = CD correct new video cleanup on session expiry and non-active confirmed frames, return exact correction SHA and focused regression evidence. Other CD302 scope accepted at source level, no production approval, no GA. CA recheck next.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
