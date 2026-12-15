@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-15T15:42:00Z
+> Last refreshed: 2026-12-15T16:27:14Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-409 — two new visuals; CA/CD design alignment
-CURRENT_GATE          = CA409_DESIGN_FEEDBACK_REQUESTED / NO_IMPLEMENTATION_GO
-CURRENT_OWNER         = CD — review proposed visual integration design
-NEXT_REQUIRED_ACTION  = CD return source-backed design for hidden-passage still and ACT12 silent snake video; CA/CD agree before implementation. Existing production CD299/DB084 unchanged and playable. No production writes.
+CURRENT_SPRINT        = CA-410 — Teacher visual decisions recorded; final CD design alignment
+CURRENT_GATE          = CA410_TEACHER_DESIGN_APPROVED / REVISED_CD_FEEDBACK / NO_IMPLEMENTATION_GO
+CURRENT_OWNER         = CD — return revised design per Teacher decisions
+NEXT_REQUIRED_ACTION  = CD reconcile Page028 passage, earlier ajar door, Gitte flashlight on departure, 10s video with fade/blackout and static Pages delivery. Teacher decisions recorded; CA/CD agree before source implementation. No GA or production writes.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
@@ -38,11 +38,11 @@ VA art/provenance work on Teacher-approved Option C (2026-11-25) complete locall
 
 ## 2. Action Log checkpoints
 
-GA checkpoint GA-100 retained. CA checkpoint CA-400 reconciles CA391–400: Dec10 releases closed, Dec11 source accepted with Teacher waiver, DB release approved and recovery baseline captured; CA402 DB and Pages verified, human trial Teacher. Earlier stale checkpoint pointer superseded; details in Action Logs.
+GA checkpoint GA-100 retained. CA410 reviews CA401–410: Dec11 DB083/Pages and Dec14 DB084/CD299 release closed (CA402/408); original Dec14 report upload verified, historical listing declined, real trial/audio pending as normal Teacher validation. CA409 visual design superseded by CA410 Teacher decisions; both assets in Git, revised CD design reply outstanding, no implementation/production authorization. No missing cross-agent follow-up; see CA410 letter.
 
 ```text
 GA_CHECKPOINT = GA-100
-CA_CHECKPOINT = CA-400
+CA_CHECKPOINT = CA-410
 CD_CHECKPOINT = CD-280
 VA_CHECKPOINT = NONE
 ISA_CHECKPOINT = NONE
