@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-14T17:55:25Z
+> Last refreshed: 2026-12-15T02:47:00Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-404 — CD295–297 audit; one bounded ACT9 guidance residual
-CURRENT_GATE          = CA404_FAIL / BOUNDED_CD_CORRECTION / NO_PRODUCTION_GO
-CURRENT_OWNER         = CD — close CA404-01 locked-vote Runtime guidance
-NEXT_REQUIRED_ACTION  = CD correct only ACT9 page45 locked-vote prompt and return exact-head focused evidence. Original PPTX verified; DB084 source accepted, production HOLD. Teacher declines historical listing; no GA.
+CURRENT_SPRINT        = CA-405 — CD298 focused closure PASS; release decision pending
+CURRENT_GATE          = CA405_SOURCE_ACCEPTED / WAIT_TEACHER_RELEASE_APPROVAL
+CURRENT_OWNER         = Teacher — approve DB084 and seven-file Pages release
+NEXT_REQUIRED_ACTION  = All required source corrections accepted at 4020e8e0. Teacher decide DB084 then seven exact Pages files (including app.css); no human play preflight on approval. No historical listing or GA.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
