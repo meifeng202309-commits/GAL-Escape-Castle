@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-15T03:04:33Z
+> Last refreshed: 2026-12-15T03:20:06Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-407 — DB084 deployed and verified; approved Pages handoff
-CURRENT_GATE          = CA407_DB084_PASS / PAGES_RELEASE_GO
-CURRENT_OWNER         = CD — publish seven exact approved Pages files
-NEXT_REQUIRED_ACTION  = DB084 applied and verified, history 20261215030426; Teacher confirms no human play. CD publish seven exact files from 4020e8e0 and return receipt to CA. No DB re-run, historical listing or GA.
+CURRENT_SPRINT        = CA-408 — CD299 production release reconciled; human trial GO
+CURRENT_GATE          = CA408_RELEASE_COMPLETE / HUMAN_TRIAL_GO
+CURRENT_OWNER         = Teacher — next normal human trial
+NEXT_REQUIRED_ACTION  = DB084 verified; Pages f16fc381 exact seven files and Actions 49452693757 success. Teacher refresh all clients and start normal human trial; report concrete defects. Real gameplay/audio NOT_RUN. No historical listing or GA.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20

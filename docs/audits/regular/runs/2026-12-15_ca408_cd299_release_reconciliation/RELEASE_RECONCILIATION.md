@@ -1,0 +1,5 @@
+# CA-408 — CD299 release reconciliation; human trial GO
+Timestamp: 2026-12-15T03:20:06Z
+Receipt: agent-comms/CD_to_CA_20261215T031246Z_ca407-cd299-seven-file-pages-release-complete.md.
+CA independently verified Pages branch head f16fc3818127479e47b9d58dc9ffd179e17d3833, one release commit from recovery baseline 3bac983046d57e6f7a67cd11553a3fea322b664b and exactly seven changed files. All seven blobs match audited candidate 4020e8e06923a635fc2bce9e66e408d0a78fa2fe. Actions 49452693757 completed successfully at exact release head. CD reports public bytes equal and hosted integrated browser test with intercepted RPCs PASS; CA did not independently rerun HTTP byte checks or browser test. DB084 was verified by CA407; no production writes in this reconciliation.
+RELEASE_COMPLETE / HUMAN_TRIAL_GO. Real production backend gameplay, audio/mute, physical devices and Teacher Console remain NOT_RUN. Historical vote labels not investigated or rewritten by Teacher decision. Teacher owns next normal human trial; refresh four clients and start new formal run. No GA or additional gate.
