@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-15T03:20:06Z
+> Last refreshed: 2026-12-15T15:42:00Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-408 — CD299 production release reconciled; human trial GO
-CURRENT_GATE          = CA408_RELEASE_COMPLETE / HUMAN_TRIAL_GO
-CURRENT_OWNER         = Teacher — next normal human trial
-NEXT_REQUIRED_ACTION  = DB084 verified; Pages f16fc381 exact seven files and Actions 49452693757 success. Teacher refresh all clients and start normal human trial; report concrete defects. Real gameplay/audio NOT_RUN. No historical listing or GA.
+CURRENT_SPRINT        = CA-409 — two new visuals; CA/CD design alignment
+CURRENT_GATE          = CA409_DESIGN_FEEDBACK_REQUESTED / NO_IMPLEMENTATION_GO
+CURRENT_OWNER         = CD — review proposed visual integration design
+NEXT_REQUIRED_ACTION  = CD return source-backed design for hidden-passage still and ACT12 silent snake video; CA/CD agree before implementation. Existing production CD299/DB084 unchanged and playable. No production writes.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
