@@ -22,6 +22,9 @@ on:
       - src/content/runtime-page-text.generated.js
       - assets/asset-registry.json
       - assets/staging/shared.library/variants/hidden_door_ajar/**
+      - assets/staging/shared.library/variants/hidden_passage/**
+      - assets/video/**
+      - index.html
       - assets/staging/shared.main_gate/v003/**
       - .github/workflows/ca338-completed-replay-browser.yml
   workflow_dispatch:

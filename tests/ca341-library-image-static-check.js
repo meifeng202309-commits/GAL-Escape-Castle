@@ -6,6 +6,16 @@ const assert=(value,message)=>{if(!value)throw Error(message)};
 assert(crypto.createHash("sha256").update(bytes).digest("hex")===sidecar.sha256,"Library ajar WebP does not match approved sidecar");
 const variant=registry.assets.find(item=>item.asset_key==="shared.library.hidden_door_ajar");
 assert(!variant,"CA-341 source mapping must not register or activate the staged Library variant");
-assert(app.includes('scene?.scene_id==="act5_inspect_first"&&scene.phase_key==="post_inspection_route"'),"Library ajar mapping is not limited to the authoritative resolved Inspect First phase");
-assert(app.includes('sceneAsset===LIBRARY_AJAR_ASSET_KEY?{fallbackKey:"shared.library"}:{}'),"Inactive/missing ajar candidate does not safely retain the original Library visual");
+// Teacher 15 Dec (CA-410): the passage picture takes the resolved Inspect First phase; the ajar door moves to the discovery panel.
+const passage=JSON.parse(fs.readFileSync("assets/staging/shared.library/variants/hidden_passage/shared.library__hidden_passage.json","utf8")),sha=file=>crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex"),passageDir="assets/staging/shared.library/variants/hidden_passage/";
+assert(sha(passageDir+passage.filename)===passage.sha256&&sha(passageDir+passage.source_filename)===passage.source_png_sha256,"Hidden passage WebP or its retained original does not match the sidecar");
+assert(!registry.assets.some(item=>item.asset_key==="shared.library.hidden_passage"),"Source mapping must not register or activate the staged passage variant");
+assert(app.includes('scene?.scene_id==="act5_inspect_first"&&scene.phase_key==="post_inspection_route")return HIDDEN_PASSAGE_ASSET_KEY;'),"Passage mapping is not limited to the authoritative resolved Inspect First phase");
+assert(app.includes('sceneAsset===HIDDEN_PASSAGE_ASSET_KEY?{fallbackKey:LIBRARY_AJAR_ASSET_KEY}:{}'),"Inactive/missing passage candidate does not fall back to the ajar-door visual");
+assert(app.includes('setS5Asset("act4LibraryImage",LIBRARY_AJAR_ASSET_KEY,{fallbackKey:"shared.library"'),"Discovery panel does not show the ajar door with the original Library as fallback");
+assert(app.split("LIBRARY_AJAR_ASSET_KEY").length===4&&app.split("HIDDEN_PASSAGE_ASSET_KEY").length===4,"Ajar or passage image is mapped somewhere unexpected");
+const video=JSON.parse(fs.readFileSync("assets/video/act12_snakes_approaching/v001/video.act12_snakes_approaching__v001.json","utf8")),videoDir="assets/video/act12_snakes_approaching/v001/";
+assert(sha(videoDir+video.filename)===video.sha256&&sha(videoDir+video.source_filename)===video.source_sha256,"ACT12 video or its retained original does not match the sidecar");
+assert(app.includes(`"./${videoDir}${video.filename}"`)&&!registry.assets.some(item=>/video/.test(item.asset_key+item.asset_type)),"ACT12 video path differs from the sidecar or a video entered the registry");
+assert(/<video id="s6CinematicVideo"[^>]* muted playsinline [^>]*hidden><\/video>/.test(fs.readFileSync("index.html","utf8"))&&!/<video[^>]*(loop|controls|autoplay)/.test(fs.readFileSync("index.html","utf8")),"ACT12 video node must be static, muted, inline, hidden, without loop or controls");
 console.log("CA341 Library image mapping static checks passed.");
