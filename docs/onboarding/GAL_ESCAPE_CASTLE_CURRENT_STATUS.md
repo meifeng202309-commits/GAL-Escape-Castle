@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-15T16:27:14Z
+> Last refreshed: 2026-12-15T16:46:00Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-410 — Teacher visual decisions recorded; final CD design alignment
-CURRENT_GATE          = CA410_TEACHER_DESIGN_APPROVED / REVISED_CD_FEEDBACK / NO_IMPLEMENTATION_GO
-CURRENT_OWNER         = CD — return revised design per Teacher decisions
-NEXT_REQUIRED_ACTION  = CD reconcile Page028 passage, earlier ajar door, Gitte flashlight on departure, 10s video with fade/blackout and static Pages delivery. Teacher decisions recorded; CA/CD agree before source implementation. No GA or production writes.
+CURRENT_SPRINT        = CA-411 — CD301 design aligned; bounded visual implementation
+CURRENT_GATE          = CA411_READY_FOR_IMPLEMENTATION / SOURCE_ONLY / NO_PRODUCTION_GO
+CURRENT_OWNER         = CD — implement CA410/CD301 agreed scope
+NEXT_REQUIRED_ACTION  = CD implement Page028 passage, discovery ajar door with anchor-aware marker, Gitte flashlight on departure, 10s video with existing stage3 hold 2s and fade/blackout; return exact source SHA, migration085 and focused evidence. CA independent audit next. No GA or production writes.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
