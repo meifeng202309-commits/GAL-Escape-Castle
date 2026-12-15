@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-15T02:47:00Z
+> Last refreshed: 2026-12-15T02:56:37Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-405 — CD298 focused closure PASS; release decision pending
-CURRENT_GATE          = CA405_SOURCE_ACCEPTED / WAIT_TEACHER_RELEASE_APPROVAL
-CURRENT_OWNER         = Teacher — approve DB084 and seven-file Pages release
-NEXT_REQUIRED_ACTION  = All required source corrections accepted at 4020e8e0. Teacher decide DB084 then seven exact Pages files (including app.css); no human play preflight on approval. No historical listing or GA.
+CURRENT_SPRINT        = CA-406 — DB084 release approved; live-player preflight pending
+CURRENT_GATE          = CA406_RELEASE_APPROVED / WAIT_NO_HUMAN_PLAY_CONFIRMATION
+CURRENT_OWNER         = Teacher — confirm ROOM-2 clients are not ongoing human play
+NEXT_REQUIRED_ACTION  = Teacher approved DB084 and seven exact Pages files from 4020e8e0. Two recent ROOM-2 player heartbeats; confirm no human game, then CA deploys/verifies DB084 and hands CD Pages. No production mutation or historical listing; no GA.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
