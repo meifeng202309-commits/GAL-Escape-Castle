@@ -1,0 +1,25 @@
+# CA-412 — CD-302 visual amendment focused Level 1 audit
+Date: 2026-12-15 UTC. Disposition: FAIL — one bounded MEDIUM source residual; no production authorization.
+Baseline 561323f8a97055f7501d890e5fb7950054a88900; candidate 43a6663d9f5c3cfa4a760977e4588a767b3457c6; handoff f2f5853eca4451e948f96a41d039d4d9af4e70ef. Authority: CA410_TEACHER_AUTHORIZED_VISUAL_AMENDMENT_20261215.md, CA-411, CD-301, Script V4.0, Codex V2.4, Castle Visual V2.1, CA rules V1.4, Display Mechanism Governance V1.1.
+
+## Findings
+CA412-01 MEDIUM — new static video survives session invalidation and non-active frame dispatch.
+Source proof: src/game/app.js commitPlayerFrame calls syncSprint6SnakeVideo only after the completed/pre-run/starting/act5-handoff/act6-waiting early returns. expirePlayerSession calls stopPolling, resetRunScopedClientState, showJoin; none clears the new video or its run identity. showJoin hides gamePanel, not the video node's own visibility/source. Room reuse migrations 075/082 support interruption and invalidate player sessions. If a room is interrupted while stage 3–9 video is visible, the old player session expires; the video remains loaded/visible at node level and may continue playing. Rejoin to a prepared room calls showGame before refresh; the pre-run confirmed frame never clears the video; stale cinematic picture can remain in Scene even after playback ends. Same omission applies to other early-return frame kinds. Manual Switch Session cleanup alone is insufficient. New mechanism, not the previously Teacher-deferred alarm issue. No server/game progression failure claimed. Closure: new video is hidden, paused, source released and old callbacks cannot restore it on expiry or non-cinematic confirmed frames including pre-run after reuse; new legitimate run begins its own video; focused regression evidence. Keep correction limited to video lifecycle, no old alarm/refactor.
+
+## Accepted source checks
+- Compare base to candidate: 19 changed paths, three commits, no existing migration modified. Canonical Ownership Check PASS: prior separate Teacher amendment and CA-411 authority; no Script/Codex/Visual/catalog changes; inventory consumes approved delta. Teacher entry changes are release-tag only.
+- Page028 exact phase selection and earlier discovery states source-consistent, all roles shared; Linda text retained, marker CSS hidden rule appropriate. Variant follows existing ajar precedent; production projection/Storage activation NOT DONE. Double image failure placeholder rather than tertiary fallback is disclosed and accepted as low-impact, no shared loader redesign.
+- 085: role-gated prospective flashlight insert at grab_complete transition, idempotent inserts, 070 combined action path, existing Pocket text, discovery fact/first choice unchanged. Compared tick body to 036; sole functional change stage3 hold. Checked migrations037–084 for redefinitions of both functions, none; 009 trigger origin. No historical-row migration or new client permission.
+- Video static silent node in Scene inside fading shell, stages3–9, existing stage10 blackout, existing audio functions unchanged. Original PNG and MP4 blob identities preserved (9f3299a7aa1ed0ae08254d48ad8ca3136b034004, 7ba349f7b13b1ef5f178861da92e333048998a45). Delivery blobs present, sizes 359048 and 694560 bytes; sidecars reviewed. Binary hashes/codec/visual content not independently decoded by CA; CD static check and local playback reported.
+- CI workflow metadata independently read: 49599588161, 49599588041, 49599588043 success at exact candidate; SQL regression includes real departure and replay, role/fact/label, both branches cue and timing, ACL. Browser suite checks normal stage progression, late first sight, manual leave, 404 and mid-play error; decoder conditional may skip playback in CI, CD local decode reported. New lifecycle early-return/expiry gap not covered. No CA independent live browser/DB execution claimed.
+
+## Recurring patterns A–F
+A FINDING — video state dispatch bypass on non-active frames and expiry (CA412-01).
+B FINDING — room reuse/session change can retain previous run video; ordinary stage/leave and replay tests otherwise support bounded behavior.
+C PASS source — no new mutation RPC; role possession enforced in trigger, existing ACL retained; timing server-owned.
+D PASS source — no first-choice/discovery fact changes, prospective possession only, no historical rewrite.
+E PASS source — one video node; existing resolver variant and audio authority; canonical provenance accepted; 085 does not replace newer function bodies.
+F FINDING — browser tests exercise active frames and manual leave but not invalidated-session/pre-run lifecycle; CI success not proof of actual media decoding. Real sound, visual perception, physical devices, production asset activation and exact timing NOT VERIFIED.
+
+## Gate and next owner
+CD — bounded source correction CA412-01 only, return exact candidate and focused regression evidence. All other accepted scope remains frozen; no production operations, no GA. No next-scope forecast required for FAIL. CA rechecks this residual and directly adjacent video behavior.
