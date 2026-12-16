@@ -591,6 +591,33 @@ async function cd302Dec15VideoGate(browser,base){
       state.s6Override=cine(4);await refresh(page);await page.waitForFunction(()=>document.body.dataset.s6Stage==="4");assert((await probe(page)).hidden&&errors.length===0,"Video failure disturbed the next stage: "+errors.join(" | "));
       result.failure="hidden; Runtime and next stage unaffected";
     }finally{await context.close()}}
+  // 4. CA412-01: a confirmed frame that is not an active cinematic one, and an expired session, both remove the video;
+  //    no earlier callback restores it; a rejoin to a prepared room stays clean; a new run plays its own video.
+  {const state=newState(cine(5)),{page,context,errors}=await open(state,0),s2="**/rest/v1/rpc/s2_get_player_state",s8="**/rest/v1/rpc/s8_get_player_state",json=body=>({status:200,contentType:"application/json",body:JSON.stringify(body)});
+    const shown=()=>page.waitForFunction(()=>{const n=document.getElementById("s6CinematicVideo");return !n.hidden&&!n.paused}),gone=async label=>{const v=await probe(page);assert(v.hidden&&v.paused&&!v.src,label+": "+JSON.stringify(v))};
+    const stale=async label=>{await page.evaluate(()=>{const n=document.getElementById("s6CinematicVideo");n.dispatchEvent(new Event("loadedmetadata"));document.dispatchEvent(new Event("visibilitychange"))});await page.waitForTimeout(400);await gone(label)};
+    try{
+      await page.waitForFunction(()=>document.getElementById("s6CinematicVideo")?.getAttribute("src"));
+      if(result.supported)await shown();
+      // pre-run frame (room interrupted and prepared again) while the video is showing
+      await page.route(s2,route=>route.fulfill(json({active:false})));await refresh(page);await page.waitForFunction(()=>document.getElementById("sceneTitle")?.textContent.includes("Waiting for formal run"));
+      await gone("Video survived a pre-run frame");await stale("A stale media callback restored the video after a pre-run frame");
+      // the next legitimate run gets its own video
+      await page.unroute(s2);state.s6Override=cine(3,{run_id:"page-run-next"});state.s6Override.run_id="page-run-next";await watch(page);await refresh(page);
+      if(result.supported){await shown();const v=await probe(page);assert(v.plays===1&&v.t<3,"New run did not start its own video from the beginning: "+JSON.stringify(v))}
+      // session invalidated during the cinematic
+      await page.route(s8,route=>route.fulfill({status:400,contentType:"application/json",body:JSON.stringify({message:"Invalid or expired player session."})}));await refresh(page).catch(()=>{});
+      await page.waitForFunction(()=>!document.getElementById("joinPanel")?.classList.contains("hidden")&&document.getElementById("joinStatus")?.textContent.includes("expired"));
+      await gone("Video survived session expiry");await stale("A stale media callback restored the video after session expiry");
+      // rejoin to the prepared room: pre-run frame, nothing of the old cinematic left
+      await page.unroute(s8);await page.route(s2,route=>route.fulfill(json({active:false})));
+      await page.route("**/rest/v1/rpc/s1_join_player",route=>route.fulfill(json({player_id:"00000000-0000-4000-8000-0000000000aa",display_name:"Gitte",role_slot:"GAL-A",session_token:"rejoined-token"})));
+      await page.fill("#roomCode","PAGE1");await page.fill("#joinCode","join-g");await page.click("#joinButton");
+      await page.waitForFunction(()=>!document.getElementById("gamePanel").classList.contains("hidden")&&document.getElementById("sceneTitle")?.textContent.includes("Waiting for formal run"));
+      await gone("Old cinematic video present after rejoining a prepared room");
+      assert(errors.length===0,"Page errors in the invalidation and rejoin sequence: "+errors.join(" | "));
+      result.ca412=result.supported?"removed on pre-run frame and on session expiry; stale callbacks ignored; clean after rejoin; next run plays from the start":"removal checked; playback NOT_RUN (no H.264 decoder)";
+    }finally{await context.close()}}
   return result;
 }
 

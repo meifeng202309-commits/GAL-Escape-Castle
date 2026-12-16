@@ -170,7 +170,11 @@ function cancelSprint8Reveal() {
   sprint8RevealTimer = null;
 }
 
+// Declared here, ahead of every caller, because session expiry and the join view also clear the cinematic video.
+const S6_SNAKE_VIDEO_SRC="./assets/video/act12_snakes_approaching/v001/video.act12_snakes_approaching__v001.mp4",S6_SNAKE_VIDEO_STAGE_OFFSET={3:0,4:2.4,5:3.7,6:4.9,7:6.2,8:7.4,9:8.7};
+let sprint6SnakeVideoRun="",sprint6SnakeVideoStartedAt=0,sprint6SnakeVideoToken=0;
 function resetRunScopedClientState() {
+  syncSprint6SnakeVideo(null);
   currentDiscussion=null;currentSprint3bState=null;currentSprint5State=null;currentSprint6State=null;
   cancelSprint8Reveal();
   sprint8RevealRunId="";sprint6AudioIdentity="";sprint6PendingAudio=null;selectedPocketItem="";
@@ -337,6 +341,8 @@ async function loadPlayerFrame(activeSession) {
 }
 
 function commitPlayerFrame(frame) {
+  // CA412-01: every confirmed frame of any kind decides the cinematic video, before any early return.
+  syncSprint6SnakeVideo(frame.kind==="active"&&frame.sprint6State?.active&&!frame.sprint8State?.active?frame.sprint6State.state:null);
   if(playerCompositionActive&&playerCompositionTarget?.id!=="messageText"){deferredCompositionFrame=frame;return}
   if(imageZoom&&imageZoom.phase!==framePhaseIdentity(frame))closeImageZoom();
   sprint6AudioWarning.hidden=true;
@@ -379,7 +385,6 @@ function commitPlayerFrame(frame) {
   castleVoiceAckPending=Boolean(frame.sprint5State?.active&&frame.sprint5State.state?.phase_key?.startsWith("act6")&&!frame.sprint5State.castle_voice_intro_acknowledged);
   sprint6FrameActive=Boolean(frame.sprint6State?.active);
   if(!sprint6FrameActive)stopSprint6Alarm();
-  syncSprint6SnakeVideo(sprint6FrameActive&&!frame.sprint8State?.active?frame.sprint6State.state:null);
   renderDiscussion(frame.discussionView,activeAct);
   if (frame.sprint8State.active) renderSprint8(frame.sprint8State);
   else if (frame.sprint6State.active) {
@@ -850,13 +855,11 @@ function retryPendingSprint6Audio(){if(sprint6AudioArmed&&sprint6PendingAudio){c
 // Teacher 15 Dec (CA-410): silent 10 s Scene video from the approaching-snakes cue (cinematic stage 3) until the blackout.
 // One static node in index.html, so polls and stage changes never recreate it; it sits inside .shell, so the existing
 // darkening and blackout cover it. The sound path is not touched. Any failure leaves it hidden.
-const S6_SNAKE_VIDEO_SRC="./assets/video/act12_snakes_approaching/v001/video.act12_snakes_approaching__v001.mp4",S6_SNAKE_VIDEO_STAGE_OFFSET={3:0,4:2.4,5:3.7,6:4.9,7:6.2,8:7.4,9:8.7};
-let sprint6SnakeVideoRun="",sprint6SnakeVideoStartedAt=0;
 function syncSprint6SnakeVideo(state){
   const video=document.getElementById("s6CinematicVideo");if(!video)return;
   const stage=state?.phase_key==="act12_cinematic"?Number(state.cinematic_stage):0,active=stage>=3&&stage<=9;
   if(!active){
-    sprint6SnakeVideoRun="";video.hidden=true;
+    sprint6SnakeVideoRun="";sprint6SnakeVideoToken++;video.hidden=true;video.pause();
     const near=["act12_tasks","act12_pressure"].includes(state?.phase_key)||stage===1||stage===2;
     if(near){if(!video.getAttribute("src")){video.src=S6_SNAKE_VIDEO_SRC;video.load()}}
     else if(video.getAttribute("src")){video.pause();video.removeAttribute("src");video.load()}
@@ -866,17 +869,17 @@ function syncSprint6SnakeVideo(state){
   if(sprint6SnakeVideoRun===run)return;
   sprint6SnakeVideoRun=run;sprint6SnakeVideoStartedAt=performance.now()-1000*(S6_SNAKE_VIDEO_STAGE_OFFSET[stage]||0);
   if(!video.getAttribute("src")){video.src=S6_SNAKE_VIDEO_SRC;video.load()}
-  const start=()=>{if(sprint6SnakeVideoRun===run)playSprint6SnakeVideo(video,run)};
+  const token=++sprint6SnakeVideoToken,start=()=>{if(sprint6SnakeVideoToken===token)playSprint6SnakeVideo(video,token)};
   if(video.readyState>=1)start();else video.addEventListener("loadedmetadata",start,{once:true});
 }
-function playSprint6SnakeVideo(video,run){
+function playSprint6SnakeVideo(video,token){
   const position=(performance.now()-sprint6SnakeVideoStartedAt)/1000;
   try{if(position>.3)video.currentTime=Math.min(position,Math.max(0,(video.duration||10)-.05))}catch{}
-  video.play().then(()=>{if(sprint6SnakeVideoRun===run)video.hidden=false;else video.pause()}).catch(()=>{});
+  video.play().then(()=>{if(sprint6SnakeVideoToken===token&&sprint6SnakeVideoRun)video.hidden=false;else video.pause()}).catch(()=>{});
 }
 // A read or decode error after playback began hides the node again, so the ordinary Scene picture returns.
 document.getElementById("s6CinematicVideo")?.addEventListener("error",event=>{event.currentTarget.hidden=true});
-document.addEventListener("visibilitychange",()=>{const video=document.getElementById("s6CinematicVideo");if(video&&!document.hidden&&sprint6SnakeVideoRun&&video.getAttribute("src"))playSprint6SnakeVideo(video,sprint6SnakeVideoRun)});
+document.addEventListener("visibilitychange",()=>{const video=document.getElementById("s6CinematicVideo");if(video&&!document.hidden&&sprint6SnakeVideoRun&&video.getAttribute("src")&&!video.error)playSprint6SnakeVideo(video,sprint6SnakeVideoToken)});
 function setSprint6CinematicMode(state){const cinematic=state.phase_key==="act12_cinematic",stage=cinematic?state.cinematic_stage:0;document.body.classList.toggle("s6-fading",stage>=4&&stage<=9);document.body.classList.toggle("s6-blackout",stage===10);document.body.dataset.s6Stage=String(stage)}
 function scheduleSprint6LeverCenter(payload){if(payload.station_b_stage!=="lever_held"||payload.station_task||sprint6LeverTimer)return;const body={p_room_code:session.room_code,p_session_token:session.session_token,...sprint6Identity(),p_task_value:"lever_center"},pending=requestIdentity("s6_complete_station_v2",`${body.p_expected_phase}.${body.p_expected_step}.${body.p_expected_round}.lever-center`,body);body.p_client_request_id=pending.requestId;sprint6LeverTimer=setTimeout(async()=>{sprint6LeverTimer=null;try{await rpc("s6_complete_station_v2",body);clearRequestIdentity(pending.key);await refreshState()}catch(error){sprint3bStatus.innerHTML=`<span class="bad">${escapeHtml(error.message)}</span>`}},1200)}
 // CD292: each player privately reads one of the three station inscriptions; which one is fixed for the run by the run id.
@@ -1210,6 +1213,7 @@ async function submitChoice(choiceId, choiceLabel) {
 }
 
 function showJoin() {
+  syncSprint6SnakeVideo(null);
   closeImageZoom();
   joinPanel.classList.remove("hidden");
   gamePanel.classList.add("hidden");
