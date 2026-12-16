@@ -1,12 +1,12 @@
 // CD288: every file this page loads carries the same release tag, so a browser never mixes old and new files after a release. Change the tag in index.html, teacher.html and both entry modules together.
-import { getScene } from "../content/scenes.js?v=20261214-cd295";
-import { loadSession, saveSession, clearSession } from "../state/session.js?v=20261214-cd295";
-import { rpc as baseRpc } from "../supabase/client.js?v=20261214-cd295";
-import { installPerformanceTrace } from "../trace/performance-trace.js?v=20261214-cd295";
-import { escapeHtml } from "../utils/html.js?v=20261214-cd295";
-import { resolveLocalizedText } from "../content/localization.generated.js?v=20261214-cd295";
-import { resolveApprovedRuntimePage } from "../content/runtime-page-text.generated.js?v=20261214-cd295";
-import { createAssetResolver } from "./asset-runtime.js?v=20261214-cd295";
+import { getScene } from "../content/scenes.js?v=20261215-cd302";
+import { loadSession, saveSession, clearSession } from "../state/session.js?v=20261215-cd302";
+import { rpc as baseRpc } from "../supabase/client.js?v=20261215-cd302";
+import { installPerformanceTrace } from "../trace/performance-trace.js?v=20261215-cd302";
+import { escapeHtml } from "../utils/html.js?v=20261215-cd302";
+import { resolveLocalizedText } from "../content/localization.generated.js?v=20261215-cd302";
+import { resolveApprovedRuntimePage } from "../content/runtime-page-text.generated.js?v=20261215-cd302";
+import { createAssetResolver } from "./asset-runtime.js?v=20261215-cd302";
 
 const joinPanel = document.getElementById("joinPanel");
 const gamePanel = document.getElementById("gamePanel");
@@ -170,7 +170,11 @@ function cancelSprint8Reveal() {
   sprint8RevealTimer = null;
 }
 
+// Declared here, ahead of every caller, because session expiry and the join view also clear the cinematic video.
+const S6_SNAKE_VIDEO_SRC="./assets/video/act12_snakes_approaching/v001/video.act12_snakes_approaching__v001.mp4",S6_SNAKE_VIDEO_STAGE_OFFSET={3:0,4:2.4,5:3.7,6:4.9,7:6.2,8:7.4,9:8.7};
+let sprint6SnakeVideoRun="",sprint6SnakeVideoStartedAt=0,sprint6SnakeVideoToken=0;
 function resetRunScopedClientState() {
+  syncSprint6SnakeVideo(null);
   currentDiscussion=null;currentSprint3bState=null;currentSprint5State=null;currentSprint6State=null;
   cancelSprint8Reveal();
   sprint8RevealRunId="";sprint6AudioIdentity="";sprint6PendingAudio=null;selectedPocketItem="";
@@ -194,6 +198,7 @@ messageText.addEventListener("keydown", (event) => {
   }
 });
 function switchPlayerSession() {
+  syncSprint6SnakeVideo(null);
   clearSession();
   session = null;
   stopPolling();
@@ -336,6 +341,8 @@ async function loadPlayerFrame(activeSession) {
 }
 
 function commitPlayerFrame(frame) {
+  // CA412-01: every confirmed frame of any kind decides the cinematic video, before any early return.
+  syncSprint6SnakeVideo(frame.kind==="active"&&frame.sprint6State?.active&&!frame.sprint8State?.active?frame.sprint6State.state:null);
   if(playerCompositionActive&&playerCompositionTarget?.id!=="messageText"){deferredCompositionFrame=frame;return}
   if(imageZoom&&imageZoom.phase!==framePhaseIdentity(frame))closeImageZoom();
   sprint6AudioWarning.hidden=true;
@@ -592,8 +599,8 @@ const ACT1_CHOICES = {
 const MEETING_CHOICES = [["library","act02.004"],["great_hall","act02.005"],["main_gate","act02.006"],["west_tower","act02.007"],["chapel","act02.008"],["help","act02.009"]];
 const LOCATION_KEYS = {library:"act01-g.009",great_hall:"act01-g.010",main_gate:"act01-g.011",west_tower:"act01-g.012",chapel:"act01-g.013"};
 const ROUTE_CHOICES = [["known","act04-05.005"],["unknown","act04-05.006"],["inspect","act04-05.007"],["ask","act04-05.008"]];
-const LIBRARY_AJAR_ASSET_KEY="shared.library.hidden_door_ajar";
-function sprint3bSceneAssetKey(state){const scene=state?.scene,me=state?.me;if(scene?.scene_id==="act5_inspect_first"&&scene.phase_key==="post_inspection_route")return LIBRARY_AJAR_ASSET_KEY;if(scene?.scene_id==="act3_library"&&me?.player_location==="library")return"shared.library";return null}
+const LIBRARY_AJAR_ASSET_KEY="shared.library.hidden_door_ajar",HIDDEN_PASSAGE_ASSET_KEY="shared.library.hidden_passage";
+function sprint3bSceneAssetKey(state){const scene=state?.scene,me=state?.me;if(scene?.scene_id==="act5_inspect_first"&&scene.phase_key==="post_inspection_route")return HIDDEN_PASSAGE_ASSET_KEY;if(scene?.scene_id==="act3_library"&&me?.player_location==="library")return"shared.library";return null}
 const S5_PRIVATE=[["main_gate","act08.001"],["west_tower","act08.002"],["compare","act08.003"],["follow_group","act08.004"]];
 const S6_DOORS=[["red","act09.011"],["blue","act09.012"],["black","act09.013"]];
 const DISPLAY_NAME_BY_ROLE={"GAL-A":"Gitte","GAL-B":"Anna","GAL-C":"Linda"};
@@ -670,12 +677,17 @@ function act4ComparisonHtml() {
 function act4RevealHtml(){return""}
 
 async function hydrateAct4Comparison() {
-  const [,library]=await Promise.all([setS5Asset("act4MapImage","prop_gitte_castle_map"),setS5Asset("act4LibraryImage","shared.library")]);
-  const marker=document.querySelector('.act4-door-marker[data-anchor="library_unknown_door"]');
-  const door=anchor(library,"library_unknown_door");
-  if(!marker||!door)return;
-  Object.assign(marker.style,{left:`${door.x_percent}%`,top:`${door.y_percent}%`,width:`${door.width_percent}%`,height:`${door.height_percent}%`});
-  marker.hidden=false;
+  // Teacher 15 Dec (CA-410): from the discovery of the unmapped door the library is shown with the door ajar.
+  // The door marker is drawn only when the picture actually shown carries the door anchor.
+  const placeMarker=asset=>{
+    const marker=document.querySelector('.act4-door-marker[data-anchor="library_unknown_door"]'),door=anchor(asset,"library_unknown_door");
+    if(!marker)return;
+    if(!door){marker.hidden=true;return}
+    Object.assign(marker.style,{left:`${door.x_percent}%`,top:`${door.y_percent}%`,width:`${door.width_percent}%`,height:`${door.height_percent}%`});
+    marker.hidden=false;
+  };
+  const [,library]=await Promise.all([setS5Asset("act4MapImage","prop_gitte_castle_map"),setS5Asset("act4LibraryImage",LIBRARY_AJAR_ASSET_KEY,{fallbackKey:"shared.library",onFallback:()=>void trialAssetResolver.resolve("shared.library").then(placeMarker)})]);
+  placeMarker(library);
 }
 
 function renderSprint3b(state,pocket) {
@@ -701,7 +713,7 @@ function renderSprint3b(state,pocket) {
   setStableHtml(sprint3bText,(showAct4Comparison?act4ComparisonHtml():sceneAsset?`<img id="s3bSceneImage" class="s5-scene" data-asset-key="${escapeHtml(sceneAsset)}" alt="">`:"")+(scene.phase_key==="route_update"
     ? `<div class="bilingual">${meetingRoutePageHtml(runtimePage,state.flow?.meeting_resolution_source==="system_fallback")||`${localizedTemplateHtml("act02.032",{location:routeLocationKey ? resolveLocalizedText(routeLocationKey) : ""})}${localizedHtml("act02.033")}`}</div>`
     : `<div class="bilingual">${runtimePage===28?inspectFirstPageHtml(Boolean(state.my_post_inspection_vote),state.flow?.route_ballot_resolution_source==="system_fallback"):approvedRuntimePageHtml(runtimePage)||routeConsequenceHtml}</div>${libraryDiscoveryWaitingHtml}${libraryDiscoveryHtml}${state.scene.phase_key==="post_inspection_route"&&!runtimePage ? `<div class="bilingual">${localizedHtml("act04-05.016")}${localizedHtml("act04-05.017")}</div>` : ""}`)+act4RevealHtml(state.act4_revealed));
-  if(sceneAsset)void setS5Asset("s3bSceneImage",sceneAsset,sceneAsset===LIBRARY_AJAR_ASSET_KEY?{fallbackKey:"shared.library"}:{});
+  if(sceneAsset)void setS5Asset("s3bSceneImage",sceneAsset,sceneAsset===HIDDEN_PASSAGE_ASSET_KEY?{fallbackKey:LIBRARY_AJAR_ASSET_KEY}:{});
   if(libraryDiscovery)void hydrateLibraryDiscovery();
   if(showAct4Comparison)hydrateAct4Comparison();
   if (scene.scene_id==="act1_wake_up" && me.act1_stage==="opening") html=`<button type="button" data-s3b-rpc="s3b_ack_act1_opening">${localizedHtml("common.004")}</button>`;
@@ -840,6 +852,34 @@ async function markSprint6AudioConsumed(occurrenceId,outcome="ended"){if(!occurr
 function clearSprint6Status(){if(interactionStatusActive(sprint3bStatus))return;sprint3bStatus.textContent="";delete sprint3bStatus.dataset.sprint6Status}
 async function playSprint6Audio(key,asset,occurrenceId){const url=sprint6AudioUrls.get(key)||`https://qdcbdcjobzytzhnhfwyn.supabase.co/storage/v1/object/public/${asset.storage_path}`,audio=new Audio(url);audio.preload="auto";audio.volume=key==="audio.wet_scraping"?0:sprint6AudioVolume();audio.dataset.occurrenceId=occurrenceId||"";sprint6AudioHandles.set(key,audio);audio.addEventListener("ended",()=>{sprint6AudioHandles.delete(key);markSprint6AudioConsumed(occurrenceId)},{once:true});try{await audio.play();sprint6PendingAudio=null;if(sprint3bStatus.dataset.sprint6Status==="audio-blocked")clearSprint6Status();if(key==="audio.wet_scraping")fadeSprint6Audio(audio,1500)}catch(error){sprint6PendingAudio={key,asset,occurrenceId};console.warn("Sprint6 audio playback paused",key,error);sprint3bStatus.dataset.sprint6Status="audio-blocked";sprint3bStatus.innerHTML=localizedHtml("runtime.audio.blocked")}}
 function retryPendingSprint6Audio(){if(sprint6AudioArmed&&sprint6PendingAudio){const pending=sprint6PendingAudio;sprint6PendingAudio=null;playSprint6Audio(pending.key,pending.asset,pending.occurrenceId)}}
+// Teacher 15 Dec (CA-410): silent 10 s Scene video from the approaching-snakes cue (cinematic stage 3) until the blackout.
+// One static node in index.html, so polls and stage changes never recreate it; it sits inside .shell, so the existing
+// darkening and blackout cover it. The sound path is not touched. Any failure leaves it hidden.
+function syncSprint6SnakeVideo(state){
+  const video=document.getElementById("s6CinematicVideo");if(!video)return;
+  const stage=state?.phase_key==="act12_cinematic"?Number(state.cinematic_stage):0,active=stage>=3&&stage<=9;
+  if(!active){
+    sprint6SnakeVideoRun="";sprint6SnakeVideoToken++;video.hidden=true;video.pause();
+    const near=["act12_tasks","act12_pressure"].includes(state?.phase_key)||stage===1||stage===2;
+    if(near){if(!video.getAttribute("src")){video.src=S6_SNAKE_VIDEO_SRC;video.load()}}
+    else if(video.getAttribute("src")){video.pause();video.removeAttribute("src");video.load()}
+    return;
+  }
+  const run=`${state.run_id||""}`;
+  if(sprint6SnakeVideoRun===run)return;
+  sprint6SnakeVideoRun=run;sprint6SnakeVideoStartedAt=performance.now()-1000*(S6_SNAKE_VIDEO_STAGE_OFFSET[stage]||0);
+  if(!video.getAttribute("src")){video.src=S6_SNAKE_VIDEO_SRC;video.load()}
+  const token=++sprint6SnakeVideoToken,start=()=>{if(sprint6SnakeVideoToken===token)playSprint6SnakeVideo(video,token)};
+  if(video.readyState>=1)start();else video.addEventListener("loadedmetadata",start,{once:true});
+}
+function playSprint6SnakeVideo(video,token){
+  const position=(performance.now()-sprint6SnakeVideoStartedAt)/1000;
+  try{if(position>.3)video.currentTime=Math.min(position,Math.max(0,(video.duration||10)-.05))}catch{}
+  video.play().then(()=>{if(sprint6SnakeVideoToken===token&&sprint6SnakeVideoRun)video.hidden=false;else video.pause()}).catch(()=>{});
+}
+// A read or decode error after playback began hides the node again, so the ordinary Scene picture returns.
+document.getElementById("s6CinematicVideo")?.addEventListener("error",event=>{event.currentTarget.hidden=true});
+document.addEventListener("visibilitychange",()=>{const video=document.getElementById("s6CinematicVideo");if(video&&!document.hidden&&sprint6SnakeVideoRun&&video.getAttribute("src")&&!video.error)playSprint6SnakeVideo(video,sprint6SnakeVideoToken)});
 function setSprint6CinematicMode(state){const cinematic=state.phase_key==="act12_cinematic",stage=cinematic?state.cinematic_stage:0;document.body.classList.toggle("s6-fading",stage>=4&&stage<=9);document.body.classList.toggle("s6-blackout",stage===10);document.body.dataset.s6Stage=String(stage)}
 function scheduleSprint6LeverCenter(payload){if(payload.station_b_stage!=="lever_held"||payload.station_task||sprint6LeverTimer)return;const body={p_room_code:session.room_code,p_session_token:session.session_token,...sprint6Identity(),p_task_value:"lever_center"},pending=requestIdentity("s6_complete_station_v2",`${body.p_expected_phase}.${body.p_expected_step}.${body.p_expected_round}.lever-center`,body);body.p_client_request_id=pending.requestId;sprint6LeverTimer=setTimeout(async()=>{sprint6LeverTimer=null;try{await rpc("s6_complete_station_v2",body);clearRequestIdentity(pending.key);await refreshState()}catch(error){sprint3bStatus.innerHTML=`<span class="bad">${escapeHtml(error.message)}</span>`}},1200)}
 // CD292: each player privately reads one of the three station inscriptions; which one is fixed for the run by the run id.
@@ -1173,6 +1213,7 @@ async function submitChoice(choiceId, choiceLabel) {
 }
 
 function showJoin() {
+  syncSprint6SnakeVideo(null);
   closeImageZoom();
   joinPanel.classList.remove("hidden");
   gamePanel.classList.add("hidden");

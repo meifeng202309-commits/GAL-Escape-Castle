@@ -120,3 +120,4 @@ th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px;vertical-
 #formalSceneMount img:not(.trial-asset-placeholder),#pocketMount img.v4-pocket-media:not(.trial-asset-placeholder),#sprint3bText img.v4-pocket-media:not(.trial-asset-placeholder),#sprint3bText img.s5-scene:not(.trial-asset-placeholder){cursor:zoom-in}
 #sprint3bText .localized-line{display:block}
 .image-zoom{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#050608;cursor:zoom-out}.image-zoom img{display:block;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;object-fit:contain}
+.act4-door-marker[hidden]{display:none}.s6-cinematic-video{background:#000}.s6-cinematic-video[hidden]{display:none}.v4-scene-region:has(#s6CinematicVideo:not([hidden])) #formalSceneMount>.s6-scene-wrap{display:none}
