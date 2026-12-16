@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-15T17:31:07Z
+> Last refreshed: 2026-12-16T02:32:35Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-412 — CD302 focused visual amendment audit
-CURRENT_GATE          = CA412_FAIL_ONE_BOUNDED_VIDEO_LIFECYCLE_RESIDUAL / NO_PRODUCTION_GO
-CURRENT_OWNER         = CD — CA412-01 bounded source correction
-NEXT_REQUIRED_ACTION  = CD correct new video cleanup on session expiry and non-active confirmed frames, return exact correction SHA and focused regression evidence. Other CD302 scope accepted at source level, no production approval, no GA. CA recheck next.
+CURRENT_SPRINT        = CA-413 — CD303 visual amendment source closure
+CURRENT_GATE          = CA413_PASS_SOURCE / CA412-01_CLOSED / PRODUCTION_HOLD
+CURRENT_OWNER         = Teacher — explicit production release decision
+NEXT_REQUIRED_ACTION  = Teacher decide bounded production release of DB085, hidden_passage asset activation, exact five frontend files and static MP4 from b0e8b380. CD executes only after approval; CA verifies deployment evidence. No GA.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
