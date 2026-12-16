@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-16T02:32:35Z
+> Last refreshed: 2026-12-16T02:45:05Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-413 — CD303 visual amendment source closure
-CURRENT_GATE          = CA413_PASS_SOURCE / CA412-01_CLOSED / PRODUCTION_HOLD
-CURRENT_OWNER         = Teacher — explicit production release decision
-NEXT_REQUIRED_ACTION  = Teacher decide bounded production release of DB085, hidden_passage asset activation, exact five frontend files and static MP4 from b0e8b380. CD executes only after approval; CA verifies deployment evidence. No GA.
+CURRENT_SPRINT        = CA-414 — Teacher approved bounded production release
+CURRENT_GATE          = CA414_TEACHER_APPROVED / CONDITIONAL_PRODUCTION_GO / QUIET_PREFLIGHT_REQUIRED
+CURRENT_OWNER         = CD — verify quiet preflight and execute bounded approved release
+NEXT_REQUIRED_ACTION  = CD establish no real gameplay active, then deploy DB085, activate hidden_passage, publish exact five frontend files and static MP4 from b0e8b380; report evidence or blocker to CA. No interruption authorization, no GA.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
