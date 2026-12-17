@@ -7,12 +7,13 @@ NEXT_OWNER: Teacher
 
 CA independently reviewed CD-307 candidate commit d46aa594ac9a024d0c278cc1e57f544b04154a8e and the five WebPs/sidecars.
 
-Four candidates are approved in their sidecars and visually consistent with the Teacher-supplied art:
-- opening.gitte_room v003 (signature correction itself remains PENDING_REVIEW)
+Four of the five candidates are marked APPROVED in their sidecars and visually consistent with the Teacher-supplied art:
 - prop.golden_key v002
 - opening.linda_study v003
 - ending.castle_exterior v003
 - opening.anna_room v003 (lit candle accepted under Teacher's latest direct instruction)
+
+The fifth candidate, opening.gitte_room v003, is staged but remains PENDING_REVIEW for the corrected signature.
 
 Only remaining Teacher review: Gitte room v003 signature spelling. CD preserved the original PNG unchanged, separately corrected the spelling by rearranging the existing glyphs, and derived the runtime WebP from the corrected source. CA visually inspected the candidate and confirms it reads “By Louise”. Please inspect:
 https://github.com/meifeng202309-commits/GAL-Escape-Castle/blob/remediation/sprint9-structural-v1/assets/staging/opening.gitte_room/v003/opening.gitte_room__v003.webp
