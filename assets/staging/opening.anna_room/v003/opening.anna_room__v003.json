@@ -1,0 +1,26 @@
+{
+  "asset_key": "opening.anna_room",
+  "display_name": "Anna's Room",
+  "asset_type": "image",
+  "version": 3,
+  "status": "APPROVED",
+  "teacher_review": "APPROVED",
+  "runtime_required": true,
+  "continuity_refs": [
+    "MASTER-02"
+  ],
+  "paired_asset_group": null,
+  "required_anchors": [],
+  "filename": "opening.anna_room__v003.webp",
+  "width_px": 2048,
+  "height_px": 1152,
+  "sha256": "a2f731c75859e610d2d8641bc60ca28be82928de1e3520cad54e4b94c19321c5",
+  "source_png_filename": "田田生成 Anna 睡房 with signature.png",
+  "source_png_sha256": "3d6665062957f4724c1741d91c19c02371ce26ffd9abdeee30ae05e5bbefa7bd",
+  "source_png_width_px": 2048,
+  "source_png_height_px": 1152,
+  "visible_signature": "By Tina",
+  "source_note": "Teacher uploaded this signed PNG to assets/staging on 2026-12-17 (commit 8177b42c) for the CA-415 signed-image batch. The PNG is preserved byte-for-byte in source/.",
+  "revision_note": "Runtime WebP derived by CD from the Teacher's PNG (RGB, quality 90, native size). The Teacher confirmed on 2026-12-17 that this picture is to be taken as it is (the lit candle is accepted).",
+  "technical_notes": "Candidate only: latest_version raised, active_version unchanged. Production upload and activation are a separate CA-owned gate."
+}

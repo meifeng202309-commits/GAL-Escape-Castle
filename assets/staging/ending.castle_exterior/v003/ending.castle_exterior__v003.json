@@ -1,0 +1,26 @@
+{
+  "asset_key": "ending.castle_exterior",
+  "display_name": "Final Castle Exterior",
+  "asset_type": "image",
+  "version": 3,
+  "status": "APPROVED",
+  "teacher_review": "APPROVED",
+  "runtime_required": true,
+  "continuity_refs": [
+    "MASTER-01"
+  ],
+  "paired_asset_group": null,
+  "required_anchors": [],
+  "filename": "ending.castle_exterior__v003.webp",
+  "width_px": 2048,
+  "height_px": 1152,
+  "sha256": "e06f9464d21c4c64a136c1df76032682101a366720d7918dff2952bc1a9da3eb",
+  "source_png_filename": "田田-No.21 game over with signature.png",
+  "source_png_sha256": "077618d01f43471eb8bca7bcf5f3a08e986cba6f126a3ef5bba89e4a9c251a5c",
+  "source_png_width_px": 2048,
+  "source_png_height_px": 1152,
+  "visible_signature": "by Tina",
+  "source_note": "Teacher uploaded this signed PNG to assets/staging on 2026-12-17 (commit 8177b42c) for the CA-415 signed-image batch. The PNG is preserved byte-for-byte in source/.",
+  "revision_note": "Runtime WebP derived by CD from the Teacher's PNG (RGB, quality 90, native size). No content change.",
+  "technical_notes": "Candidate only: latest_version raised, active_version unchanged. Production upload and activation are a separate CA-owned gate."
+}

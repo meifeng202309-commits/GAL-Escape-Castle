@@ -1,0 +1,28 @@
+{
+  "asset_key": "opening.gitte_room",
+  "display_name": "Gitte's Room",
+  "asset_type": "image",
+  "version": 3,
+  "status": "PENDING_REVIEW",
+  "teacher_review": "PENDING_REVIEW",
+  "runtime_required": true,
+  "continuity_refs": [
+    "MASTER-02"
+  ],
+  "paired_asset_group": null,
+  "required_anchors": [],
+  "filename": "opening.gitte_room__v003.webp",
+  "width_px": 2048,
+  "height_px": 1151,
+  "sha256": "17b91a37ecdfab842292cc7b685bb01749f14579a3deb80e8f1633baf161a4f3",
+  "source_png_filename": "Gitte room by Louise with Signature.png",
+  "source_png_sha256": "9d55210b68fa090777335e103efb3ca8be277e8a4da71725132e7488ab13851c",
+  "source_png_width_px": 2848,
+  "source_png_height_px": 1600,
+  "visible_signature": "By Louise",
+  "corrected_png_filename": "Gitte room by Louise with Signature__spelling_corrected.png",
+  "corrected_png_sha256": "afe93cd0493842e83deb849782db6cf771c7f7a685d0edee1aa95a5798e861c2",
+  "source_note": "Teacher uploaded this signed PNG to assets/staging on 2026-12-17 (commit 8177b42c) for the CA-415 signed-image batch. The PNG is preserved byte-for-byte in source/.",
+  "revision_note": "Runtime WebP derived by CD from the Teacher's PNG (RGB, quality 90, scaled to 2048 px wide). On the Teacher's direct instruction of 2026-12-17 the signature spelling was corrected from 'By Lousie' to 'By Louise' by reordering the picture's own 's' and 'i' glyphs inside a 110 x 46 px box of the 2848 x 1600 source; no other pixel differs from the Teacher's PNG. The uncorrected PNG is kept unchanged in source/.",
+  "technical_notes": "Candidate only: latest_version raised, active_version unchanged. Production upload and activation are a separate CA-owned gate."
+}

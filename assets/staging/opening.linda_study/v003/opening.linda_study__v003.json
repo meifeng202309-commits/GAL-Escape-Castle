@@ -1,0 +1,27 @@
+{
+  "asset_key": "opening.linda_study",
+  "display_name": "Linda's Study",
+  "asset_type": "image",
+  "version": 3,
+  "status": "APPROVED",
+  "teacher_review": "APPROVED",
+  "runtime_required": true,
+  "continuity_refs": [
+    "MASTER-02",
+    "MASTER-04"
+  ],
+  "paired_asset_group": null,
+  "required_anchors": [],
+  "filename": "opening.linda_study__v003.webp",
+  "width_px": 1932,
+  "height_px": 1280,
+  "sha256": "c59924f4971a0bb5f248f077e4bb8eed809fcb0b5799223be501d375c80c2beb",
+  "source_png_filename": "Linda_room by Adora.png",
+  "source_png_sha256": "ec11003edc2e8c563a095a9c614e971f6b08b1566135332d9308911f21ae96ca",
+  "source_png_width_px": 1932,
+  "source_png_height_px": 1280,
+  "visible_signature": "By Adora",
+  "source_note": "Teacher uploaded this signed PNG to assets/staging on 2026-12-17 (commit 8177b42c) for the CA-415 signed-image batch. The PNG is preserved byte-for-byte in source/.",
+  "revision_note": "Runtime WebP derived by CD from the Teacher's PNG (RGB, quality 90, native size). No content change.",
+  "technical_notes": "Candidate only: latest_version raised, active_version unchanged. Production upload and activation are a separate CA-owned gate."
+}

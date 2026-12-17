@@ -1,0 +1,26 @@
+{
+  "asset_key": "prop.golden_key",
+  "display_name": "Golden Key",
+  "asset_type": "image",
+  "version": 2,
+  "status": "APPROVED",
+  "teacher_review": "APPROVED",
+  "runtime_required": true,
+  "continuity_refs": [
+    "MASTER-04"
+  ],
+  "paired_asset_group": null,
+  "required_anchors": [],
+  "filename": "prop.golden_key__v002.webp",
+  "width_px": 2048,
+  "height_px": 1542,
+  "sha256": "91a44d046fcecaab76b6669b5f14eb6b0bfe23dfe85152c5aabe63dd051baf76",
+  "source_png_filename": "Golden Key by Louise.png",
+  "source_png_sha256": "5287a5051b8822bf7cc68996dc7b2321fa0a8cf7d0c091d63cca0e8932dec26f",
+  "source_png_width_px": 2350,
+  "source_png_height_px": 1769,
+  "visible_signature": "By Louise",
+  "source_note": "Teacher uploaded this signed PNG to assets/staging on 2026-12-17 (commit 8177b42c) for the CA-415 signed-image batch. The PNG is preserved byte-for-byte in source/.",
+  "revision_note": "Runtime WebP derived by CD from the Teacher's PNG (RGB, quality 90, scaled to 2048 px wide). No content change.",
+  "technical_notes": "Candidate only: latest_version raised, active_version unchanged. Production upload and activation are a separate CA-owned gate."
+}
