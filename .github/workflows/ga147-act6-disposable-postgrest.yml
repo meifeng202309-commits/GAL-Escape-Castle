@@ -25,6 +25,8 @@ on:
       - tests/act9-asset-variants-postgresql.sql
       - tests/ca331-act9-registry-release-rehearsal.sql
       - tests/ca342-library-ajar-release-rehearsal.sql
+      - scripts/ca420-publish-selected-assets.mjs
+      - tests/ca420-selected-asset-publication-rehearsal.mjs
       - assets/asset-registry.json
       - .github/workflows/ga147-act6-disposable-postgrest.yml
   workflow_dispatch:
@@ -153,3 +155,8 @@ jobs:
           payload='{"role":"anon","exp":4102444800}'
           jwt="$(node -e 'const c=require("crypto"),b=x=>Buffer.from(x).toString("base64url"),h=process.argv[1],p=process.argv[2],s=process.env.PGRST_JWT_SECRET,m=b(h)+"."+b(p);process.stdout.write(m+"."+c.createHmac("sha256",s).update(m).digest("base64url"))' "$header" "$payload")"
           GAL_NONPROD_SUPABASE_URL=http://127.0.0.1:3000 GAL_NONPROD_SUPABASE_ANON_KEY="$jwt" GAL_NONPROD_POSTGREST_DIRECT=1 node tests/sprint8-live-e2e.js
+      - name: Rehearse CA420 selected asset publication runner (last step; resets disposable asset tables)
+        shell: bash
+        run: |
+          set -euo pipefail
+          GAL_NONPROD_SUPABASE_URL=http://127.0.0.1:3000 node tests/ca420-selected-asset-publication-rehearsal.mjs
