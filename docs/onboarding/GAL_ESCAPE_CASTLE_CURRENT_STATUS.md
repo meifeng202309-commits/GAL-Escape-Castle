@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-16T02:45:05Z
+> Last refreshed: 2026-12-17T11:43:12Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-414 — Teacher approved bounded production release
-CURRENT_GATE          = CA414_TEACHER_APPROVED / CONDITIONAL_PRODUCTION_GO / QUIET_PREFLIGHT_REQUIRED
-CURRENT_OWNER         = CD — verify quiet preflight and execute bounded approved release
-NEXT_REQUIRED_ACTION  = CD establish no real gameplay active, then deploy DB085, activate hidden_passage, publish exact five frontend files and static MP4 from b0e8b380; report evidence or blocker to CA. No interruption authorization, no GA.
+CURRENT_SPRINT        = CA-416 — CD307 signed-image staging audit
+CURRENT_GATE          = CA416_PASS_STAGING / GITTE_SIGNATURE_TEACHER_REVIEW_PENDING / NO_PRODUCTION_ACTIVATION
+CURRENT_OWNER         = Teacher — review corrected Gitte v003 signature
+NEXT_REQUIRED_ACTION  = Teacher inspect opening.gitte_room v003 WebP and accept/reject “By Louise”; CA then handles separate production asset activation and outstanding DB085/hidden_passage release. Four other signed-image candidates approved; active_version unchanged.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
@@ -42,8 +42,8 @@ GA checkpoint GA-100 retained. CA410 reviews CA401–410: Dec11 DB083/Pages and 
 
 ```text
 GA_CHECKPOINT = GA-100
-CA_CHECKPOINT = CA-410
-CD_CHECKPOINT = CD-280
+CA_CHECKPOINT = CA-416
+CD_CHECKPOINT = CD-307
 VA_CHECKPOINT = NONE
 ISA_CHECKPOINT = NONE
 ```
