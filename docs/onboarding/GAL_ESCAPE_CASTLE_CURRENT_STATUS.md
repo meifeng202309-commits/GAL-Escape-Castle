@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-17T15:30:29Z
+> Last refreshed: 2026-12-17T15:49:44Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-423 — six images uploaded; public byte verification
-CURRENT_GATE          = DB085_PASS / CD305_PAGES_PASS / SIX_STORAGE_OBJECTS_PRESENT / BYTE_VERIFICATION_PENDING
-CURRENT_OWNER         = CD — public HTTP readback and SHA-256 for six exact objects
-NEXT_REQUIRED_ACTION  = Teacher uploaded six exact paths; metadata sizes/MIME match. CA HTTPS DNS failed; CD performs credential-free public GET/hash batch then CA activates and verifies. No production activation yet; leave redundant ending (1) object untouched.
+CURRENT_SPRINT        = CA-424 — six approved images activated; next human trial
+CURRENT_GATE          = DB085_PASS / CD305_PAGES_PASS / SIX_IMAGES_ACTIVE_RESOLVER_PASS / HUMAN_TRIAL_NOT_RUN
+CURRENT_OWNER         = Teacher — next human trial
+NEXT_REQUIRED_ACTION  = Teacher can begin new human trial. CD311 public byte verification PASS; CA424 activated all six, 32 ACTIVE, preserved library/ajar/audio and non-target projection, cleanup verified. Real browser/gameplay NOT_RUN. No CD access changes. See docs/releases/ca421-storage-upload/CA424_RELEASE_RESULT.md
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
@@ -42,8 +42,8 @@ GA checkpoint GA-100 retained. CA410 reviews CA401–410: Dec11 DB083/Pages and 
 
 ```text
 GA_CHECKPOINT = GA-100
-CA_CHECKPOINT = CA-423
-CD_CHECKPOINT = CD-310
+CA_CHECKPOINT = CA-424
+CD_CHECKPOINT = CD-311
 VA_CHECKPOINT = NONE
 ISA_CHECKPOINT = NONE
 ```
