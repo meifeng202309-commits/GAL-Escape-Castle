@@ -30,6 +30,8 @@ Read in this order:
 7. unresolved Action Log items whose `next_owner` is your role
 8. newer relevant `agent-comms` addressed to your role or ALL
 
+CA/CD efficiency rule (Teacher approved 2026-12-17): read `docs/plans/GAL_ESCAPE_CASTLE_LEAN_DEVELOPMENT_RULES_V2.0.md` as the active operational priority for task packaging, review cadence and handoffs. It supersedes conflicting routine process requirements, not protected production authorization or substantive invariants.
+
 CA-specific version rule:
 
 - if the New Member Guide names an older `GAL_ESCAPE_CASTLE_CA_CODING_AUDIT_RULES_V*.md`, CA must use the **highest version marked ACTIVE** in `docs/onboarding/`;

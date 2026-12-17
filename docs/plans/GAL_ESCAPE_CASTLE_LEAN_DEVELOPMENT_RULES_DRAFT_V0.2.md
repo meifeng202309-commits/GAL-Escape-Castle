@@ -1,8 +1,8 @@
-# GAL Escape Castle — 提高开发效率，简化繁复流程规则 V0.2（Teacher 已批准，ACTIVE）
+# GAL Escape Castle — 提高开发效率，简化繁复流程规则 V0.2（历史版本，CA/CD operational workflow superseded）
 
 Date: 2026-11-23
 Author: CA, on Teacher request, after separate CD/GA critical reviews
-Status: **ACTIVE — Teacher approved 2026-11-23 (Asia/Singapore)**
+Status: SUPERSEDED for CA/CD operational workflow by `docs/plans/GAL_ESCAPE_CASTLE_LEAN_DEVELOPMENT_RULES_V2.0.md` (Teacher approved 2026-12-17); historical approval retained.
 Inputs:
 - `docs/plans/GAL_ESCAPE_CASTLE_LEAN_DEVELOPMENT_RULES_DRAFT_V0.1.md`
 - `agent-comms/CD_to_CA_20261123T_lean-development-v01-critical-review.md` (AMEND)

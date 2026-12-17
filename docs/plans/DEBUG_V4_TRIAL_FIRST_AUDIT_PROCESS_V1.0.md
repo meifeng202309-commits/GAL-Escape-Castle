@@ -2,8 +2,8 @@
 
 Date: 2026-10-21
 Owner: CA
-Status: ACTIVE — baseline Trial-First principles; on operational workflow overlaps, Teacher-approved Lean Development V0.2 (2026-11-23) takes priority, without changing protected production permissions
-Operational priority: `docs/plans/GAL_ESCAPE_CASTLE_LEAN_DEVELOPMENT_RULES_DRAFT_V0.2.md` (ACTIVE; filename retains draft historical suffix). Do not duplicate checks, reviews or stage gates from both documents.
+Status: ACTIVE — baseline Trial-First principles; Teacher-approved Lean Development V2.0 takes priority for CA/CD operational workflow, without changing protected production permissions
+Operational priority: `docs/plans/GAL_ESCAPE_CASTLE_LEAN_DEVELOPMENT_RULES_V2.0.md` (ACTIVE). Do not duplicate checks, reviews or stage gates.
 Parent: docs/plans/Debug Implementation Plan V4.md
 
 ## 1. 最高目标与边界
