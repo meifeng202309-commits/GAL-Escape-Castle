@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-17T14:42:49Z
+> Last refreshed: 2026-12-17T15:30:29Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-422 — Lean Development V2.0 ACTIVE; CA-421 six-image package continues
-CURRENT_GATE          = DB085_PASS / CD305_PAGES_PASS / SIX_ASSETS_APPROVED_NOT_PUBLISHED / DASHBOARD_PACKAGE_PENDING
-CURRENT_OWNER         = CD — prepare exact six WebP upload package; CA verifies
-NEXT_REQUIRED_ACTION  = CD completes CA-421 exact six-image upload package as one work package under V2.0; CA brief final check, necessary Dashboard upload, then authorized DB lifecycle and verification without micro-gates. No further runner development. Production state unchanged.
+CURRENT_SPRINT        = CA-423 — six images uploaded; public byte verification
+CURRENT_GATE          = DB085_PASS / CD305_PAGES_PASS / SIX_STORAGE_OBJECTS_PRESENT / BYTE_VERIFICATION_PENDING
+CURRENT_OWNER         = CD — public HTTP readback and SHA-256 for six exact objects
+NEXT_REQUIRED_ACTION  = Teacher uploaded six exact paths; metadata sizes/MIME match. CA HTTPS DNS failed; CD performs credential-free public GET/hash batch then CA activates and verifies. No production activation yet; leave redundant ending (1) object untouched.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
@@ -42,8 +42,8 @@ GA checkpoint GA-100 retained. CA410 reviews CA401–410: Dec11 DB083/Pages and 
 
 ```text
 GA_CHECKPOINT = GA-100
-CA_CHECKPOINT = CA-422
-CD_CHECKPOINT = CD-309
+CA_CHECKPOINT = CA-423
+CD_CHECKPOINT = CD-310
 VA_CHECKPOINT = NONE
 ISA_CHECKPOINT = NONE
 ```
