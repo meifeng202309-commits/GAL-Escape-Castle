@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-17T13:42:42Z
+> Last refreshed: 2026-12-17T14:37:15Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-420 — selected six-asset publication runner preparation
-CURRENT_GATE          = DB085_PASS / CD305_PAGES_PASS / SIX_ASSETS_APPROVED_NOT_PUBLISHED / SELECTED_RUNNER_PENDING
-CURRENT_OWNER         = CD — prepare bounded selected-scope asset publication runner and disposable evidence; CA audits before production
-NEXT_REQUIRED_ACTION  = Five signed candidates and shared.library.hidden_passage are approved/staged but not imported or uploaded. Production projection is 31 rows and includes active shared.library.hidden_door_ajar; preserve it and add hidden_passage as row 32. Existing WP-R4A script is out of scope (24 current images and unrelated latest/active gaps); current Supabase connector has no Storage upload operation. CD to return a six-key-only runner and disposable evidence. No production mutation.
+CURRENT_SPRINT        = CA-421 — CD309 runner reviewed; Dashboard upload package
+CURRENT_GATE          = DB085_PASS / CD305_PAGES_PASS / SIX_ASSETS_APPROVED_NOT_PUBLISHED / DASHBOARD_PACKAGE_PENDING
+CURRENT_OWNER         = CD — prepare exact six WebP upload package; CA verifies
+NEXT_REQUIRED_ACTION  = CD309 selected runner scope accepted at source/mock tier but recovery gaps and unavailable credentials block execution. CD prepares exact six approved WebP package or pinned download links and destination paths; CA verifies and coordinates Dashboard upload, then DB lifecycle. No production mutation. Preserve live 31-row baseline including ajar; add passage only after upload verification.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
@@ -42,8 +42,8 @@ GA checkpoint GA-100 retained. CA410 reviews CA401–410: Dec11 DB083/Pages and 
 
 ```text
 GA_CHECKPOINT = GA-100
-CA_CHECKPOINT = CA-420
-CD_CHECKPOINT = CD-308
+CA_CHECKPOINT = CA-421
+CD_CHECKPOINT = CD-309
 VA_CHECKPOINT = NONE
 ISA_CHECKPOINT = NONE
 ```
