@@ -3,8 +3,8 @@
   "display_name": "Gitte's Room",
   "asset_type": "image",
   "version": 3,
-  "status": "PENDING_REVIEW",
-  "teacher_review": "PENDING_REVIEW",
+  "status": "APPROVED",
+  "teacher_review": "APPROVED",
   "runtime_required": true,
   "continuity_refs": [
     "MASTER-02"
@@ -24,5 +24,5 @@
   "corrected_png_sha256": "afe93cd0493842e83deb849782db6cf771c7f7a685d0edee1aa95a5798e861c2",
   "source_note": "Teacher uploaded this signed PNG to assets/staging on 2026-12-17 (commit 8177b42c) for the CA-415 signed-image batch. The PNG is preserved byte-for-byte in source/.",
   "revision_note": "Runtime WebP derived by CD from the Teacher's PNG (RGB, quality 90, scaled to 2048 px wide). On the Teacher's direct instruction of 2026-12-17 the signature spelling was corrected from 'By Lousie' to 'By Louise' by reordering the picture's own 's' and 'i' glyphs inside a 110 x 46 px box of the 2848 x 1600 source; no other pixel differs from the Teacher's PNG. The uncorrected PNG is kept unchanged in source/.",
-  "technical_notes": "Candidate only: latest_version raised, active_version unchanged. Production upload and activation are a separate CA-owned gate."
+  "technical_notes": "Candidate only: latest_version raised, active_version unchanged. Production upload and activation are a separate CA-owned gate. Teacher approved this exact corrected candidate on 2026-12-17 (recorded by CA-417)."
 }
