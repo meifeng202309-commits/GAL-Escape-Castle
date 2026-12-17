@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-17T11:43:12Z
+> Last refreshed: 2026-12-17T11:51:24Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-416 — CD307 signed-image staging audit
-CURRENT_GATE          = CA416_PASS_STAGING / GITTE_SIGNATURE_TEACHER_REVIEW_PENDING / NO_PRODUCTION_ACTIVATION
-CURRENT_OWNER         = Teacher — review corrected Gitte v003 signature
-NEXT_REQUIRED_ACTION  = Teacher inspect opening.gitte_room v003 WebP and accept/reject “By Louise”; CA then handles separate production asset activation and outstanding DB085/hidden_passage release. Four other signed-image candidates approved; active_version unchanged.
+CURRENT_SPRINT        = CA-417 — Teacher approved Gitte Room v003 corrected signature
+CURRENT_GATE          = TEACHER_VISUAL_APPROVAL_COMPLETE / CD_CANDIDATE_METADATA_APPROVAL_PENDING / NO_PRODUCTION_ACTIVATION
+CURRENT_OWNER         = CD — mark Gitte v003 sidecar APPROVED and return validation evidence to CA
+NEXT_REQUIRED_ACTION  = CD updates only Gitte v003 sidecar status/teacher_review to APPROVED and reruns readiness validation; no Storage/ACTIVE/runtime/Pages changes. Then CA resumes separate production activation gate, subject to quiet preflight.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
@@ -42,7 +42,7 @@ GA checkpoint GA-100 retained. CA410 reviews CA401–410: Dec11 DB083/Pages and 
 
 ```text
 GA_CHECKPOINT = GA-100
-CA_CHECKPOINT = CA-416
+CA_CHECKPOINT = CA-417
 CD_CHECKPOINT = CD-307
 VA_CHECKPOINT = NONE
 ISA_CHECKPOINT = NONE
