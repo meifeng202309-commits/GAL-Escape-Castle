@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-17T11:51:24Z
+> Last refreshed: 2026-12-17T12:16:58Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-417 — Teacher approved Gitte Room v003 corrected signature
-CURRENT_GATE          = TEACHER_VISUAL_APPROVAL_COMPLETE / CD_CANDIDATE_METADATA_APPROVAL_PENDING / NO_PRODUCTION_ACTIVATION
-CURRENT_OWNER         = CD — mark Gitte v003 sidecar APPROVED and return validation evidence to CA
-NEXT_REQUIRED_ACTION  = CD updates only Gitte v003 sidecar status/teacher_review to APPROVED and reruns readiness validation; no Storage/ACTIVE/runtime/Pages changes. Then CA resumes separate production activation gate, subject to quiet preflight.
+CURRENT_SPRINT        = CA-418 — CD-308 accepted; production preflight
+CURRENT_GATE          = FIVE_SIGNED_CANDIDATES_APPROVED_NOT_ACTIVE / PRODUCTION_PREFLIGHT_HOLD / STORAGE_UPLOAD_PATH_UNAVAILABLE
+CURRENT_OWNER         = Teacher — confirm no real human game is currently in progress; CA retains release work
+NEXT_REQUIRED_ACTION  = Teacher confirms operational availability. Read-only Supabase preflight: DB at 084 (085 absent); 600 unresolved active run rows, none with player activity in last 24h (newest 2026-12-16T02:07:55Z), so abandonment cannot be inferred. Current connector has no Storage object upload operation. No production mutation.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
@@ -42,7 +42,7 @@ GA checkpoint GA-100 retained. CA410 reviews CA401–410: Dec11 DB083/Pages and 
 
 ```text
 GA_CHECKPOINT = GA-100
-CA_CHECKPOINT = CA-417
+CA_CHECKPOINT = CA-418
 CD_CHECKPOINT = CD-307
 VA_CHECKPOINT = NONE
 ISA_CHECKPOINT = NONE
