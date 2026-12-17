@@ -2,7 +2,7 @@
 
 > L3 operational snapshot.  
 > Not a canonical gameplay/spec source.  
-> Last refreshed: 2026-12-17T13:24:00Z
+> Last refreshed: 2026-12-17T13:42:42Z
 > Updated by: CA
 
 ---
@@ -10,10 +10,10 @@
 ## 1. Project dashboard
 
 ```text
-CURRENT_SPRINT        = CA-419 — DB085 deployed and verified; Storage asset activation pending
-CURRENT_GATE          = DB085_PASS / CD305_PAGES_PASS / FIVE_SIGNED_IMAGES_AND_HIDDEN_PASSAGE_STORAGE_BLOCKED
-CURRENT_OWNER         = CA — obtain supported binary Storage upload route; then upload and verify approved candidates
-NEXT_REQUIRED_ACTION  = DB085 migration 20261217132159 applied and independently verified; owners/ACLs preserved; run counts unchanged (602 active, 32 completed, 9 interrupted). No historical records modified. CD-305 Pages release complete. Five signed image candidates and shared.library.hidden_passage remain approved/staged, NOT production-active; current Supabase connection exposes no Storage object upload operation.
+CURRENT_SPRINT        = CA-420 — selected six-asset publication runner preparation
+CURRENT_GATE          = DB085_PASS / CD305_PAGES_PASS / SIX_ASSETS_APPROVED_NOT_PUBLISHED / SELECTED_RUNNER_PENDING
+CURRENT_OWNER         = CD — prepare bounded selected-scope asset publication runner and disposable evidence; CA audits before production
+NEXT_REQUIRED_ACTION  = Five signed candidates and shared.library.hidden_passage are approved/staged but not imported or uploaded. Production projection is 31 rows and includes active shared.library.hidden_door_ajar; preserve it and add hidden_passage as row 32. Existing WP-R4A script is out of scope (24 current images and unrelated latest/active gaps); current Supabase connector has no Storage upload operation. CD to return a six-key-only runner and disposable evidence. No production mutation.
 
 MEMORY_SYSTEM         = ACTIVE
 MEMORY_SYSTEM_START   = GA-001 / 2026-09-20
@@ -42,8 +42,8 @@ GA checkpoint GA-100 retained. CA410 reviews CA401–410: Dec11 DB083/Pages and 
 
 ```text
 GA_CHECKPOINT = GA-100
-CA_CHECKPOINT = CA-419
-CD_CHECKPOINT = CD-307
+CA_CHECKPOINT = CA-420
+CD_CHECKPOINT = CD-308
 VA_CHECKPOINT = NONE
 ISA_CHECKPOINT = NONE
 ```
